@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Preload>
+<Asset path="assets\textures\sc2_ui_userprofile_ladderlist_icon_dash.dds" Type="Image"/>
+<Asset path="assets\textures\btn-ability-protoss-entomb.dds" Type="Image"/>
+<Asset path="assets\textures\wolglues\navigationpanel\communitybuttonnormal.dds" Type="Image"/>
+<Asset path="assets\textures\btn-ability-protoss-psistorm-color.dds" Type="Image"/>
+<Asset path="assets\textures\abilityicon_pulse_square.dds" Type="Image"/>
+<Actor id="SYSTEM_ActorConfig"/>
+<Sound id="UI_BnetCountdown"/>
+<Sound id="UI_BnetGameFound"/>
+<Sound id="UI_BnetIntroAnimation"/>
+<Sound id="UI_BnetSearchClose"/>
+<Sound id="UI_BnetSearchOpen"/>
+<Sound id="UI_BnetSearchTransition"/>
+<Soundtrack id="Music_WoLGlues"/>
+<Terrain id="Haven"/>
+<User id="LibertyNews"/>
+<User id="LibertyPatchNotes"/>
+</Preload>

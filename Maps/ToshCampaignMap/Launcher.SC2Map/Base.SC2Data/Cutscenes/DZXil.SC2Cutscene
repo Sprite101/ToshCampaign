@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="12536242448274984905" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="11808381453087707081" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="5370860439973011715" cameraIndex="0" objectGuid="12487092766683120440"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="11124853694445293513" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="5738717164821188553" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="9122885217765986249" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="13142662886685577161" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="7170049775383515081" lightGUID="0" lightID="PlanetViewXil" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12487092766683120440" locked="1" name="Planet View Xil" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewXil" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="7321601931258839864" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="13577878174167397688" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="7847020308238783926" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

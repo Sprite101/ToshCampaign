@@ -1,0 +1,103 @@
+unit tgHomeBase;
+unit tgEnemyBase;
+int tgTick=0;
+bool tgEnded=false;
+bool tgOpen=false;
+void TGPrompt(string title,bool finish){
+    tgEnded=finish;
+    tgOpen=true;
+    TGText(0,title);
+    if(tgMode==1){TGText(1,"返回行动终端");}else{TGText(1,"返回主界面");}
+    DialogControlSetVisible(tgCtl[2],PlayerGroupSingle(1),!finish);
+    DialogSetVisible(tgPanel,PlayerGroupSingle(1),true);
+}
+bool TGReturn(bool testConds,bool runActions){
+    if(!runActions || EventPlayer()!=1 || tgLeaving){return true;}
+    if(EventDialogControl()==tgCtl[1]){
+        if(tgMode==1){TGGo(tgStory,c_gameOverTie);}else{TGGo(tgMenu,c_gameOverTie);}
+    } else if(!tgEnded){
+        tgOpen=false;
+        DialogSetVisible(tgPanel,PlayerGroupSingle(1),false);
+    }
+    return true;
+}
+bool TGKey(bool testConds,bool runActions){
+    if(!runActions || tgLeaving || tgEnded){return true;}
+    if(tgOpen){
+        DialogSetVisible(tgPanel,PlayerGroupSingle(1),false);
+        tgOpen=false;
+    }else{
+        TGPrompt("离开本局？当前战场进度不会保留。",false);
+    }
+    return true;
+}
+void TGExitSetup(int mode){
+    trigger callback=TriggerCreate("TGReturn");
+    trigger hotkey=TriggerCreate("TGKey");
+    tgMode=mode;
+    tgPanel=DialogCreate(670,275,c_anchorCenter,0,0,true);
+    TGAdd(0,61,58,552,64,false,callback);
+    TGAdd(1,58,150,272,63,true,callback);
+    TGAdd(2,346,150,262,63,true,callback);
+    TGText(2,"继续游戏");
+    DialogSetVisible(tgPanel,PlayerGroupSingle(1),false);
+    TriggerAddEventKeyPressed(hotkey,1,c_keyF8,true,0,0,0);
+}
+void TGMissionComplete(){
+    if(tgMode==1 && !tgLeaving){tgWon=true;TGGo(tgStory,c_gameOverVictory);}
+}
+bool TGDeath(bool testConds,bool runActions){
+    if(!runActions || tgLeaving || tgEnded){return true;}
+    if(tgMode==1 && UnitGetType(EventUnit())=="ToshM1" && UnitGetOwner(EventUnit())==1){
+        TGPrompt("托什阵亡    /    行动失败",true);
+    }
+    if(tgMode==2 && EventUnit()==tgHomeBase){TGPrompt("己方基地已失守    /    战败",true);}
+    if(tgMode==2 && EventUnit()==tgEnemyBase){TGPrompt("敌方基地已摧毁    /    胜利",true);}
+    return true;
+}
+void TGInitMission(){
+    trigger deaths=TriggerCreate("TGDeath");
+    TGLoad();
+    tgPlayed=true;
+    TGSave();
+    TGExitSetup(1);
+    TriggerAddEventUnitDied(deaths,null);
+    if(tgTeam==1){UnitCreate(2,"Marine",0,1,Point(8.5,28.0),270.0);}
+    if(tgTeam==2){UnitCreate(1,"Reaper",0,1,Point(8.5,28.0),270.0);}
+    CameraPan(1,Point(8.5,26.0),0.0,0.0,0.0,false);
+    UIDisplayMessage(PlayerGroupSingle(1),c_messageAreaSubtitle,StringToText("死灰复燃    /    "+TGTeamName()+"    ·    F8 返回行动终端"));
+}
+bool TGWave(bool testConds,bool runActions){
+    unitgroup attackers;
+    int count=3+tgLevel*2;
+    string type="Marine";
+    if(!runActions || tgLeaving || tgEnded){return true;}
+    tgTick+=1;
+    if(tgTick>14){UnitCreate(3,"Marine",0,1,Point(34.0,34.0),45.0);return true;}
+    if(tgTick%3==0){count+=2;}
+    if(tgEnemy==1){type="Zergling";count=count*2;}
+    if(tgEnemy==2){type="Zealot";count=(count+1)/2;}
+    attackers=UnitCreate(count,type,0,15,Point(90.0,90.0),225.0);
+    UnitGroupIssueOrder(attackers,OrderTargetingPoint(AbilityCommand("attack",0),Point(28.0,28.0)),c_orderQueueReplace);
+    UnitCreate(5,"Marine",0,1,Point(34.0,34.0),45.0);
+    if(tgTick%2==0){UnitCreate(1,"Marauder",0,1,Point(35.0,35.0),45.0);}
+    if(tgTick==14){UIDisplayMessage(PlayerGroupSingle(1),c_messageAreaSubtitle,StringToText("敌方最后一波已出动，己方增援减半。摧毁敌方基地！"));}
+    return true;
+}
+void TGSkirmish(){
+    trigger attackTimer=TriggerCreate("TGWave");
+    trigger deaths=TriggerCreate("TGDeath");
+    TGLoad();
+    TGExitSetup(2);
+    UnitCreate(1,"CommandCenter",0,1,Point(28.0,28.0),270.0);
+    tgHomeBase=UnitLastCreated();
+    UnitCreate(1,"CommandCenter",0,15,Point(98.0,98.0),270.0);
+    tgEnemyBase=UnitLastCreated();
+    TriggerAddEventUnitDied(deaths,null);
+    UnitCreate(10,"Marine",0,1,Point(34.0,34.0),45.0);
+    UnitCreate(4,"Marine",0,15,Point(94.0,94.0),225.0);
+    CameraPan(1,Point(34.0,34.0),0.0,0.0,0.0,false);
+    TriggerAddEventTimePeriodic(attackTimer,26.0,c_timeGame);
+    UIDisplayMessage(PlayerGroupSingle(1),c_messageAreaSubtitle,StringToText("摧毁东北方基地，守住己方指挥中心。每26秒增援，敌军共14波。F8 返回。"));
+}
+

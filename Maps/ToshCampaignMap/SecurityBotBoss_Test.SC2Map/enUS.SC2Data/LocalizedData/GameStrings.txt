@@ -1,0 +1,6 @@
+MapInfo/Player00/Name=中立
+MapInfo/Player01/Name=托什
+MapInfo/Player02/Name=设施安保
+DocInfo/Name=托什 · 安保主管 AI 测试场
+DocInfo/DescShort=独立战斗测试，可使用 -reset 重开。
+DocInfo/DescLong=控制托什对战联邦安保主管。使用 -p1、-p2、-p3 切换阶段，-ui 切换调试面板。

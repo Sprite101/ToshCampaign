@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CSoundtrack id="Music_WoLGlues">
+        <CueArray>
+            <MasterLayer Sound="GlueMusicLibertyIntro"/>
+            <SlaveLayers/>
+            <SlaveLayers/>
+            <SlaveLayers/>
+            <SlaveLayers/>
+        </CueArray>
+        <CueArray>
+            <MasterLayer Sound="GlueMusicLibertyBnet"/>
+            <SlaveLayers/>
+            <SlaveLayers/>
+            <SlaveLayers/>
+            <SlaveLayers/>
+        </CueArray>
+        <Flags index="Instant" value="1"/>
+        <Select value="Sequential"/>
+    </CSoundtrack>
+</Catalog>

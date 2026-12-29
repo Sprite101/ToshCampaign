@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="9594349669023113364" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="13277517007059837076" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="5699268775589097042" cameraIndex="0" objectGuid="13614261728704233452"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="9761609220381368468" name="Bookmarks">
+            <CCutsceneElementBookmark guid="7701694067146645652" start="833" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="6288678817791893652" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="10170898893357867156" name="Active Light">
+            <CCutsceneElementActiveLight guid="7216576918357958804" lightGUID="0" lightID="PlanetViewAiur" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="13614261728704233452" name="Planet View Aiur" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewAiur" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="9173794053250908140" duration="64689" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="11214339916025201796" name="Animation Layer">
+            <CCutsceneElementAnim guid="7074709785180312064" start="1" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

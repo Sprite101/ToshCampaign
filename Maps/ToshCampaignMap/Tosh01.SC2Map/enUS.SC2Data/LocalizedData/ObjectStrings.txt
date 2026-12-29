@@ -1,0 +1,10 @@
+﻿Actor/Name/DOMLabDoorWideNEModified=DOMLab Door Wide NE Modified
+Footprint/Name/DOMLabDoorWideNEModified=DOMLabDoorWideNEModified
+Footprint/Name/DOMLabDoorWideNEOpenedModified=DOMLabDoorWideNEOpenedModified
+Model/Name/DOMLabDoorWideModified=DOM Lab Door Wide Modified
+Unit/EditorPrefix/DOMLabDoorWideNEClosedModified=Modified
+Unit/EditorPrefix/DOMLabDoorWideNEOpenedModified=Modified
+Unit/EditorPrefix/LabDoorModified=Modified
+Unit/EditorSuffix/DOMLabDoorWideNEClosedModified=(NE Wide Closed)
+Unit/EditorSuffix/DOMLabDoorWideNEOpenedModified=(NE Wide Open)
+Unit/EditorSuffix/LabDoorModified=(NE Wide Closed)

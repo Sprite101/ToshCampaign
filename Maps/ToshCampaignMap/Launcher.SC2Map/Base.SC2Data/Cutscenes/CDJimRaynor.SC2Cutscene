@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeFolder guid="12793925932530732597" name="Background">
+        <CCutsceneNodeActor guid="10410709981507588582" name="SMHyperionBridgeStage1BattleCommandHS" modelLink="SMHyperionBridgeStage1BattleCommandHS" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="6653545871698792934" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="11140809006843400678" name="Animation Layer">
+                <CCutsceneElementAnim guid="7800565061351582806" duration="125627" lockedToEnd="1" anim="Stand" priority="3" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="10823963717054138881" name="SMHyperionBridgeStage1BattleReportsHS" modelLink="SMHyperionBridgeStage1BattleReportsHS" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="8013148762760972801" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="12031777175741565441" name="Animation Layer">
+                <CCutsceneElementAnim guid="8898442458492996097" duration="125627" lockedToEnd="1" anim="Dialogue 15" priority="10" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="10835711110952387123" name="SMHyperionBridgeStage1Bow" modelLink="SMHyperionBridgeStage1Bow" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="6324247145059844659" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="13093687105870523951" name="Animation Layer">
+                <CCutsceneElementAnim guid="6940915556908690991" duration="125627" lockedToEnd="1" anim="Dialogue 15" priority="10" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="10603742120698667107" name="SMHyperionBridgeStage1CantinaHS" modelLink="SMHyperionBridgeStage1CantinaHS" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="8871720593500102755" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="12632047185189528998" name="Animation Layer">
+                <CCutsceneElementAnim guid="7784650668613166502" duration="125627" lockedToEnd="1" anim="Stand" priority="3" originalDuration="1000"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="10785099528250240873" name="SMHyperionBridgeStage1CenterConsoleHS" modelLink="SMHyperionBridgeStage1CenterConsoleHS" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="8265317235880800105" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="12491430274776084329" name="Animation Layer">
+                <CCutsceneElementAnim guid="8299867760991055721" duration="125627" lockedToEnd="1" anim="Stand" priority="3" originalDuration="37500" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="11406534364174888575" name="SMHyperionBridgeStage1Set" modelLink="SMHyperionBridgeStage1Set" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="6784739822388784767" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="12276153976192118399" name="Animation Layer">
+                <CCutsceneElementAnim guid="5920517069488022629" duration="125627" lockedToEnd="1" anim="Dialogue 15" priority="10" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="11976469860234534073" name="SMHyperionBridgeStage1Set2" modelLink="SMHyperionBridgeStage1Set2" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="8572927076673494201" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="10549716376299478201" name="Animation Layer">
+                <CCutsceneElementAnim guid="7350459644838649017" duration="125627" lockedToEnd="1" anim="Dialogue 15" priority="10" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="9270468671235567393" name="SMHyperionBridgeStage1Set3" modelLink="SMHyperionBridgeStage1Set3" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="7907307297718808353" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="12503924406208311073" name="Animation Layer">
+                <CCutsceneElementAnim guid="5421405816209157921" duration="125627" lockedToEnd="1" anim="Dialogue 15" priority="10" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="9351166178298471747" name="SMHyperion Armory Space Lighting" position="-0.139030,-0.103283,0.753390" modelLink="SMHyperionArmorySpaceLighting" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="8253673541633877315" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="13447438172537529667" name="Animation Layer">
+                <CCutsceneElementAnim guid="8509417450878575939" duration="125627" lockedToEnd="1" anim="H" priority="5" originalDuration="1000" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="12543057566488486037" name="SMHyperionBridgeHolomap" position="-0.222355,0.000366,0.361130" scale="0.500000,0.500000,0.500000" modelLink="SMHyperionBridgeHolomap" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="6261367617744953493" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="13707405655492681877" name="Animation Layer">
+                <CCutsceneElementAnim guid="8073555345178517653" duration="75000" anim="GLstand" priority="12" originalDuration="37500" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+        <CCutsceneNodeActor guid="10238432234815670608" name="SMHyperionExteriorHologram" position="-0.720982,-0.000168,0.242678" scale="0.100000,0.100000,0.600000" rotation="-0.000002,-0.000000,449.999573" modelLink="SMHyperionExteriorHologram" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="8480131138467711312" start="13674" duration="30481"/>
+            <CCutsceneNodeAnimLayer guid="12383819741248191482" name="Animation Layer">
+                <CCutsceneElementAnim guid="7947196744424586234" duration="44155" anim="Dialogue 06 A" priority="10" originalDuration="67566"/>
+            </CCutsceneNodeAnimLayer>
+            <CCutsceneNodePropertyValue guid="9742201043599267148" name="Property - Scale X" propertyName="scaleX">
+                <CCutsceneElementPropertyCurve guid="8203805257808778572" start="13674" value="0.100000" time="13674.000000" curveInValue="13673.000000,0.100000" curveOutValue="13716.333008,0.100000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="8474222227208305857" start="13801" value="0.100000" time="13801.000000" curveInValue="13758.666992,0.100000" curveOutValue="13834.333008,0.266667" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="6040734889695559962" start="13901" value="0.600000" time="13901.000000" curveInValue="13867.666992,0.433333" curveOutValue="23785.667969,0.600000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="8762907011035052443" start="43555" value="0.600000" time="43555.000000" curveInValue="33670.332031,0.600000" curveOutValue="43637.667969,0.433333" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="4621393444622130630" start="43803" value="0.100000" time="43803.000000" curveInValue="43720.332031,0.266667" curveOutValue="43920.332031,0.066667" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="7715441049026867241" start="44155" value="0.000000" time="44155.000000" curveInValue="44037.667969,0.033333" curveOutValue="44156.000000,0.000000" curveOutType="3" curveInType="3"/>
+            </CCutsceneNodePropertyValue>
+            <CCutsceneNodePropertyValue guid="11595869268161314219" name="Property - Scale Y" propertyName="scaleY">
+                <CCutsceneElementPropertyCurve guid="4966394943919603115" start="13674" value="0.100000" time="13674.000000" curveInValue="13673.000000,0.100000" curveOutValue="13716.333008,0.266667" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="8400968089071761793" start="13801" value="0.600000" time="13801.000000" curveInValue="13758.666992,0.433333" curveOutValue="13834.333008,0.600000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="7312019928734152829" start="13901" value="0.600000" time="13901.000000" curveInValue="13867.666992,0.600000" curveOutValue="23785.667969,0.600000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="8539249623294138993" start="43555" value="0.600000" time="43555.000000" curveInValue="33670.332031,0.600000" curveOutValue="43637.667969,0.600000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="6170183340393472929" start="43803" value="0.600000" time="43803.000000" curveInValue="43720.332031,0.600000" curveOutValue="43920.332031,0.400000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="8420589453987357994" start="44155" value="0.000000" time="44155.000000" curveInValue="44037.667969,0.200000" curveOutValue="44156.000000,0.000000" curveOutType="3" curveInType="3"/>
+            </CCutsceneNodePropertyValue>
+            <CCutsceneNodePropertyValue guid="13581235314175975278" name="Property - Scale Z" propertyName="scaleZ">
+                <CCutsceneElementPropertyCurve guid="4964589109381373806" start="13674" value="0.600000" time="13674.000000" curveInValue="13673.000000,0.600000" curveOutValue="13716.333008,0.600000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="5273163112166942805" start="13801" value="0.600000" time="13801.000000" curveInValue="13758.666992,0.600000" curveOutValue="13834.333008,0.600000" curveOutType="3" curveInType="3"/>
+                <CCutsceneElementPropertyCurve guid="8924134753034338126" start="13901" value="0.600000" time="13901.000000" curveInValue="13867.666992,0.600000" curveOutValue="13902.000000,0.600000" curveOutType="3" curveInType="3"/>
+            </CCutsceneNodePropertyValue>
+        </CCutsceneNodeActor>
+    </CCutsceneNodeFolder>
+    <CCutsceneNodeFolder guid="10766760294667200608" name="Character">
+        <CCutsceneNodeActor guid="11345403919361397648" name="SMFirstOfficer" position="-0.082687,0.000000,0.254831" rotation="0.000000,0.000000,-181.499969" modelLink="SMFirstOfficer" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+            <CCutsceneElementObject guid="6373097818103239568" duration="125627" lockedToEnd="1"/>
+            <CCutsceneNodeAnimLayer guid="9254915829656234672" name="Animation Layer">
+                <CCutsceneElementAnim guid="8463528879431920304" duration="9027" anim="Stand Listen B" priority="4" originalDuration="4666" looping="1"/>
+                <CCutsceneElementAnim guid="5305805243488591883" start="9027" duration="6667" anim="Fidget B 01" priority="7" originalDuration="6667"/>
+                <CCutsceneElementAnim guid="6684088038823532980" start="15694" duration="6905" anim="Stand Listen B" priority="4" originalDuration="4666" looping="1"/>
+                <CCutsceneElementAnim guid="7521024757693812885" start="22599" duration="5619" anim="Fidget B 10" priority="7" originalDuration="5167"/>
+                <CCutsceneElementAnim guid="7975956122650695300" start="28218" duration="6905" anim="Stand Listen B" priority="4" originalDuration="4666" looping="1"/>
+                <CCutsceneElementAnim guid="8566986144096184960" start="35123" duration="3666" anim="Fidget B 07" priority="7" originalDuration="3666"/>
+                <CCutsceneElementAnim guid="6421386988677026392" start="38789" duration="6667" anim="Fidget B 01" priority="7" originalDuration="6667"/>
+                <CCutsceneElementAnim guid="8946335638209411858" start="45456" duration="3485" anim="Fidget B 06" priority="7" originalDuration="3000"/>
+                <CCutsceneElementAnim guid="5596376394465046430" start="48941" duration="4789" anim="Stand Listen B" priority="4" originalDuration="4666" looping="1"/>
+                <CCutsceneElementAnim guid="7836271372060396323" start="53730" duration="4318" anim="Fidget B 02" priority="7" originalDuration="4600"/>
+                <CCutsceneElementAnim guid="6859033374307812394" start="58048" duration="16952" anim="Stand Listen B" priority="4" originalDuration="4666" looping="1"/>
+            </CCutsceneNodeAnimLayer>
+            <CCutsceneNodeAnimLayer guid="10277611511525728571" name="Animation Layer">
+                <CCutsceneElementAnim guid="4842531686375022907" duration="125627" lockedToEnd="1" anim="Lighting 02 E" priority="11" originalDuration="100"/>
+            </CCutsceneNodeAnimLayer>
+        </CCutsceneNodeActor>
+    </CCutsceneNodeFolder>
+    <CCutsceneNodeDirector guid="13630953459936364130" name="Director">
+        <CCutsceneNodeActiveLight guid="12264708069627520662" name="Active Light">
+            <CCutsceneElementActiveLight guid="8203845621653396900" lightGUID="0" lightID="SMHyperionBridge" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+        <CCutsceneNodeBookmark guid="10251354445138969680" name="Bookmark">
+            <CCutsceneElementBookmark guid="6574896601932842064" start="154" bookmarkName="Stand Start"/>
+            <CCutsceneElementBookmark guid="5982312378368734591" start="75000" bookmarkName="Stand End" jumpToBookmarkWhenHit="Stand Start"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveCamera guid="12160818403170388199" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6745033724366581670" cameraIndex="0" objectGuid="13219583840193819312"/>
+        </CCutsceneNodeActiveCamera>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="9376766126093471620" name="SkyBoxPortZionSpace (Unnamed)" position="-152.831894,59.251434,-51.765015" rotation="-529.425476,-50.843937,-174.819244" modelLink="SkyBoxPortZionSpace" shadowBox="0" teamColorDiffuse="0.705800,0.078300,0.117600,1.000000" teamColorEmissive="0.545100,0.062700,0.086100,1.000000">
+        <CCutsceneElementObject guid="4714173316300509060" duration="125627" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="11151117494101488942" name="Animation Layer">
+            <CCutsceneElementAnim guid="5416310481391465774" duration="125627" lockedToEnd="1" anim="GLstand" priority="12" originalDuration="666667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+    <CCutsceneNodeCamera guid="13219583840193819312" name="Game Camera" position="8.848473,5.779221,7.999847" fov="60.000004" nearClip="0.100000" farClip="100000.000000" shadowClip="75.000000" depthOfField="0.000000" focalDepth="0.050000" falloffStart="0.010000" falloffEnd="0.020000" falloffStartNear="0.000000" falloffEndNear="0.000000" doftype="0.000000" roll="0.000010" distance="11.574634" pitch="4.448654" yaw="121.568970" heightOffset="-8.102575">
+        <CCutsceneElementObject guid="6623729046870177739" duration="125627" lockedToEnd="1"/>
+    </CCutsceneNodeCamera>
+</CutsceneState>

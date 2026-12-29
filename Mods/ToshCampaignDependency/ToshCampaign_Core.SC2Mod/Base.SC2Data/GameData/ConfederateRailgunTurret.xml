@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Catalog>
+    <CDataCollectionAbil id="ConfederateRailgunTurret">
+        <EditorCategories value="DataGroup:Unit,DataFamily:Campaign,Race:Terran,ObjectType:Unit" />
+    </CDataCollectionAbil>
+    <CUnit id="ConfederateRailgunTurret" parent="AutoTurret">
+        <Name value="Unit/Name/ConfederateRailgunTurret" />
+        <LifeStart value="240" />
+        <LifeMax value="240" />
+        <Sight value="14" />
+        <LifeArmor value="1" />
+        <EnergyStart value="50" />
+        <EnergyMax value="50" />
+        <EnergyRegenRate value="2" />
+        <WeaponArray index="0" Link="CRG@Weapon" Turret="CRG@Turret" />
+    </CUnit>
+    <CActorUnit id="ConfederateRailgunTurret" parent="GenericUnitStandard" unitName="ConfederateRailgunTurret">
+        <Model value="AutoTurret" />
+        <PlacementModel value="AutoTurretPlacement" />
+        <Wireframe>
+            <Image value="Assets\Textures\Wireframe-Terran-AutoTurret.dds" />
+        </Wireframe>
+        <UnitIcon value="Assets\Textures\btn-building-terran-autoturret.dds" />
+        <DeathArray index="Normal" ModelLink="AutoTurretDeath" />
+        <On Terms="ActorCreation" Send="SetTintColor {255,188,110 1.25}" />
+        <On Terms="Effect.CRG@Line.Start; At Caster" Send="AnimPlay Attack Attack" />
+    </CActorUnit>
+    <CWeaponLegacy id="CRG@Weapon">
+        <Icon value="Assets\Textures\btn-building-terran-autoturret.dds" />
+        <Range value="12" />
+        <Period value="6" />
+        <DamagePoint value="0" />
+        <Backswing value="0" />
+        <TargetFilters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <Effect value="CRG@Aim" />
+        <DisplayEffect value="CRG@Damage" />
+    </CWeaponLegacy>
+    <CEffectCreatePersistent id="CRG@Aim">
+        <ValidatorArray value="CRG@Powered" />
+        <WhichLocation Value="SourcePoint" />
+        <InitialEffect value="CRG@Brace" />
+        <ExpireEffect value="CRG@TraceEnd" />
+        <ExpireOffset value="0,-14,0" />
+        <PeriodCount value="1" />
+        <PeriodicPeriodArray value="2.5" />
+        <PeriodicEffectArray value="CRG@Line" />
+        <PeriodicOffsetArray value="0,-7,0" />
+    </CEffectCreatePersistent>
+    <CEffectApplyBehavior id="CRG@Brace">
+        <WhichUnit Value="Caster" />
+        <Behavior value="CRG@Windup" />
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CRG@Windup">
+        <Duration value="2.5" />
+        <RemoveValidatorArray value="CRG@Powered" />
+        <Period value="1.5" />
+        <PeriodicEffect value="CRG@Arm" />
+        <InfoFlags index="Hidden" value="1" />
+        <Modification>
+            <MoveSpeedMultiplier value="0" />
+        </Modification>
+    </CBehaviorBuff>
+    <CEffectEnumArea id="CRG@Line">
+        <ValidatorArray value="CRG@Powered" />
+        <ValidatorArray value="GrabCasterNotDead" />
+        <LaunchLocation Value="CasterPoint" />
+        <ImpactLocation Value="TargetPoint" />
+        <SearchFilters value="Ground;Self,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <AreaArray RectangleWidth="1" RectangleHeight="14" Effect="CRG@Damage" />
+    </CEffectEnumArea>
+    <CEffectDamage id="CRG@Damage" parent="DU_WEAP">
+        <Kind value="Ranged" />
+        <Amount value="65" />
+    </CEffectDamage>
+    <CActorModel id="CRG@Impact" parent="ModelAnimationStyleOneShot">
+        <Model value="SiegeTankAttackImpact" />
+        <Scale value="0.5,0.5,0.5" />
+        <On Terms="Effect.CRG@Damage.Start; At Target" Send="Create" />
+        <HostSiteOps Ops="SOpAttachCenter" />
+    </CActorModel>
+    <CValidatorUnitCompareVital id="CRG@Powered">
+        <WhichUnit Value="Caster" />
+        <Vital value="Energy" />
+        <Compare value="GE" />
+        <Value value="10" />
+    </CValidatorUnitCompareVital>
+    <CActorBeamSimple id="CRG@Guide" parent="BeamSimpleAnimationStyleContinuous">
+        <Model value="ChannelSnipeTrackingBeam" />
+        <HostLaunch Subject="_Unit" Actor="Find" />
+        <HostLaunchSiteOps Ops="SOpAttachCenter" />
+        <HostImpactSiteOps Ops="SOpTargetPointStationary" />
+        <On Terms="Effect.CRG@Aim.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="SetTintColor {60,190,255 8}" />
+        <On Terms="Behavior.CRG@Windup.Off" Send="Destroy" />
+        <On Terms="Effect.CRG@Aim.Stop; At Caster" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorBeamSimple>
+    <CActorSound id="CRG@Shot" parent="SoundOneShot">
+        <Sound value="SiegeTank_SiegedAttackLaunch" />
+        <On Terms="Effect.CRG@Line.Start; At Caster" Send="Create" />
+    </CActorSound>
+    <CTurret id="CRG@Turret" parent="AutoTurret">
+        <Idle value="Hold" />
+        <YawRate value="50" />
+    </CTurret>
+    <CEffectApplyBehavior id="CRG@Arm">
+        <WhichUnit Value="Caster" />
+        <Behavior value="CRG@Hot" />
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CRG@Hot">
+        <Duration value="1" />
+        <Period value="0.0625" />
+        <PeriodicEffect value="CRG@Overload" />
+    </CBehaviorBuff>
+    <CValidatorUnitCompareVital id="CRG@Empty">
+        <WhichUnit Value="Caster" />
+        <Vital value="Energy" />
+        <Compare value="LT" />
+        <Value value="10" />
+    </CValidatorUnitCompareVital>
+    <CEffectSet id="CRG@Overload">
+        <ValidatorArray value="CRG@Empty" />
+        <EffectArray value="CRG@Burst" />
+        <EffectArray value="CRG@Kill" />
+    </CEffectSet>
+    <CEffectEnumArea id="CRG@Burst">
+        <ImpactLocation Value="CasterPoint" />
+        <SearchFilters value="Ground;Self,Missile,Invulnerable,Dead,Stasis,Hidden" />
+        <AreaArray Radius="3" Effect="CRG@Blast" />
+    </CEffectEnumArea>
+    <CEffectDamage id="CRG@Blast">
+        <Amount value="70" />
+        <Kind value="Spell" />
+    </CEffectDamage>
+    <CEffectDamage id="CRG@Kill">
+        <ImpactLocation Value="CasterUnit" />
+        <Flags index="Kill" value="1" />
+    </CEffectDamage>
+    <CActorModel id="CRG@Capacitor" parent="ModelAddition">
+        <Model value="BattlecruiserYamatoAttackChargeModel" />
+        <HostSiteOps Ops="SOpAttachOverhead" />
+        <Scale value="0.45,0.45,0.45" />
+        <On Terms="Behavior.CRG@Windup.On" Send="Create" />
+        <On Terms="Behavior.CRG@Hot.On" Send="SetTintColor {255,60,0 4}" />
+        <On Terms="Behavior.CRG@Windup.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+    <CActorBeamSimple id="CRG@Trace" parent="BeamSimpleAnimationStyleContinuous">
+        <Model value="ChannelSnipeTrackingBeam" />
+        <HostLaunch Subject="_Unit" Actor="Find" />
+        <HostLaunchSiteOps Ops="SOpAttachCenter" />
+        <HostImpactSiteOps Ops="SOpTargetPointStationary" />
+        <On Terms="Effect.CRG@TraceEnd.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="SetTintColor {180,220,255 12}" />
+        <On Terms="ActorCreation" Send="SetScale 2.5" />
+        <On Terms="ActorCreation" Send="TimerSet 0.125 Finish" />
+        <On Terms="TimerExpired; TimerName Finish" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorBeamSimple>
+    <CEffectSet id="CRG@TraceEnd">
+        <ValidatorArray value="CRG@Powered" />
+        <ValidatorArray value="GrabCasterNotDead" />
+    </CEffectSet>
+    <CActorTurret id="CRG@Rotation">
+        <On Terms="TurretEnable.CRG@Turret" Send="Create" />
+    </CActorTurret>
+    <CActorSiteOpLocalOffset id="CRG@CellOffset0">
+        <LocalOffset value="0,-0.25,0.15" />
+    </CActorSiteOpLocalOffset>
+    <CActorModel id="CRG@Cell0" parent="ModelAddition">
+        <Model value="MothershipCoreBeaconLightLow" />
+        <HostSiteOps Ops="SOpAttachWeaponSoft CRG@CellOffset0" />
+        <Scale value="0.115,0.115,0.115" />
+        <On Terms="Behavior.CRG@Windup.On" Send="Create" />
+        <On Terms="ActorCreation" Send="SetOpacity 0.0" />
+        <On Terms="ActorCreation" Send="TimerSet 0.125 Light" />
+        <On Terms="TimerExpired; TimerName Light" Send="SetOpacity 0.85 0.12" />
+        <On Terms="Behavior.CRG@Windup.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+    <CActorSiteOpLocalOffset id="CRG@CellOffset1">
+        <LocalOffset value="0,0.09000000000000002,0.15" />
+    </CActorSiteOpLocalOffset>
+    <CActorModel id="CRG@Cell1" parent="ModelAddition">
+        <Model value="MothershipCoreBeaconLightLow" />
+        <HostSiteOps Ops="SOpAttachWeaponSoft CRG@CellOffset1" />
+        <Scale value="0.115,0.115,0.115" />
+        <On Terms="Behavior.CRG@Windup.On" Send="Create" />
+        <On Terms="ActorCreation" Send="SetOpacity 0.0" />
+        <On Terms="ActorCreation" Send="TimerSet 0.775 Light" />
+        <On Terms="TimerExpired; TimerName Light" Send="SetOpacity 0.85 0.12" />
+        <On Terms="Behavior.CRG@Windup.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+    <CActorSiteOpLocalOffset id="CRG@CellOffset2">
+        <LocalOffset value="0,0.43000000000000005,0.15" />
+    </CActorSiteOpLocalOffset>
+    <CActorModel id="CRG@Cell2" parent="ModelAddition">
+        <Model value="MothershipCoreBeaconLightLow" />
+        <HostSiteOps Ops="SOpAttachWeaponSoft CRG@CellOffset2" />
+        <Scale value="0.115,0.115,0.115" />
+        <On Terms="Behavior.CRG@Windup.On" Send="Create" />
+        <On Terms="ActorCreation" Send="SetOpacity 0.0" />
+        <On Terms="ActorCreation" Send="TimerSet 1.425 Light" />
+        <On Terms="TimerExpired; TimerName Light" Send="SetOpacity 0.85 0.12" />
+        <On Terms="Behavior.CRG@Windup.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+</Catalog>

@@ -1,0 +1,278 @@
+// SecurityBotBoss: single encounter. Call SBBStart once, SBBTick every 0.25 game seconds.
+// Never look up the hero's coordinates outside the visibility branch.
+unit sbBoss;
+unit sbHero;
+point sbHome;
+point sbMemory;
+point sbAim;
+point[5] sbMarks;
+unitgroup sbAdds;
+int sbOwner;
+int sbPhase;
+int sbHeat;
+int sbTick;
+int sbLost;
+int sbStill;
+int sbRun;
+fixed sbHeading;
+fixed sbDistance;
+bool sbVisible;
+bool sbActive;
+int sbAction;
+int sbPrevious;
+int sbAge;
+int sbRest;
+int[7] sbReady;
+int[7] sbScore;
+int[7] sbUsed;
+string sbReason;
+string sbState;
+int sbVents;
+int sbEmp;
+int sbLaunched;
+int sbRounds;
+int sbPeak;
+int sbPhaseChanges;
+const int sbFire=1;
+const int sbFixed=2;
+const int sbLead=3;
+const int sbBlock=4;
+const int sbDeploy=5;
+const int sbPulse=6;
+const int sbCool=7;
+
+int SBCount(){
+ return UnitGroupCount(sbAdds,c_unitCountAlive);
+}
+void SBTag(point p,string label,fixed life){
+ int tag=TextTagCreate(StringToText(label),20,p,0.3,true,true,PlayerGroupSingle(UnitGetOwner(sbHero)));
+ TextTagSetColor(tag,c_textTagColorText,Color(100,26,10));
+ TextTagSetTime(tag,c_textTagTimeDuration,life);
+ TextTagSetTime(tag,c_textTagTimeFadeDuration,0.125);
+}
+void SBStop(){
+ UnitIssueOrder(sbBoss,Order(AbilityCommand("stop",0)),c_orderQueueReplace);
+}
+void SBMove(unit u,point p){
+ UnitIssueOrder(u,OrderTargetingPoint(AbilityCommand("move",0),p),c_orderQueueReplace);
+}
+void SBFinish(){
+ if(UnitIsAlive(sbBoss)){
+  UnitBehaviorRemove(sbBoss,"SecurityBotBoss@Busy",1);
+  UnitBehaviorRemove(sbBoss,"SecurityBotBoss@RapidFireBuff",1);
+ }
+ sbAction=0;
+ sbRest=6;
+ sbAge=0;
+ sbState="回稳";
+}
+void SBBEnd(){
+ int i;
+ if(!sbActive){return;}
+ sbActive=false;
+ SBFinish();
+ if(UnitIsAlive(sbBoss)){
+  SBStop();
+  UnitBehaviorRemove(sbBoss,"CST@Warning",1);
+  UnitBehaviorRemove(sbBoss,"SecurityBotBoss@Cooling",1);
+ }
+ i=UnitGroupCount(sbAdds,c_unitCountAll);
+ while(i>0){if(UnitIsAlive(UnitGroupUnit(sbAdds,i))){UnitRemove(UnitGroupUnit(sbAdds,i));}i-=1;}
+ UnitGroupClear(sbAdds);
+ sbState="战斗结束";
+}
+void SBBStart(unit boss,unit hero){
+ int i=0;
+ if(sbActive){SBBEnd();}
+ sbBoss=boss; sbHero=hero; sbOwner=UnitGetOwner(boss);
+ sbHome=UnitGetPosition(boss); sbMemory=sbHome; sbAim=sbHome;
+ sbAdds=UnitGroupEmpty();
+ sbTick=0; sbHeat=0; sbPhase=1; sbAction=0; sbPrevious=0; sbAge=0;
+ sbRest=8; sbVisible=false; sbStill=0; sbRun=0; sbLost=100; sbHeading=0.0; sbDistance=0.0;
+ sbVents=0; sbEmp=0; sbLaunched=0; sbRounds=0; sbPeak=0; sbPhaseChanges=0;
+ while(i<=6){sbReady[i]=0; sbScore[i]=-1; sbUsed[i]=0; i+=1;}
+ sbReason="等待发现目标"; sbState="警戒"; sbActive=true;
+}
+void SBObserve(){
+ point pos;
+ fixed turn;
+ fixed dir;
+ bool seen=UnitFilterMatch(sbHero,sbOwner,UnitFilter(1<<c_targetFilterVisible,0,0,0));
+ if(seen){
+  pos=UnitGetPosition(sbHero);
+  if(sbVisible && DistanceBetweenPoints(pos,sbMemory)>0.14){
+   dir=AngleBetweenPoints(sbMemory,pos);
+   turn=AbsF(dir-sbHeading);
+   if(turn<28.0 || turn>332.0){sbRun+=1;}else{sbRun=1;}
+   sbHeading=dir; sbStill=0;
+  }else{sbStill+=1;sbRun=0;}
+  sbMemory=pos; sbLost=0;
+ }else{sbLost+=1;sbRun=0;sbStill=0;}
+ sbVisible=seen;
+ sbDistance=DistanceBetweenPoints(UnitGetPosition(sbBoss),sbMemory);
+}
+void SBScoreActions(){
+ int i=1;
+ while(i<=6){sbScore[i]=-1;i+=1;}
+ if(sbVisible){
+  if(sbDistance<=9.0){sbScore[sbFire]=38;if(sbStill>=5){sbScore[sbFire]+=12;}}
+  if(sbDistance<=13.0){sbScore[sbFixed]=34;if(sbStill>=5){sbScore[sbFixed]+=41;}}
+  if(sbPhase>=2 && sbRun>=3 && sbDistance<=13.0){sbScore[sbLead]=87;}
+  if(sbPhase>=3 && sbDistance>5.0 && sbDistance<=13.0){sbScore[sbBlock]=64;if(sbRun>1 && AbsF(sbHeading-AngleBetweenPoints(UnitGetPosition(sbBoss),sbMemory))<40.0){sbScore[sbBlock]=100;}}
+ }
+ if(sbPhase>=2 && SBCount()==0 && sbLost<28){
+  sbScore[sbDeploy]=29;
+  if(!sbVisible || sbDistance>=8.0){sbScore[sbDeploy]+=27;}
+ }
+ if(!sbVisible && sbPhase>=2 && sbLost>=3 && sbLost<32 && sbDistance<=8.0){sbScore[sbPulse]=95;}
+ i=1;
+ while(i<=6){
+  if(sbTick<sbReady[i]){sbScore[i]=-1;}
+  if(sbScore[i]>=0 && i==sbPrevious){sbScore[i]-=18;}
+  i+=1;
+ }
+}
+int SBChoose(){
+ int i=1;
+ int best=0;
+ int high=0;
+ int v;
+ while(i<=6){
+  if(sbScore[i]>=0){
+   v=sbScore[i]+RandomInt(0,5);
+   if(v>high){high=v;best=i;}
+  }
+  i+=1;
+ }
+ return best;
+}
+void SBSummon(){
+ unitgroup old=UnitGroup("SecurityBot",sbOwner,null,null,0);
+ unitgroup fresh;
+ unit bot;
+ int i;
+ UnitCreateEffectUnit(sbBoss,"SecurityBotBoss@DeploySet",sbBoss);
+ fresh=UnitGroup("SecurityBot",sbOwner,null,null,0);
+ UnitGroupRemoveUnitGroup(fresh,old);
+ i=UnitGroupCount(fresh,c_unitCountAlive);
+ while(i>0){
+  bot=UnitGroupUnit(fresh,i);
+  UnitGroupAdd(sbAdds,bot);
+  SBMove(bot,PointWithOffsetPolar(sbMemory,2.5,IntToFixed(i)*120.0));
+  i-=1;
+ }
+ if(SBCount()>sbPeak){sbPeak=SBCount();}
+}
+void SBMarkVolley(int mode){
+ int i=0;
+ fixed dir=AngleBetweenPoints(UnitGetPosition(sbBoss),sbMemory);
+ point center=PointWithOffsetPolar(sbMemory,2.0,dir);
+ while(i<5){
+  if(mode==sbFixed){
+   sbMarks[i]=sbMemory;
+   if(i>0){sbMarks[i]=PointWithOffsetPolar(sbMemory,1.65,IntToFixed(i)*90.0);}
+  }
+  if(mode==sbLead){sbMarks[i]=PointWithOffsetPolar(sbMemory,1.0+IntToFixed(i)*1.35,sbHeading);}
+  if(mode==sbBlock){sbMarks[i]=PointWithOffsetPolar(center,IntToFixed(i-2)*1.65,dir+90.0);}
+  SBTag(sbMarks[i],"◎",1.5+IntToFixed(i)*0.25);
+  i+=1;
+ }
+}
+void SBBegin(int mode){
+ int amount=0;
+ int i;
+ sbAction=mode; sbAge=0; sbPrevious=mode; sbUsed[mode]+=1;
+ SBStop();
+ UnitBehaviorAdd(sbBoss,"SecurityBotBoss@Busy",sbBoss,1);
+ if(mode==sbFire){
+  sbState="扫射预热"; sbReason="近距离压制"; sbAim=sbMemory; sbReady[mode]=sbTick+60; amount=40;
+  SBTag(sbAim,"＋",1.0);
+ }
+ if(mode>=sbFixed && mode<=sbBlock){
+  sbState="飞弹标定";
+  if(mode==sbFixed){sbReason="定点覆盖";}
+  if(mode==sbLead){sbReason="预判直线移动";}
+  if(mode==sbBlock){sbReason="封锁后撤通道";}
+  SBMarkVolley(mode);
+  i=2;while(i<=4){sbReady[i]=sbTick+48;i+=1;}amount=30;
+ }
+ if(mode==sbDeploy){
+  sbState="部署安保机器人";sbReason="补充巡逻队";sbReady[mode]=sbTick+100;amount=15;
+  SBSummon();
+ }
+ if(mode==sbPulse){
+  sbState="震动扫描 · 停步";sbReason="搜索最后可见位置";sbReady[mode]=sbTick+48;amount=20;
+  UnitBehaviorAdd(sbBoss,"CST@Warning",sbBoss,1);
+ }
+ if(sbPhase==3){amount+=5;}
+ sbHeat+=amount;
+ if(sbHeat>100){sbHeat=100;}
+}
+void SBExecute(){
+ fixed step;
+ sbAge+=1;
+ if(sbAction==sbCool){
+  if(sbAge>=20){UnitBehaviorRemove(sbBoss,"SecurityBotBoss@Cooling",1);sbHeat=0;SBFinish();}
+  return;
+ }
+ if(sbAction==sbFire){
+  if(sbAge==4){sbState="压制扫射";UnitCreateEffectUnit(sbBoss,"SecurityBotBoss@RapidFireAB",sbBoss);}
+  if(sbAge>=4 && sbAge<20){
+   if(sbVisible){
+    step=DistanceBetweenPoints(sbAim,sbMemory);
+    if(step>0.46){step=0.46;}
+    if(step>0.01){sbAim=PointWithOffsetPolar(sbAim,step,AngleBetweenPoints(sbAim,sbMemory));}
+   }
+   UnitSetFacing(sbBoss,AngleBetweenPoints(UnitGetPosition(sbBoss),sbAim),0.2);
+   SBTag(sbAim,"＋",0.3);
+   if(sbAge%2==0){UnitCreateEffectPoint(sbBoss,"SecurityBotBoss@Strafe",sbAim);sbRounds+=1;}
+  }
+  if(sbAge>=20){SBFinish();}
+  return;
+ }
+ if(sbAction>=2 && sbAction<=4){
+  if(sbAge>=5 && sbAge<=9){sbState="飞弹齐射";UnitCreateEffectPoint(sbBoss,"SecurityBotBoss@BarrageLM",sbMarks[sbAge-5]);sbLaunched+=1;}
+  if(sbAge>=11){SBFinish();}
+  return;
+ }
+ if((sbAction==sbDeploy && sbAge>=4)||(sbAction==sbPulse && sbAge>=9)){SBFinish();}
+}
+void SBBTick(){
+ int pick;
+ int phase=1;
+ fixed hp;
+ if(!sbActive){return;}
+ if(!UnitIsAlive(sbBoss)||!UnitIsAlive(sbHero)){SBBEnd();return;}
+ sbTick+=1;
+ SBObserve();
+ hp=UnitGetPropertyFixed(sbBoss,c_unitPropLifePercent,true);
+ if(hp<=66.0){phase=2;}if(hp<=33.0){phase=3;}
+ if(phase>sbPhase){sbPhase=phase;sbPhaseChanges+=1;SBTag(UnitGetPosition(sbBoss),"PHASE "+IntToString(phase),1.5);}
+ // Energy is a dedicated EMP sensor, independent of the skill cooldowns.
+ if(UnitGetPropertyFixed(sbBoss,c_unitPropEnergy,true)<99.0){
+  UnitSetPropertyFixed(sbBoss,c_unitPropEnergy,100.0);
+  if(sbAction!=sbCool){sbHeat+=35;sbEmp+=1;if(sbHeat>100){sbHeat=100;}}
+ }
+ if(sbAction!=0){SBExecute();return;}
+ if(sbHeat>=100){
+  SBStop();sbVents+=1;sbAge=0;sbAction=sbCool;sbState="过热 · 停机";sbReason="承伤提高 50%";
+  UnitBehaviorAdd(sbBoss,"SecurityBotBoss@Cooling",sbBoss,1);
+  SBTag(UnitGetPosition(sbBoss),"过热",5.0);return;
+ }
+ SBScoreActions();
+ if(sbRest>0){sbRest-=1;return;}
+ pick=SBChoose();
+ if(pick>0){SBBegin(pick);return;}
+ if(sbVisible){
+  sbState="常规交战";sbReason="等待技能就绪";
+  if(sbTick%4==0){UnitIssueOrder(sbBoss,OrderTargetingUnit(AbilityCommand("attack",0),sbHero),c_orderQueueReplace);}
+ }else{
+  sbState="搜索";sbReason="失去视野";
+  if(sbTick%4==0){
+   if(sbLost<32){
+    if(sbDistance>1.0){SBMove(sbBoss,sbMemory);}else{SBMove(sbBoss,PointWithOffsetPolar(sbMemory,2.0,IntToFixed(sbLost)*29.0));}
+   }else{SBMove(sbBoss,sbHome);}
+  }
+ }
+}
+

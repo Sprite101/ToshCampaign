@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+<Include path="UI/Layout/WoLButtonTemplates.SC2Layout"/>
+<Constant name="ButtonTooltip" val="Liberty Classic Community" />
+<Constant name="URLWebsite" val="https://discord.gg/vszr4HnRbT" />
+
+    <!-- URL Hack --> 
+    <Frame type="Frame" name="URL" template="ScreenCustomFeatured/CTABannerTemplate">
+        <Anchor side="Top" relative="$this" pos="Min" offset="0" />
+        <Anchor side="Left" relative="$this" pos="Min" offset="0" />
+        <Frame type="LaunchURLButton" name="WebsiteButton" template="WoLButtonTemplates/StandardButtonTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0" />
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0" />
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0" />
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0" />
+            <Width val="0" />
+            <Height val="0" />           
+        </Frame>
+        <Frame type="Frame" name="BannerImage">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+        <Frame type="Frame" name="BorderInner">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+        <Frame type="Frame" name="BorderOuter">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+        <Frame type="Frame" name="BannerVignette">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+        <Frame type="Frame" name="DescriptionLabel">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+        <Frame type="Frame" name="HeaderLabel">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+        <Frame type="Frame" name="MoreInfoLabel">
+            <DescFlags val="CreationDeferred" />
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="NewsItemImage">
+        <Width val="239"/>
+        <Height val="168"/>
+        <Frame type="Image" name="BG">
+            <Width val="239"/>
+            <Height val="168"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/NewsPanel/NewsItemImageBorder.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Content">
+            <Anchor side="Top" relative="$parent/BG" pos="Min" offset="13"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Min" offset="13"/>
+            <Anchor side="Right" relative="$parent/BG" pos="Max" offset="-13"/>
+            <Anchor side="Bottom" relative="$parent/BG" pos="Max" offset="-13"/>
+            <Texture val="Assets\Textures\loading-kaldirex1.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="NewsItemTemplate">
+        <Anchor side="Bottom" relative="$this/ContentLabel" pos="Max" offset="20"/>
+        <CollapseLayout val="True"/>
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets/Textures/WoLGlues/NewsPanel/NewsItemBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BGTop">
+            <Height val="54"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/NewsPanel/NewItemTopHeader.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="TopicLabel">
+            <Anchor side="Top" relative="$parent/BGTop" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent/BGTop" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+            <Style val="NewsTopic"/>
+            <Text val="News Topic Here"/>
+        </Frame>
+
+        <Frame type="Label" name="TimeLabel">
+            <Anchor side="Top" relative="$parent/BGTop" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent/BGTop" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Style val="NewsTime"/>
+            <Text val="17/02/24"/>
+        </Frame>
+
+        <Frame type="Frame" name="NewsTeaser" template="GlueCommunityPanel/NewsItemImage">
+            <Anchor side="Top" relative="$parent/BGTop" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+        </Frame>
+        
+        <Frame type="Label" name="ContentLabel">
+            <Anchor side="Top" relative="$parent/NewsTeaser" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent/NewsTeaser" pos="Max" offset="10"/>
+            <Anchor side="Right" relative="$parent/TimeLabel" pos="Max" offset="0"/>
+            <AutoSizeClamps minHeight="180"/>
+            <Style val="NewsContent"/>
+            <Text val="@UI/HomePageHeadlineContent"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="ScrollableFrame" name="NewsContentFrame">
+        <AcceptsMouse val="True"/>
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$this/Item9" pos="Max" offset="0"/>
+
+            <Frame type="Frame" name="Item0" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item1" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item2" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item3" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item4" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item5" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item6" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item7" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item8" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item9" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="ScrollBar" name="ScrollBar">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Orientation val="Vertical"/>
+            <Width val="24.000000"/>
+            <StepValue val="50.000000"/>
+            <Continuous val="true"/>
+            <Visible val="true"/>
+            <Frame type="Image" name="Image">
+                <Anchor relative="$parent"/>
+                <Texture val="@UI/StandardScrollBar"/>
+                <TextureType val="NineSlice"/>
+                <Tiled val="true"/>
+            </Frame>
+
+            <Frame type="Button" name="Button">
+                <Frame type="Image" name="NormalImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBarButton"/>
+                    <TextureType val="NineSlice"/>
+                    <StateCount val="2"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Image" name="HoverImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBarButtonHover"/>
+                    <TextureType val="NineSlice"/>
+                    <StateCount val="2"/>
+                    <Tiled val="true"/>
+                </Frame>
+            </Frame>
+        </Frame>        
+    </Frame>
+
+    <Frame type="ScrollableFrame" name="PatchContentFrame">
+        <AcceptsMouse val="True"/>
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$this/Item4" pos="Max" offset="0"/>
+
+            <Frame type="Frame" name="Item0" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item1" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item2" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item3" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item4" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item5" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item6" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item7" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item8" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+            <Frame type="Frame" name="Item9" template="GlueCommunityPanel/NewsItemTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="ScrollBar" name="ScrollBar">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Orientation val="Vertical"/>
+            <Width val="24.000000"/>
+            <StepValue val="50.000000"/>
+            <Continuous val="true"/>
+            <Visible val="true"/>
+            <Frame type="Image" name="Image">
+                <Anchor relative="$parent"/>
+                <Texture val="@UI/StandardScrollBar"/>
+                <TextureType val="NineSlice"/>
+                <Tiled val="true"/>
+            </Frame>
+
+            <Frame type="Button" name="Button">
+                <Frame type="Image" name="NormalImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBarButton"/>
+                    <TextureType val="NineSlice"/>
+                    <StateCount val="2"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Image" name="HoverImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBarButtonHover"/>
+                    <TextureType val="NineSlice"/>
+                    <StateCount val="2"/>
+                    <Tiled val="true"/>
+                </Frame>
+            </Frame>
+        </Frame>        
+    </Frame>
+
+    <Frame type="TabControl" name="NewsTab">
+        <Width val="372"/>
+        <Height val="400"/>
+        <TabListItem val="LatestNews"/>
+        <TabListItem val="PatchNotes"/>
+        <TabListItem val="Community"/>
+
+        <Frame type="Button" name="LatestNews" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Community/Latestnews"/>
+            </Frame>
+            <Handle val="LatestNews"/>
+        </Frame>
+
+        <Frame type="Button" name="PatchNotes" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$parent/LatestNews" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Community/Patchnotes"/>
+            </Frame>
+            <Handle val="PatchNotes"/>
+        </Frame>
+
+        <Frame type="Button" name="Community" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$parent/PatchNotes" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Community/Community"/>
+            </Frame>
+            <Handle val="Community"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="NewsPanel">
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="255"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBG">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="255"/>
+            <Texture val="Assets\Textures\WoLGlues\NewsPanel\NewsPanelBG.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Text val="@UI/Community"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="TabControl" name="NewsTab" template="GlueCommunityPanel/NewsTab">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent/MainPageName" pos="Min" offset="-40"/>
+
+            <StateGroup name="SelectedTabState">
+                <DefaultState val="LatestNews"/>
+                <State name="LatestNews">
+                    <When type="Property" frame="$this" SelectedIndex="0"/>
+                    <Action type="SetProperty" frame="$parent/NewsPanelTemplate" Visible="true"/>
+                    <Action type="SetProperty" frame="$parent/PatchPanelTemplate" Visible="false"/>
+                    <Action type="SetProperty" frame="$parent/CommunityPanelTemplate" Visible="false"/>
+                </State>
+                <State name="PatchNotes">
+                    <When type="Property" frame="$this" SelectedIndex="1"/>
+                    <Action type="SetProperty" frame="$parent/PatchPanelTemplate" Visible="true"/>
+                    <Action type="SetProperty" frame="$parent/NewsPanelTemplate" Visible="false"/>
+                    <Action type="SetProperty" frame="$parent/CommunityPanelTemplate" Visible="false"/>
+
+                </State>
+                <State name="Community">
+                    <When type="Property" frame="$this" SelectedIndex="2"/>
+                    <Action type="SetProperty" frame="$parent/CommunityPanelTemplate" Visible="true"/>
+                    <Action type="SetProperty" frame="$parent/NewsPanelTemplate" Visible="false"/>
+                    <Action type="SetProperty" frame="$parent/PatchPanelTemplate" Visible="false"/>
+                </State>
+            </StateGroup>
+
+            <StateGroup name="TabToggles">
+                <DefaultState val="LatestNews"/>
+            
+                <State name="LatestNews">
+                    <Action type="SetProperty" frame="$this/LatestNews" Toggled="True"/>
+
+                    <!--
+                        DEVELOPERS ONLY
+
+                        Disabled Unused Frames
+
+                        <Action type="SetProperty" frame="$parent/$parent/AchievementProgressPanel" Visible="True"/>
+                        <Action type="SetProperty" frame="$parent/$parent/CampaignPanel" Visible="True"/>
+                    -->
+
+                    <!-- Any Parents of Subtabs should be toggled Off when pressing the Summary Button -->
+                    <Action type="SetProperty" frame="$PatchNotes" Toggled="False"/>
+                    <Action type="SetProperty" frame="$Community" Toggled="False"/>
+
+                </State>
+
+                <!--
+                ============================
+                Regular Tab States Template
+                ============================
+                
+                Regular Tabs do not require On and Off States
+
+                Modify Copy paste and modify the frames it's pointing at
+                -->
+
+                <State name="PatchNotes">
+                    <Action type="SetProperty" frame="$PatchNotes" Toggled="True"/>
+                </State>
+
+                <State name="Community">
+                    <Action type="SetProperty" frame="$Community" Toggled="True"/>
+                </State>
+            </StateGroup>
+
+            <Animation name="LatestNewsToggle">
+                <Event event="OnClick" action="Reset,Play" frame="$LatestNews"/>
+            
+                <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                    <Key type="Identifier" time="0.0" value="LatestNews"/>
+                </Controller>
+            </Animation>
+
+            <Animation name="PatchNotesToggle">
+                <Event event="OnClick" action="Reset,Play" frame="$PatchNotes"/>
+            
+                <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                    <Key type="Identifier" time="0.0" value="PatchNotes"/>
+                </Controller>
+            </Animation>
+
+            <Animation name="CommunityToggle">
+                <Event event="OnClick" action="Reset,Play" frame="$Community"/>
+            
+                <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                    <Key type="Identifier" time="0.0" value="Community"/>
+                </Controller>
+            </Animation>
+
+        </Frame>
+
+        <Frame type="ScrollableFrame" name="NewsPanelTemplate" template="GlueCommunityPanel/NewsContentFrame">
+            <Anchor side="Top" relative="$parent/NewsTab" pos="Min" offset="15"/>
+            <Anchor side="Left" relative="$parent/NewsTab" pos="Max" offset="20"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+        </Frame>
+
+        <Frame type="ScrollableFrame" name="PatchPanelTemplate" template="GlueCommunityPanel/PatchContentFrame">
+            <Anchor side="Top" relative="$parent/NewsTab" pos="Min" offset="15"/>
+            <Anchor side="Left" relative="$parent/NewsTab" pos="Max" offset="20"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+        </Frame>
+
+        <Frame type="Frame" name="CommunityPanelTemplate">
+            <Anchor side="Top" relative="$parent/NewsPanelTemplate" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/NewsPanelTemplate" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/NewsPanelTemplate" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NewsPanelTemplate" pos="Max" offset="0"/>
+
+            <Frame type="Label" name="Content">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-50"/>
+                <Text val="@UI/HomePageHeadlineContent"/>
+                <Options val="NewLineIfTruncated"/>
+                <Style val="HeadlineContent"/>
+            </Frame>
+
+            <Frame type="Frame" name="URLContainer">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0" />
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="0" />
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="0" />
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0" />
+                <Width val="300"/>
+                <Height val="101"/>
+                <Visible val="True" />            
+                <Handle val="URLContainer"/>
+
+                <Frame type="Frame" name="URL" template="GlueCommunityPanel/URL">
+                    <Anchor relative="$parent" /> 
+
+                    <Frame type="LaunchURLButton" name="WebsiteButton">
+                        <Text val="@UI/Community/JoinDiscord" />
+                        <Tooltip val="#ButtonTooltip" />
+                        <URL val="#URLWebsite" />
+                    </Frame>
+                </Frame>
+            </Frame>    
+        </Frame>
+
+
+    </Frame>
+</Desc>

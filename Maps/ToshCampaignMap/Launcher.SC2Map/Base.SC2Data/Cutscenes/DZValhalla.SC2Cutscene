@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="9999285349271741785" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="13746305970393064793" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="5225638133799607503" cameraIndex="0" objectGuid="12250969636593465260"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="13356258734450156889" name="Bookmarks">
+            <CCutsceneElementBookmark guid="5541018496120137049" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="9043579001911387481" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="10824569912267908441" name="Active Light">
+            <CCutsceneElementActiveLight guid="4667512174923228505" lightGUID="0" lightID="PlanetViewValhalla" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12250969636593465260" name="Planet View Valhalla" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewValhalla" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="4856371923933722540" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="9841768754797606828" name="Слой анимации">
+            <CCutsceneElementAnim guid="7036507742973982636" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CUser id="Rewards">
+        <Fields>
+            <Id value="Reward Icon"/>
+            <Type value="Image"/>
+            <Count value="20"/>
+            <EditorColumn value="1"/>
+        </Fields>
+        <Fields>
+            <Id value="Reward Type"/>
+            <Type value="String"/>
+            <Count value="20"/>
+            <EditorColumn value="2"/>
+        </Fields>
+        <Fields>
+            <Id value="Reward Name"/>
+            <Type value="String"/>
+            <Count value="20"/>
+            <EditorColumn value="3"/>
+        </Fields>
+        <Instances Id="[Default]"/>
+        <Instances Id="Alien Reward Cache">
+            <Image Image="Assets\Textures\skinxp_zergling.dds">
+                <Field Id="Reward Icon"/>
+            </Image>
+            <Image Image="Assets\Textures\abilityicon_spawnbanelings_square.dds">
+                <Field Id="Reward Icon" Index="1"/>
+            </Image>
+            <String String="Skin">
+                <Field Id="Reward Type"/>
+            </String>
+            <String String="Skin">
+                <Field Id="Reward Type" Index="1"/>
+            </String>
+            <String String="Alien">
+                <Field Id="Reward Name"/>
+            </String>
+            <String String="Ability Shader">
+                <Field Id="Reward Name" Index="1"/>
+            </String>
+        </Instances>
+        <Instances Id="Standard Issue Cache">
+            <Image Image="Assets\Textures\btn-ability-tychus-tychus-shreddergrenade.dds">
+                <Field Id="Reward Icon"/>
+            </Image>
+            <Image Image="Assets\Textures\btn-ability-terran-calldownextrasupplies-color.dds">
+                <Field Id="Reward Icon" Index="1"/>
+            </Image>
+            <String String="Ability Shader">
+                <Field Id="Reward Name"/>
+            </String>
+            <String String="Building Skin">
+                <Field Id="Reward Name" Index="1"/>
+            </String>
+            <String String="Skin">
+                <Field Id="Reward Type"/>
+            </String>
+            <String String="Skin">
+                <Field Id="Reward Type" Index="1"/>
+            </String>
+        </Instances>
+        <Instances Id="Janitor Cache">
+            <Image Image="Assets\Textures\btn-upgrade-tychus-warhound-umojanframe.dds">
+                <Field Id="Reward Icon"/>
+            </Image>
+            <String String="Janitor Kit">
+                <Field Id="Reward Name"/>
+            </String>
+            <String String="Item">
+                <Field Id="Reward Type"/>
+            </String>
+        </Instances>
+    </CUser>
+    <CUser id="Achievements">
+        <Fields Id="ID" Type="String" EditorColumn="1"/>
+        <Fields Id="Icon" Type="Image" EditorColumn="2"/>
+        <Fields Id="Title" Type="Text" EditorColumn="3"/>
+        <Fields Id="Description" Type="Text" EditorColumn="4"/>
+        <Fields Id="Points" Type="Int" EditorColumn="5"/>
+        <Fields Id="RewardCache" Type="User" UserType="Rewards"/>
+        <Fields>
+            <Id value="Series"/>
+            <Type value="User"/>
+            <UserType value="Achievements"/>
+            <Count value="10"/>
+        </Fields>
+        <Fields Id="Required Count" Type="Int" EditorColumn="10"/>
+        <Fields Id="AwardState" Type="String" Count="16">
+            <Flags index="Modifiable" value="1"/>
+        </Fields>
+        <Fields Id="Category" Type="Int" EditorColumn="11"/>
+        <Fields Id="IsPartofSeries" Type="String"/>
+        <Fields Id="Criteria" Type="String"/>
+        <Fields Id="Current Count" Type="Int" Count="16">
+            <Flags index="Modifiable" value="1"/>
+        </Fields>
+        <Instances Id="[Default]">
+            <Image Image="Assets\Textures\btn-ability-protoss-entomb.dds">
+                <Field Id="Icon"/>
+            </Image>
+            <Int Int="10">
+                <Field Id="Points"/>
+            </Int>
+            <Int Int="1">
+                <Field Id="Category"/>
+            </Int>
+            <String String="TIns00">
+                <Field Id="ID"/>
+            </String>
+            <User Type="Rewards" Instance="[Default]">
+                <Field Id="RewardCache"/>
+            </User>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyArmamentsZerg">
+        <Fields Id="UnitName" Type="Text" EditorColumn="1"/>
+        <Fields Id="UnitIntro" Type="Text" EditorColumn="2"/>
+        <Fields>
+            <Id value="UnitLink"/>
+            <Type value="GameLink"/>
+            <GameLinkType value="Unit"/>
+            <EditorColumn value="3"/>
+        </Fields>
+        <Instances Id="[Default]">
+            <Text Text="UserData/LibertyArmaments/[Default]_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="SCV">
+            <GameLink GameLink="SCV">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmaments/SCV_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmaments/SCV_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Marine">
+            <GameLink GameLink="Marine">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmaments/Marine_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmaments/Marine_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Marauder">
+            <GameLink GameLink="Marauder">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmaments/Marauder_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmaments/Marauder_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Medic">
+            <GameLink GameLink="Medic">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmaments/Medic_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmaments/Medic_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Reaper">
+            <GameLink GameLink="Reaper">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmaments/Reaper_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmaments/Reaper_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyArmamentsTerran">
+        <Fields Id="UnitName" Type="Text" EditorColumn="1"/>
+        <Fields Id="UnitIntro" Type="Text" EditorColumn="2"/>
+        <Fields>
+            <Id value="UnitLink"/>
+            <Type value="GameLink"/>
+            <GameLinkType value="Unit"/>
+            <EditorColumn value="3"/>
+        </Fields>
+        <Instances Id="[Default]">
+            <Text Text="UserData/LibertyArmamentsTerran/[Default]_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="SCV">
+            <GameLink GameLink="SCV">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/SCV_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/SCV_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Marine">
+            <GameLink GameLink="Marine">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Marine_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Marine_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Marauder">
+            <GameLink GameLink="Marauder">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Marauder_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Marauder_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Medic">
+            <GameLink GameLink="Medic">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Medic_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Medic_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Reaper">
+            <GameLink GameLink="Reaper">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Reaper_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Reaper_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Ghost">
+            <GameLink GameLink="Ghost">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Ghost_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Ghost_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Firebat">
+            <GameLink GameLink="Firebat">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Firebat_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Firebat_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="HERC">
+            <GameLink GameLink="HERC">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/HERC_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/HERC_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Vulture">
+            <GameLink GameLink="Vulture">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Vulture_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Vulture_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Spider Mine">
+            <GameLink GameLink="SpiderMine">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Spider Mine_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Spider Mine_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Hellion">
+            <GameLink GameLink="Hellion">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Hellion_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Hellion_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Hellbat">
+            <GameLink GameLink="HellionTank">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Hellbat_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Hellbat_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Cyclone">
+            <GameLink GameLink="Cyclone">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsTerran/Cyclone_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsTerran/Cyclone_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyArmamentsProtoss">
+        <Fields Id="UnitName" Type="Text" EditorColumn="1"/>
+        <Fields Id="UnitIntro" Type="Text" EditorColumn="2"/>
+        <Fields>
+            <Id value="UnitLink"/>
+            <Type value="GameLink"/>
+            <GameLinkType value="Unit"/>
+            <EditorColumn value="3"/>
+        </Fields>
+        <Instances Id="[Default]">
+            <Text Text="UserData/LibertyArmamentsProtoss/[Default]_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Probe">
+            <GameLink GameLink="Probe">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Probe_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Probe_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Zealot">
+            <GameLink GameLink="Zealot">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Zealot_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Zealot_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Stalker">
+            <GameLink GameLink="Stalker">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Stalker_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Stalker_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Dragoon">
+            <GameLink GameLink="Dragoon">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Dragoon_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Dragoon_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+        </Instances>
+        <Instances Id="Adept">
+            <GameLink GameLink="Adept">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Adept_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Adept_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Sentry">
+            <GameLink GameLink="Sentry">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Sentry_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Sentry_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="High Templar">
+            <GameLink GameLink="HighTemplar">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/High Templar_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/High Templar_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+        <Instances Id="Dark Templar">
+            <GameLink GameLink="DarkTemplar">
+                <Field Id="UnitLink"/>
+            </GameLink>
+            <Text Text="UserData/LibertyArmamentsProtoss/Dark Templar_UnitIntro">
+                <Field Id="UnitIntro"/>
+            </Text>
+            <Text Text="UserData/LibertyArmamentsProtoss/Dark Templar_UnitName">
+                <Field Id="UnitName"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyCharacters">
+        <Fields Id="Portrait" Type="Image" EditorColumn="1"/>
+        <Fields Id="Title" Type="Text" EditorColumn="2"/>
+        <Fields Id="Select Intro" Type="Text" EditorColumn="3"/>
+        <Fields>
+            <Id value="Content"/>
+            <Type value="Text"/>
+            <Count value="2"/>
+            <EditorColumn value="4"/>
+        </Fields>
+        <Fields Id="Portrait Border" Type="Image" EditorColumn="6"/>
+        <Fields Id="Subtitle" Type="Text" EditorColumn="7"/>
+        <Fields>
+            <Id value="Portrait Actor"/>
+            <Type value="GameLink"/>
+            <GameLinkType value="Actor"/>
+            <EditorColumn value="8"/>
+        </Fields>
+        <Fields>
+            <Id value="Portrait Model"/>
+            <Type value="GameLink"/>
+            <GameLinkType value="Model"/>
+            <EditorColumn value="5"/>
+        </Fields>
+        <Fields>
+            <Id value="Voiceline"/>
+            <Type value="GameLink"/>
+            <GameLinkType value="Sound"/>
+            <EditorColumn value="9"/>
+        </Fields>
+        <Instances Id="[Default]">
+            <Image>
+                <Field Id="Portrait"/>
+            </Image>
+            <Image Image="Assets\Textures\ui_ingame_portraitframe.dds">
+                <Field Id="Portrait Border"/>
+            </Image>
+            <Text Text="UserData/LibertyCharacters/[Default]_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/[Default]_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/[Default]_Subtitle">
+                <Field Id="Subtitle"/>
+            </Text>
+        </Instances>
+        <Instances Id="Jim Raynor">
+            <GameLink GameLink="RaynorPortrait">
+                <Field Id="Portrait Actor"/>
+            </GameLink>
+            <GameLink GameLink="RaynorMarinePortrait">
+                <Field Id="Portrait Model"/>
+            </GameLink>
+            <GameLink GameLink="Character_Raynor">
+                <Field Id="Voiceline"/>
+            </GameLink>
+            <Image Image="Assets\Textures\raynorcommanderportrait_static.dds">
+                <Field Id="Portrait"/>
+            </Image>
+            <Text Text="UserData/LibertyCharacters/Jim Raynor_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Jim Raynor_Select Intro">
+                <Field Id="Select Intro"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Jim Raynor_Title">
+                <Field Id="Title"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Jim Raynor_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+        </Instances>
+        <Instances Id="Kerrigan">
+            <GameLink GameLink="KerriganGhostPortrait">
+                <Field Id="Portrait Actor"/>
+            </GameLink>
+            <GameLink GameLink="KerriganGhostPortrait">
+                <Field Id="Portrait Model"/>
+            </GameLink>
+            <GameLink GameLink="Character_Kerrigan">
+                <Field Id="Voiceline"/>
+            </GameLink>
+            <Image Image="Assets\Textures\smx1_kerrigandezergedportrait_static.dds">
+                <Field Id="Portrait"/>
+            </Image>
+            <Image Image="Assets\Textures\ui_ingame_portraitframe_zerg.dds">
+                <Field Id="Portrait Border"/>
+            </Image>
+            <Text Text="UserData/LibertyCharacters/Kerrigan_Select Intro">
+                <Field Id="Select Intro"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Kerrigan_Title">
+                <Field Id="Title"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Kerrigan_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Kerrigan_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+        </Instances>
+        <Instances Id="Matt Horner">
+            <GameLink GameLink="HornerPortrait">
+                <Field Id="Portrait Actor"/>
+            </GameLink>
+            <GameLink GameLink="HornerPortrait">
+                <Field Id="Portrait Model"/>
+            </GameLink>
+            <GameLink GameLink="Character_Horner">
+                <Field Id="Voiceline"/>
+            </GameLink>
+            <Image Image="Assets\Textures\hornerportrait_static.dds">
+                <Field Id="Portrait"/>
+            </Image>
+            <Text Text="UserData/LibertyCharacters/Matt Horner_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Matt Horner_Select Intro">
+                <Field Id="Select Intro"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Matt Horner_Title">
+                <Field Id="Title"/>
+            </Text>
+            <Text Text="UserData/LibertyCharacters/Matt Horner_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyNews">
+        <Fields Id="Index" Type="Int" EditorColumn="1"/>
+        <Fields Id="Topic" Type="Text" EditorColumn="2"/>
+        <Fields Id="Time" Type="Text" EditorColumn="3"/>
+        <Fields Id="Content" Type="Text" EditorColumn="4"/>
+        <Fields Id="Image" Type="Image" EditorColumn="5"/>
+        <Instances Id="[Default]">
+            <Image Image="EditorData\Images\EditorLogo.dds">
+                <Field Id="Image"/>
+            </Image>
+        </Instances>
+        <Instances Id="News1">
+            <Image Image="Assets\Textures\ui_hots_loading_planetviewkorhal.dds">
+                <Field Id="Image"/>
+            </Image>
+            <Text Text="UserData/LibertyNews/News1_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyNews/News1_Topic">
+                <Field Id="Topic"/>
+            </Text>
+            <Text Text="UserData/LibertyNews/News1_Time">
+                <Field Id="Time"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyPatchNotes">
+        <Fields Id="Index" Type="Int" EditorColumn="1"/>
+        <Fields Id="Topic" Type="Text" EditorColumn="2"/>
+        <Fields Id="Time" Type="Text" EditorColumn="3"/>
+        <Fields Id="Content" Type="Text" EditorColumn="4"/>
+        <Fields Id="Image" Type="Image" EditorColumn="5"/>
+        <Instances Id="[Default]">
+            <Image Image="EditorData\Images\EditorLogo.dds">
+                <Field Id="Image"/>
+            </Image>
+        </Instances>
+        <Instances Id="Pacth1">
+            <Image Image="Assets\Textures\ui_hots_loading_planetviewhyperion.dds">
+                <Field Id="Image"/>
+            </Image>
+            <Int Int="1">
+                <Field Id="Index"/>
+            </Int>
+            <Text Text="UserData/LibertyPatchNotes/Pacth1_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyPatchNotes/Pacth1_Time">
+                <Field Id="Time"/>
+            </Text>
+            <Text Text="UserData/LibertyPatchNotes/Pacth1_Topic">
+                <Field Id="Topic"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyPlanets">
+        <Fields Id="Population" Type="Text" EditorColumn="1"/>
+        <Fields Id="Allegiance" Type="Text" EditorColumn="2"/>
+        <Fields Id="Diameter/Gravity" Type="Text" EditorColumn="3"/>
+        <Fields Id="Axial Tilt/Climate" Type="Text" EditorColumn="4"/>
+        <Fields Id="Geography/Major Settlements" Type="Text" EditorColumn="5"/>
+        <Fields Id="Moon" Type="Text" EditorColumn="6"/>
+        <Fields Id="Dominant Terrain" Type="Text" EditorColumn="7"/>
+        <Fields Id="Dominant Life Forms" Type="Text" EditorColumn="8"/>
+        <Fields Id="Indigenous Life Forms" Type="Text" EditorColumn="9"/>
+        <Fields Id="Imports" Type="Text" EditorColumn="10"/>
+        <Fields Id="Exports" Type="Text" EditorColumn="11"/>
+        <Fields Id="Background" Type="Image" EditorColumn="12"/>
+        <Fields Id="Planet" Type="Text" EditorColumn="13"/>
+        <Fields Id="System" Type="Text" EditorColumn="14"/>
+        <Fields Id="Introduction" Type="Text" EditorColumn="15"/>
+        <Fields>
+            <Id value="Content"/>
+            <Type value="Text"/>
+            <Count value="8"/>
+            <EditorColumn value="16"/>
+        </Fields>
+        <Instances Id="[Default]">
+            <Image>
+                <Field Id="Background"/>
+            </Image>
+            <Text Text="UserData/LibertyPlanets/[Default]_Allegiance">
+                <Field Id="Allegiance"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Axial Tilt/Climate">
+                <Field Id="Axial Tilt/Climate"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Diameter/Gravity">
+                <Field Id="Diameter/Gravity"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Dominant Life Forms">
+                <Field Id="Dominant Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Dominant Terrain">
+                <Field Id="Dominant Terrain"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Exports">
+                <Field Id="Exports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Geography/Major Settlements">
+                <Field Id="Geography/Major Settlements"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Imports">
+                <Field Id="Imports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Indigenous Life Forms">
+                <Field Id="Indigenous Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Moon">
+                <Field Id="Moon"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/[Default]_Population">
+                <Field Id="Population"/>
+            </Text>
+        </Instances>
+        <Instances Id="Mar Sara">
+            <Image Image="Assets\Textures\loading-marsara.dds">
+                <Field Id="Background"/>
+            </Image>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Allegiance">
+                <Field Id="Allegiance"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Axial Tilt/Climate">
+                <Field Id="Axial Tilt/Climate"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content_002">
+                <Field Id="Content" Index="2"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content_003">
+                <Field Id="Content" Index="3"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content_004">
+                <Field Id="Content" Index="4"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content_005">
+                <Field Id="Content" Index="5"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Content_006">
+                <Field Id="Content" Index="6"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Diameter/Gravity">
+                <Field Id="Diameter/Gravity"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Dominant Life Forms">
+                <Field Id="Dominant Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Dominant Terrain">
+                <Field Id="Dominant Terrain"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Exports">
+                <Field Id="Exports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Geography/Major Settlements">
+                <Field Id="Geography/Major Settlements"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Imports">
+                <Field Id="Imports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Indigenous Life Forms">
+                <Field Id="Indigenous Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Introduction">
+                <Field Id="Introduction"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Planet">
+                <Field Id="Planet"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_System">
+                <Field Id="System"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Population">
+                <Field Id="Population"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Mar Sara_Moon">
+                <Field Id="Moon"/>
+            </Text>
+        </Instances>
+        <Instances Id="Aiur">
+            <Image Image="Assets\Textures\loading-aiur.dds">
+                <Field Id="Background"/>
+            </Image>
+            <Text Text="UserData/LibertyPlanets/Aiur_Allegiance">
+                <Field Id="Allegiance"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Axial Tilt/Climate">
+                <Field Id="Axial Tilt/Climate"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Introduction">
+                <Field Id="Introduction"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_002">
+                <Field Id="Content" Index="2"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_003">
+                <Field Id="Content" Index="3"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_004">
+                <Field Id="Content" Index="4"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_005">
+                <Field Id="Content" Index="5"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_006">
+                <Field Id="Content" Index="6"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Content_007">
+                <Field Id="Content" Index="7"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Diameter/Gravity">
+                <Field Id="Diameter/Gravity"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Dominant Life Forms">
+                <Field Id="Dominant Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Dominant Terrain">
+                <Field Id="Dominant Terrain"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Exports">
+                <Field Id="Exports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Imports">
+                <Field Id="Imports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Geography/Major Settlements">
+                <Field Id="Geography/Major Settlements"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Indigenous Life Forms">
+                <Field Id="Indigenous Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Moon">
+                <Field Id="Moon"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Planet">
+                <Field Id="Planet"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_System">
+                <Field Id="System"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Aiur_Population">
+                <Field Id="Population"/>
+            </Text>
+        </Instances>
+        <Instances Id="Korhal IV">
+            <Image Image="Assets\Textures\loading-korhal.dds">
+                <Field Id="Background"/>
+            </Image>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Allegiance">
+                <Field Id="Allegiance"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Axial Tilt/Climate">
+                <Field Id="Axial Tilt/Climate"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Content">
+                <Field Id="Content"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Content_001">
+                <Field Id="Content" Index="1"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Content_002">
+                <Field Id="Content" Index="2"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Content_003">
+                <Field Id="Content" Index="3"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Content_004">
+                <Field Id="Content" Index="4"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Content_005">
+                <Field Id="Content" Index="5"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Diameter/Gravity">
+                <Field Id="Diameter/Gravity"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Dominant Life Forms">
+                <Field Id="Dominant Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Dominant Terrain">
+                <Field Id="Dominant Terrain"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Exports">
+                <Field Id="Exports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Geography/Major Settlements">
+                <Field Id="Geography/Major Settlements"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Imports">
+                <Field Id="Imports"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Indigenous Life Forms">
+                <Field Id="Indigenous Life Forms"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Moon">
+                <Field Id="Moon"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Planet">
+                <Field Id="Planet"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Population">
+                <Field Id="Population"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_System">
+                <Field Id="System"/>
+            </Text>
+            <Text Text="UserData/LibertyPlanets/Korhal IV_Introduction">
+                <Field Id="Introduction"/>
+            </Text>
+        </Instances>
+    </CUser>
+    <CUser id="LibertyLadderMaps">
+        <Fields Id="Map Name" Type="Text" EditorColumn="1"/>
+        <Fields Id="Map Player Num" Type="Int" EditorColumn="2"/>
+        <Fields Id="Map Author" Type="Text" EditorColumn="3"/>
+        <Fields Id="Map Preview Image Path" Type="String" EditorColumn="4"/>
+        <Fields Id="Map Description" Type="Text" EditorColumn="5"/>
+        <Fields Id="Map Size" Type="Text" EditorColumn="6"/>
+        <Instances Id="[Default]">
+            <String String="Assets/Textures/WoLGlues/LadderMaps/">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/[Default]_Map Author">
+                <Field Id="Map Author"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/[Default]_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+        <Instances Id="Blistering Sands LE">
+            <Int Int="2">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Blistering_Sands.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Blistering Sands LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Blistering Sands LE_Map Author">
+                <Field Id="Map Author"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Blistering Sands LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Blistering Sands LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+        <Instances Id="Desert Oasis LE">
+            <Int Int="2">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Desert_Oasis.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Desert Oasis LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Desert Oasis LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Desert Oasis LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+        <Instances Id="Kulas Ravine LE">
+            <Int Int="4">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Kulas_Ravine.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Kulas Ravine LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Kulas Ravine LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Kulas Ravine LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+        </Instances>
+        <Instances Id="Lost Temple LE">
+            <Int Int="4">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Lost_Temple.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Lost Temple LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Lost Temple LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Lost Temple LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+        <Instances Id="Metalopolis LE">
+            <Int Int="2">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Metalopolis.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Metalopolis LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Metalopolis LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Metalopolis LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+        <Instances Id="Scrap Station LE">
+            <Int Int="2">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Scrap_Station.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Scrap Station LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Scrap Station LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Scrap Station LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+        <Instances Id="Steppes of War LE">
+            <Int Int="2">
+                <Field Id="Map Player Num"/>
+            </Int>
+            <String String="Assets/Textures/WoLGlues/LadderMaps/Steppes_of_War.png">
+                <Field Id="Map Preview Image Path"/>
+            </String>
+            <Text Text="UserData/LibertyLadderMaps/Steppes of War LE_Map Description">
+                <Field Id="Map Description"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Steppes of War LE_Map Name">
+                <Field Id="Map Name"/>
+            </Text>
+            <Text Text="UserData/LibertyLadderMaps/Steppes of War LE_Map Size">
+                <Field Id="Map Size"/>
+            </Text>
+        </Instances>
+    </CUser>
+</Catalog>

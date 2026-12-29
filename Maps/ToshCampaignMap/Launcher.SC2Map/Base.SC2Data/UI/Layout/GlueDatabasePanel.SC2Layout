@@ -1,0 +1,1094 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+<Include path="UI/Layout/GlueDatabaseWorldsDetailPanel.SC2Layout"/>
+<Include path="UI/Layout/GlueDatabaseCharacterPanel.SC2Layout"/>
+<Include path="UI/Layout/GlueDatabaseArmamentPanel.SC2Layout"/>
+<Include path="UI/Layout/WoLButtonTemplates.SC2Layout"/>
+
+    <Frame type="Button" name="DatabaseSectionButton">
+        <Width val="1026"/>
+        <Height val="406"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+
+        <Animation name="Hovered">
+            <Event event="OnMouseEnter" action="Reset, Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse, Play"/>
+            
+            <Controller type="Fade" end="Pause" frame="$this/BGMask">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time=".2" value="0" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="BackgroundImage">
+            <Anchor side="Top" relative="$parent/BG" pos="Min" offset="-13"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Min" offset="-13"/>
+            <Anchor side="Bottom" relative="$parent/BG" pos="Max" offset="13"/>
+            <Anchor side="Right" relative="$parent/BG" pos="Max" offset="13"/>
+            <Texture val="Assets\Textures\ui_battlenet_glue_coop_mutators_backgroundborder.dds"/>
+            <Tiled val="True"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="BG">
+            <Width val="1000"/>
+            <Height val="380"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Braxis.png"/>
+        </Frame>
+
+        <Frame type="Image" name="BGMask">
+            <Anchor side="Top" relative="$parent/BG" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/BG" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent/BG" pos="Max" offset="0"/>
+            <Texture val="@UI/SC2_UI_UserProfile_Campaign_Banner_Gradient"/>
+        </Frame>
+        
+        <Frame type="Image" name="TopHexPattern">
+            <Anchor side="Top" relative="$parent/BG" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/BG" pos="Mid" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\ui_battlenet_glues_pageassets_dialog_hexpattern_new.dds"/>
+        </Frame>
+        
+        <Frame type="Image" name="BottomHexPattern">
+            <Anchor side="Bottom" relative="$parent/BG" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/BG" pos="Mid" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\ui_battlenet_glues_pageassets_dialog_hexpattern_new.dds"/>
+            <TextureCoords top="1.0" left="1.0" bottom="0.0" right="0.0"/>
+        </Frame>
+
+        <Frame type="Label" name="Detail">
+            <Anchor side="Left" relative="$parent/BG" pos="Min" offset="10"/>
+            <Anchor side="Bottom" relative="$parent/BG" pos="Max" offset="0"/>
+            <Text val="Explore various worlds around Koprulu Sector."/>
+            <Style val="DatabaseSectionContent"/>
+        </Frame>
+
+        <Frame type="Label" name="Header">
+            <Anchor side="Left" relative="$parent/Detail" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Detail" pos="Min" offset="0"/>
+            <Text val="Worlds"/>
+            <Style val="DatabaseSectionHeader"/>
+        </Frame>
+    </Frame>
+
+
+    <Frame type="ScrollableFrame" name="DatabaseSectionSelectionPanel">
+        <AcceptsMouse val="True"/>
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$this/Item4" pos="Max" offset="0"/>
+
+            <Frame type="Frame" name="Item1" template="GlueDatabasePanel/DatabaseSectionButton">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+                <Frame type="Image" name="BG">
+                    <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Carrier.png"/>
+                    <TextureCoords left="1" top="0" right="0" bottom="1"/>
+                </Frame>
+                <Frame type="Label" name="Detail">
+                    <Text val="Take a look at the most deadly weapons across Koprulu Sector."/>
+                </Frame>
+                <Frame type="Label" name="Header">
+                    <Text val="Armaments"/>
+                </Frame>
+            </Frame>
+            <Frame type="Frame" name="Item2" template="GlueDatabasePanel/DatabaseSectionButton">
+                <Anchor side="Top" relative="$parent/Item1" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+                <Frame type="Image" name="BG">
+                    <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Overmind.png"/>
+                </Frame>
+                <Frame type="Label" name="Detail">
+                    <Text val="Meet different characters in StarCraft history."/>
+                </Frame>
+                <Frame type="Label" name="Header">
+                    <Text val="Characters"/>
+                </Frame>
+            </Frame>
+            <Frame type="Frame" name="Item3" template="GlueDatabasePanel/DatabaseSectionButton">
+                <Anchor side="Top" relative="$parent/Item2" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+                <Frame type="Image" name="BG">
+                    <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/SonsOfKorhal.png"/>
+                    <TextureCoords left="1" top="0" right="0" bottom="1"/>
+                </Frame>
+                <Frame type="Label" name="Detail">
+                    <Text val="Witness remarkable moments in this universe."/>
+                </Frame>
+                <Frame type="Label" name="Header">
+                    <Text val="Events"/>
+                </Frame>
+            </Frame>
+            <Frame type="Frame" name="Item4" template="GlueDatabasePanel/DatabaseSectionButton">
+                <Anchor side="Top" relative="$parent/Item3" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+                <Frame type="Image" name="BG">
+                    <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Braxis.png"/>
+                </Frame>
+                <Frame type="Label" name="Detail">
+                    <Text val="Visit various worlds in Koprulu Sector."/>
+                </Frame>
+                <Frame type="Label" name="Header">
+                    <Text val="Worlds"/>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <Frame type="ScrollBar" name="ScrollBar">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Orientation val="Vertical"/>
+            <Width val="24.000000"/>
+            <StepValue val="50.000000"/>
+            <Continuous val="true"/>
+            <Visible val="true"/>
+            <Frame type="Image" name="Image">
+                <Anchor relative="$parent"/>
+                <Texture val="@UI/StandardScrollBar"/>
+                <TextureType val="NineSlice"/>
+                <Tiled val="true"/>
+            </Frame>
+
+            <Frame type="Button" name="Button">
+                <Frame type="Image" name="NormalImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBarButton"/>
+                    <TextureType val="NineSlice"/>
+                    <StateCount val="2"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Image" name="HoverImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBarButtonHover"/>
+                    <TextureType val="NineSlice"/>
+                    <StateCount val="2"/>
+                    <Tiled val="true"/>
+                </Frame>
+            </Frame>
+        </Frame>        
+    </Frame>
+
+    <Frame type="Frame" name="DatabaseSectionSelectionPanel2_2">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Item4" pos="Max" offset="0"/>
+        <Frame type="Label" name="Intro">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent/Item1" pos="Min" offset="13"/>
+            <Text val="@UI/Database/Select"/>
+            <Style val="PanelGlue"/>
+        </Frame>
+        <Frame type="Button" name="Item1" template="GlueDatabasePanel/DatabaseSectionButton">
+            <Width val="626"/>
+            <Height val="254"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="-20"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="-30"/>
+            <Frame type="Image" name="BG">
+                <Width val="600"/>
+                <Height val="228"/>
+                <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Carrier.png"/>
+                <TextureCoords left="1" top="0" right="0" bottom="1"/>
+            </Frame>
+            <Frame type="Label" name="Detail">
+                <Text val="@UI/Database/ArmamentsDescription"/>
+            </Frame>
+            <Frame type="Label" name="Header">
+                <Text val="@UI/Database/Armaments"/>
+            </Frame>
+        </Frame>
+        <Frame type="Button" name="Item2" template="GlueDatabasePanel/DatabaseSectionButton">
+            <Width val="626"/>
+            <Height val="254"/>
+            <Anchor side="Top" relative="$parent/Item1" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="30"/>
+            <Frame type="Image" name="BG">
+                <Width val="600"/>
+                <Height val="228"/>
+                <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Overmind.png"/>
+            </Frame>
+            <Frame type="Label" name="Detail">
+                <Text val="@UI/Database/CharactersDescription"/>
+            </Frame>
+            <Frame type="Label" name="Header">
+                <Text val="@UI/Database/Characters"/>
+            </Frame>
+        </Frame>
+        <Frame type="Button" name="Item3" template="GlueDatabasePanel/DatabaseSectionButton">
+            <Width val="626"/>
+            <Height val="254"/>
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="20"/>
+            <Anchor side="Left" relative="$parent/Item1" pos="Min" offset="0"/>
+            <Frame type="Image" name="BG">
+                <Width val="600"/>
+                <Height val="228"/>
+                <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/SonsOfKorhal.png"/>
+                <TextureCoords left="1" top="0" right="0" bottom="1"/>
+            </Frame>
+            <Frame type="Label" name="Detail">
+                <Text val="@UI/Database/EventsDescription"/>
+            </Frame>
+            <Frame type="Label" name="Header">
+                <Text val="@UI/Database/Events"/>
+            </Frame>
+        </Frame>
+        <Frame type="Button" name="Item4" template="GlueDatabasePanel/DatabaseSectionButton">
+            <Width val="626"/>
+            <Height val="254"/>
+            <Anchor side="Top" relative="$parent/Item3" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Item2" pos="Min" offset="0"/>
+            <Frame type="Image" name="BG">
+                <Width val="600"/>
+                <Height val="228"/>
+                <Texture val="Assets/Textures/WoLGlues/Database/SectionSelection/Braxis.png"/>
+            </Frame>
+            <Frame type="Label" name="Detail">
+                <Text val="@UI/Database/WorldsDescription"/>
+            </Frame>
+            <Frame type="Label" name="Header">
+                <Text val="@UI/Database/Worlds"/>
+            </Frame>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="DatabaseListItemTemplate">
+        <Anchor side="Left" relative="$this/BGImage" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/BGImage" pos="Max" offset="0"/>
+        <Height val="52.000000"/>
+        <Toggleable val="true"/>
+        <Toggled val="false"/>
+        <DisplayType val="ImageLayer"/>
+        <CollapseLayout val="true"/>
+
+        <Animation name="HoverSound">
+            <Event event="OnMouseEnter" action="Reset,Play" frame="$this"/>
+            <Event event="OnMouseExit" action="Reset,Stop" frame="$this"/>
+
+            <Controller name="Sound_0" type="Sound" end="Stop" frame="$this">
+                <Key type="Sound" time="0" sound="@UI_HoverTick" direction="Both"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="SecondaryClickSound">
+            <Event event="OnClick" action="Reset,Play" frame="$this"/>
+
+            <Controller name="Sound_0" type="Sound" end="Stop" frame="$this">
+                <Key type="Sound" time="0" sound="@UI_SecondaryClick" direction="Both"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="BGImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\UI_Battlenet_Glue_ListBoxFrame.dds" layer="0"/>
+            <TextureType val="Border"/>
+            <Tiled val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <LayerCount val="2"/>
+            <Texture val="Assets\Textures\ui_battlenet_glues_pageassets_standardlistitem_normal.dds" layer="0"/>
+            <Texture val="Assets\Textures\ui_battlenet_glues_pageassets_standardlistitem_selected.dds" layer="1"/>
+            <TextureType val="NineSlice" layer="0"/>
+            <TextureType val="NineSlice" layer="1"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <LayerCount val="2"/>
+            <Texture val="Assets\Textures\ui_battlenet_glues_pageassets_standardlistitem_hover.dds" layer="0"/>
+            <Texture val="Assets\Textures\ui_battlenet_glues_pageassets_standardlistitem_selected.dds" layer="1"/>
+            <TextureType val="NineSlice" layer="0"/>
+            <TextureType val="NineSlice" layer="1"/>
+        </Frame>
+
+
+        <Frame type="Image" name="GlowImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets\Textures\ui_battlenet_glues_pageassets_standardlistitem_border_glow.dds"/>
+            <StateGroup name="ColorState">
+                <DefaultState val="Normal"/>
+            
+                <State name="Selected">
+                    <When type="StateGroup" frame="$parent" SelectedState="Selected"/>
+                    <Action type="SetProperty" frame="$this" Color="154,206,255"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+                
+                <State name="Hover">
+                    <When type="StateGroup" frame="$parent" HoveredState="Hovered"/>
+                    <Action type="SetProperty" frame="$this" Color="77,142,204"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+                
+                <State name="Locked">
+                    <When type="StateGroup" frame="$parent" EmptyState="NotEmpty"/>
+                    <When type="StateGroup" frame="$parent" LockedState="Locked"/>
+                    <Action type="SetProperty" frame="$this" Color="33,60,88"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+
+                <State name="Normal">
+                    <When type="StateGroup" frame="$parent" EmptyState="NotEmpty"/>
+                    <Action type="SetProperty" frame="$this" Color="23,70,110"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+
+                <State name="Empty">
+                    <Action type="SetProperty" frame="$this" Color="33,60,88"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+            </StateGroup>
+        </Frame>
+
+        <Frame type="Label" name="NameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <Text val="MapNameLabel"/>
+            <Style val="DatabaseItemName"/>
+            <Width val="250"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="DatabaseListTemplate">
+        <AcceptsMouse val="True"/>
+        <Width val="350"/>
+        <Height val="640"/>
+
+        <Frame type="Image" name="BackgroundImage">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Texture val="@UI/FilePanelDetailsBorder"/>
+            <TextureType val="NineSlice"/>
+            <Tiled val="false"/>
+            <Width val="350"/>
+            <Height val="640"/>
+        </Frame>
+
+        <Frame type="Label" name="Header">
+            <Anchor side="Top" relative="$parent/BackgroundImage" pos="Min" offset="40"/>
+            <Anchor side="Left" relative="$parent/DataListBox/" pos="Min" offset="10"/>
+            <Style val="ModeSelection"/>
+            <Text val="@UI/Database/Select"/>
+        </Frame>
+
+        <Frame type="Image" name="ListFrame">
+            <Anchor side="Top" relative="$parent/Header" pos="Max" offset="10"/>
+            <Anchor side="Left" relative="$parent/BackgroundImage" pos="Min" offset="35"/>
+            <Anchor side="Bottom" relative="$parent/BackgroundImage" pos="Max" offset="-40"/>
+            <Anchor side="Right" relative="$parent/BackgroundImage" pos="Max" offset="-30"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ContainerBorder"/>
+            <TextureType val="NineSlice"/>
+            <Visible val="False"/>
+        </Frame>
+
+        <Frame type="ScrollableFrame" name="DataListBox">
+            <AcceptsMouse val="True"/>
+            <Anchor side="Top" relative="$parent/ListFrame" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent/ListFrame" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/ListFrame" pos="Max" offset="-5"/>
+            <Anchor side="Right" relative="$parent/ListFrame" pos="Max" offset="-5"/>
+
+            <Frame type="TabControl" name="ContainerFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+                <Anchor side="Bottom" relative="$this/Item18" pos="Max" offset="3"/>
+                <SelectedIndex val="0"/>
+
+                <TabListItem val="Item1"/>
+                <TabListItem val="Item2"/>
+                <TabListItem val="Item3"/>
+                <TabListItem val="Item4"/>
+                <TabListItem val="Item5"/>
+                <TabListItem val="Item6"/>
+                <TabListItem val="Item7"/>
+                <TabListItem val="Item8"/>
+                <TabListItem val="Item9"/>
+                <TabListItem val="Item10"/>
+                <TabListItem val="Item11"/>
+                <TabListItem val="Item12"/>
+                <TabListItem val="Item13"/>
+                <TabListItem val="Item14"/>
+                <TabListItem val="Item15"/>
+                <TabListItem val="Item16"/>
+                <TabListItem val="Item17"/>
+                <TabListItem val="Item18"/>
+
+                <Frame type="Button" name="Item1" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Frame type="Label" name="NameLabel">
+                        <Text val="Mar Sara"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="Item2" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item1" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item1" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item3" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item2" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item2" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item4" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item3" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item3" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item5" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item4" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item4" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item6" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item5" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item5" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item7" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item6" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item6" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item8" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item7" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item7" pos="Min" offset="0"/>
+                </Frame>
+
+
+                <Frame type="Button" name="Item9" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item8" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item8" pos="Min" offset="0"/>
+                </Frame>
+
+
+                <Frame type="Button" name="Item10" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item9" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item9" pos="Min" offset="0"/>
+                </Frame>
+
+
+                <Frame type="Button" name="Item11" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item10" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item10" pos="Min" offset="0"/>
+                </Frame>
+
+
+                <Frame type="Button" name="Item12" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item11" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item11" pos="Min" offset="0"/>
+                </Frame>
+
+
+                <Frame type="Button" name="Item13" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item12" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item12" pos="Min" offset="0"/>
+                </Frame>
+
+
+                <Frame type="Button" name="Item14" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item13" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item13" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item15" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item14" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item14" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item16" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item15" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item15" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item17" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item16" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item16" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item18" template="GlueDatabasePanel/DatabaseListItemTemplate">
+                    <Anchor side="Top" relative="$parent/Item17" pos="Max" offset="#VerticalItemGap"/>
+                    <Anchor side="Left" relative="$parent/Item17" pos="Min" offset="0"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="ScrollBar" name="ScrollBar">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Orientation val="Vertical"/>
+                <Width val="24.000000"/>
+                <StepValue val="52.000000"/>
+                <Continuous val="true"/>
+
+                <Frame type="Image" name="Image">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBar"/>
+                    <TextureType val="NineSlice"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Button" name="Button">
+                    <Frame type="Image" name="NormalImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButton"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+
+                    <Frame type="Image" name="HoverImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButtonHover"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+                </Frame>
+            </Frame>
+        </Frame>
+	</Frame>
+
+    <Frame type="Frame" name="DatabaseListPanelTemplate">
+        <Width val="1085"/>
+        <Height val="620"/>
+
+        <Frame type="Image" name="Border">
+            <Anchor relative="$parent"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ContainerBorder"/>
+            <TextureType val="NineSlice"/>
+            <Tiled val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="BG">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="4"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-4"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="4"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-4"/>
+            <Texture val="Assets\Textures\loading-marsara.dds"/>
+        </Frame>
+
+        <Frame type="Button" name="FurtherRead" template="WoLButtonTemplates/StandardButtonAlternateTemplate">
+            <Anchor side="Bottom" relative="$parent\BG" pos="Max" offset="-20"/>
+            <Anchor side="Right" relative="$parent\BG" pos="Max" offset="-40"/>
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Database/ReadMore"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Label" name="SystemNameLabel">
+            <Anchor side="Top" relative="$parent/BG" pos="Min" offset="30"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Min" offset="40"/>
+            <Style val="PlanetIntroSystemName"/>
+            <Text val="Fringe World, Sara System"/>
+        </Frame>
+
+        <Frame type="Label" name="PlanetNameLabel">
+            <Anchor side="Top" relative="$parent/SystemNameLabel" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/SystemNameLabel" pos="Min" offset="0"/>
+            <Style val="MainPanelGlueTitle"/>
+            <Text val="MAR SARA"/>
+        </Frame>
+
+        <Frame type="Label" name="InfoLabel">
+            <Width val="450"/>
+            <Anchor side="Top" relative="$parent/PlanetNameLabel" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/PlanetNameLabel" pos="Min" offset="0"/>
+            <Style val="PlanetIntroContent"/>
+            <Text val="Mar Sara was the eighth colony world settled by the old Terran Confederacy. Although the planet is considered a backwater, its mining industry was once seen as a key strategic asset. It was overrun by the zerg and later incinerated by the protoss. Intrepid terrans terraformed and re-colonized Mar Sara in 2502."/>
+        </Frame>
+
+    </Frame>
+
+
+    <Frame type="Frame" name="DatabasePanel">
+        <StateGroup name="DisplayToggle">
+            <DefaultState val="SectionSelection"/>
+            <State name="SectionSelection">
+                <When type="AnimationState" DisplayToggle="SectionSelection"/>
+                <Action type="SetProperty" frame="$this/DatabaseSectionSelection" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MainPageName" Text="@UI/Database/Title"/>
+                <Action type="SetProperty" frame="$this/Armaments" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Characters" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Events" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Worlds" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainPageName" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HomePageBG" Texture="Assets\Textures\ui_screens_default_nebula01.dds"/>
+            </State>
+
+            <State name="Armaments">
+                <When type="AnimationState" DisplayToggle="Armaments"/>
+                <Action type="SetProperty" frame="$this/Armaments" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame/SectionPageName" Text="@UI/Database/Back"/>
+                <Action type="SetProperty" frame="$this/DatabaseSectionSelection" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Characters" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Events" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Worlds" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainPageName" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HomePageBG" Texture="Assets\Textures\ui_screens_default_nebula01.dds"/>
+            </State> 
+
+            <State name="Characters">
+                <When type="AnimationState" DisplayToggle="Characters"/>
+                <Action type="SetProperty" frame="$this/Characters" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame/SectionPageName" Text="@UI/Database/Back"/>
+                <Action type="SetProperty" frame="$this/DatabaseSectionSelection" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Armaments" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Events" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Worlds" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainPageName" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HomePageBG" Texture="Assets\Textures\ui_screens_default_nebula01.dds"/>
+            </State> 
+
+            <State name="Events">
+                <When type="AnimationState" DisplayToggle="Events"/>
+                <Action type="SetProperty" frame="$this/Events" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame/SectionPageName" Text="@UI/Database/Back"/>
+                <Action type="SetProperty" frame="$this/DatabaseSectionSelection" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Armaments" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Characters" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Worlds" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainPageName" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HomePageBG" Texture="Assets\Textures\ui_screens_default_nebula01.dds"/>
+            </State> 
+
+            <State name="Worlds">
+                <When type="AnimationState" DisplayToggle="Worlds"/>
+                <Action type="SetProperty" frame="$this/Worlds" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame/SectionPageName" Text="@UI/Database/Back"/>
+                <Action type="SetProperty" frame="$this/DatabaseSectionSelection" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Armaments" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Characters" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Events" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainPageName" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SectionPageNameFrame" Visible="True"/>
+            </State> 
+        </StateGroup>
+
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="255"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBG">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="150"/>
+            <Texture val="Assets\Textures\ui_screens_default_nebula01.dds"/>
+        </Frame>
+
+        <Frame type="CutsceneFrame" name="BackgroundCutsceneFrame">
+            <Visible val="false"/>
+            <Anchor relative="$parent/HomePageBG"/>
+            <File val="Cutscenes/CDJimRaynor.SC2Cutscene"/>
+            <AutoPlay val="true"/>
+            <Animation name="OnShown">
+                <Event event="OnShown" action="Reset,Play" />
+                <Controller type="Cutscene" end="Stop">
+                  <Key type="Cutscene" time="0.0" action="Bookmark" bookmark="Stand Start" />
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMask">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MainBGMask.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Text val="@UI/Database/Title"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="Frame" name="SectionPageNameFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="600"/>
+            <Height val="45"/>
+
+            <Frame type="Button" name="BackButton" template="StandardBattlenetTemplates/BattlenetStandardBackButtonTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Width val="65"/>
+                <Height val="45"/>
+            </Frame>
+
+            <Frame type="Label" name="SectionPageName">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/BackButton" pos="Max" offset="10"/>
+                <Text val="@UI/Database/Title"/>
+                <Style val="MainPanelGlueTitle"/>
+            </Frame>
+        </Frame>
+    
+        <Frame type="Frame" name="DatabaseSectionSelection" template="GlueDatabasePanel/DatabaseSectionSelectionPanel2_2">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+        </Frame>
+
+        <Frame type="Frame" name="Armaments">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+
+            <StateGroup name="DetailToggle">
+                <DefaultState val="Preview"/>
+
+                <State name="Preview">
+                    <When type="AnimationState" DetailToggle="Preview"/>
+                    <Action type="SetProperty" frame="$this/ArmamentMainPage" Visible="True"/>
+                    <Action type="SetProperty" frame="$this/ArmamentDetailPage" Visible="False"/>
+                </State>
+
+                <State name="Detail">
+                    <When type="AnimationState" DetailToggle="Detail"/>
+                    <Action type="SetProperty" frame="$this/ArmamentMainPage" Visible="False"/>
+                    <Action type="SetProperty" frame="$this/ArmamentDetailPage" Visible="True"/>
+                </State> 
+            </StateGroup>
+           
+<!--           <Frame type="Button" name="UnitSelectionTerran" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/RaceSelection" pos="Max" offset="20"/>
+                <Anchor side="Left" relative="$parent/RaceSelection" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/RaceSelection" pos="Max" offset="0"/>
+           </Frame>
+
+           <Frame type="Button" name="UnitSelection2" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/UnitSelectionTerran" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/UnitSelectionTerran" pos="Max" offset="20"/>
+           </Frame>
+
+           <Frame type="Button" name="UnitSelection3" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/UnitSelectionTerran" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/UnitSelection2" pos="Max" offset="20"/>
+           </Frame>
+!-->
+
+           <Frame type="Frame" name="ArmamentMainPage">            
+               <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>   
+
+               <Frame type="Frame" name="RaceSelection" template="GlueDatabaseArmamentPanel/ArmamentRaceSelectionPanel">
+                    <Width val="1209"/>
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+               </Frame>    
+
+               <Frame type="Frame" name="UnitSelection" template="GlueDatabaseArmamentPanel/ArmamentUnitSelectionPanel">
+                    <Anchor side="Top" relative="$parent/RaceSelection" pos="Max" offset="20"/>
+                    <Anchor side="Left" relative="$parent/RaceSelection" pos="Min" offset="-100"/>
+                    <Anchor side="Right" relative="$parent/RaceSelection" pos="Max" offset="100"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+               </Frame>
+           </Frame>
+
+            <Frame type="Frame" name="ArmamentDetailPage">
+               <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>  
+
+                <Frame type="Image" name="BG">
+                    <Anchor relative="$parent"/>
+                    <Texture val=""/>
+                </Frame>
+            </Frame>
+
+        </Frame>
+
+        <Frame type="Frame" name="Characters">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+
+            <StateGroup name="DetailToggle">
+                <DefaultState val="Preview"/>
+
+                <State name="Preview">
+                    <When type="AnimationState" DetailToggle="Preview"/>
+                    <Action type="SetProperty" frame="$this/CharacterSelection" Visible="True"/>
+                    <Action type="SetProperty" frame="$parent/BackgroundCutsceneFrame" Visible="False"/>
+                    <Action type="SetProperty" frame="$this/CharacterDetail" Visible="False"/>
+                </State>
+
+                <State name="Detail">
+                    <When type="AnimationState" DetailToggle="Detail"/>
+                    <Action type="SetProperty" frame="$this/CharacterSelection" Visible="False"/>
+                    <Action type="SetProperty" frame="$parent/BackgroundCutsceneFrame" Visible="True"/>
+                    <Action type="SetProperty" frame="$this/CharacterDetail" Visible="True"/>
+                </State> 
+            </StateGroup>
+
+            <Frame type="Frame" name="CharacterSelection" template="GlueDatabaseCharacterPanel/CharacterSelection">
+                <Anchor relative="$parent"/>                
+            </Frame>
+
+            <Frame type="Frame" name="CharacterDetail" template="GlueDatabaseCharacterPanel/CharacterDetailPanel">
+                <Anchor relative="$parent"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="Events">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+          
+            <Frame type="Frame" name="PlanetListInfoPanel" template="GlueDatabasePanel/DatabaseListPanelTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+
+            <Frame type="Frame" name="PlanetList" template="GlueDatabasePanel/DatabaseListTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="Worlds">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+          
+            <StateGroup name="DetailToggle">
+                <DefaultState val="Preview"/>
+
+                <State name="Preview">
+                    <When type="AnimationState" DetailToggle="Preview"/>
+                    <Action type="SetProperty" frame="$this/PlanetListInfoPanel" Visible="True"/>
+                    <Action type="SetProperty" frame="$this/PlanetList" Visible="True"/>
+                    <Action type="SetProperty" frame="$this/PlanetDetail" Visible="False"/>
+                </State>
+
+                <State name="Detail">
+                    <When type="AnimationState" DetailToggle="Detail"/>
+                    <Action type="SetProperty" frame="$this/PlanetListInfoPanel" Visible="False"/>
+                    <Action type="SetProperty" frame="$this/PlanetList" Visible="False"/>
+                    <Action type="SetProperty" frame="$this/PlanetDetail" Visible="True"/>
+                </State> 
+            </StateGroup>
+
+            <Frame type="Frame" name="PlanetListInfoPanel" template="GlueDatabasePanel/DatabaseListPanelTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            </Frame>
+
+            <Frame type="Frame" name="PlanetList" template="GlueDatabasePanel/DatabaseListTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            </Frame>
+            
+            <Frame type="Frame" name="PlanetDetail">
+                <Anchor side="Top" relative="$parent/PlanetListInfoPanel" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/PlanetListInfoPanel" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/PlanetList" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/PlanetListInfoPanel" pos="Max" offset="0"/>
+
+                <Frame type="ScrollableFrame" name="DetailFrame">
+                    <Anchor relative="$parent"/>
+                    <AcceptsMouse val="True"/>
+
+                    <Frame type="Frame" name="ContainerFrame">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Bottom" relative="$this/Item8" pos="Max" offset="30"/>
+
+                        <Frame type="Frame" name="Info" template="GlueDatabaseWorldsDetailPanel/DetailInfoFrame">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        </Frame>                        
+
+                        <Frame type="Frame" name="Item0" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$parent/Info" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="Item1" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="Item2" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="Item3" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="Item4" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="Item5" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+                 
+                        <Frame type="Frame" name="Item6" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="Item7" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$sibling-1" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$sibling-1" pos="Max" offset="0"/>
+                            <CollapseLayout val="true"/>
+                        </Frame>
+
+                        <Frame type="Button" name="Item8" template="WoLButtonTemplates/StandardButtonAlternateTemplate">
+                            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                            <Width val="300"/>
+                            <Frame type="Label" name="Label">
+                                <Text val="@UI/Database/Planets/ViewPlanet"/>
+                            </Frame>
+                        </Frame>
+                    </Frame>
+
+                    <Frame type="ScrollBar" name="ScrollBar">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+                        <Animation name="ResetPosition">
+                            <Event event="OnShown" action="Reset,Play"/>
+                            <Controller type="Property" end="Pause" property="Value">
+                                <Key type="Property" time="0.0" value="0"/>
+                            </Controller>
+                        </Animation>
+
+                        <Orientation val="Vertical"/>
+                        <Width val="24.000000"/>
+                        <StepValue val="50.000000"/>
+                        <Continuous val="true"/>
+                        <Visible val="true"/>
+                        <Frame type="Image" name="Image">
+                            <Anchor relative="$parent"/>
+                            <Texture val="@UI/StandardScrollBar"/>
+                            <TextureType val="NineSlice"/>
+                            <Tiled val="true"/>
+                        </Frame>
+
+                        <Frame type="Button" name="Button">
+                            <Frame type="Image" name="NormalImage">
+                                <Anchor relative="$parent"/>
+                                <Texture val="@UI/StandardScrollBarButton"/>
+                                <TextureType val="NineSlice"/>
+                                <StateCount val="2"/>
+                                <Tiled val="true"/>
+                            </Frame>
+
+                            <Frame type="Image" name="HoverImage">
+                                <Anchor relative="$parent"/>
+                                <Texture val="@UI/StandardScrollBarButtonHover"/>
+                                <TextureType val="NineSlice"/>
+                                <StateCount val="2"/>
+                                <Tiled val="true"/>
+                            </Frame>
+                        </Frame>
+                    </Frame>        
+                </Frame>
+
+            </Frame>
+        </Frame>
+
+
+    </Frame>
+</Desc>

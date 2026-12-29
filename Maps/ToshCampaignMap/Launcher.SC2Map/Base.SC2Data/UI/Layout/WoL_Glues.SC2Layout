@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+<Include path="UI/Layout/SWF_Mimic.SC2Layout"/>
+<Include path="UI/Layout/GlueLeftPanels.SC2Layout"/>
+<Include path="UI/Layout/GlueRightPanels.SC2Layout"/>
+<Include path="UI/Layout/WoL_Buttons.SC2Layout"/>
+<Include path="UI/Layout/GlueSearchPanelBlue.SC2Layout"/>
+<Include path="UI/Layout/GlueSearchPanelOrange.SC2Layout"/>
+<Include path="UI/Layout/GlueMainPanel.SC2Layout"/>
+<Include path="UI/Layout/GlueHomePagePanel.SC2Layout"/>
+<Include path="UI/Layout/GlueCommunityPanel.SC2Layout"/>
+<Include path="UI/Layout/MultiPlayerMapVetoTemplates.SC2Layout"/>
+<Include path="UI/Layout/GlueDatabasePanel.SC2Layout"/>
+<Include path="UI/Layout/GluePlayerProfilePanel.SC2Layout"/>
+<Include path="UI/Layout/GlueAchievementPanel.SC2Layout"/>
+<Include path="UI/Layout/GlueLadderPanel.SC2Layout"/>
+
+    <Frame type="Frame" name="GameUI/UIContainer/FullscreenLowerContainer" file="GameUI">
+        <Frame type="Frame" name="WoLGlues">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="1600"/>
+            <Height val="1200"/>
+
+            <Animation name="DatabaseShow">
+                <Event event="DatabaseShow" action="DirectionForward,Play" frame="$this"/>
+
+                <Controller name="Fade" type="Fade" end="Pause">
+                    <Key type="Curve" time="0.0" value="255" in="Linear"/>
+                </Controller>
+            </Animation>
+
+            <Animation name="DatabaseHide">
+                <Event event="DatabaseHide" action="DirectionForward,Play" frame="$this"/>
+
+                <Controller name="Fade" type="Fade" end="Pause">
+                    <Key type="Curve" time="0.0" value="0" in="Linear"/>
+                </Controller>
+            </Animation>
+
+            <Animation name="TopMovement">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$this"/>
+
+                <Controller type="Anchor" end="Pause" frame="$this/TopHeader" side="Top" relative="True">
+                    <Key type="Curve" time="0.0" value="-800" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="0.45" value="50" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="0.66" value="0" out="Fast" in="Slow"/>
+                </Controller>
+
+                <Controller type="Anchor" end="Pause" frame="$this/WoLGlueMainPanel" side="Top" relative="True">
+                    <Key type="Curve" time="0.0" value="-1500" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="0.7" value="-1500" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="1.00" value="150" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="1.20" value="0" out="Fast" in="Slow"/>
+                </Controller>
+
+                <Controller type="Event" end="Pause" frame="$this/WoLGlueMainPanel">
+                    <Key type="Event" time="0" event="BottomMovementStart"/>
+                </Controller>
+            </Animation>
+
+            <Animation name="PanelsBirthShow">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$this"/>
+
+                <Controller type="Fade" end="Pause" frame="$this/GlueNavigationPanel">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="1.85" value="0" in="Fast"/>
+                    <Key type="Curve" time="2.00" value="255" in="Fast"/>
+                </Controller>
+
+                <Controller type="Fade" end="Pause" frame="$this/GluePartyPanel">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="1.85" value="0" in="Fast"/>
+                    <Key type="Curve" time="2.00" value="255" in="Fast"/>
+                </Controller>
+            </Animation>
+
+            <Frame type="Frame" name="WoLGlueMainPanel">
+                <Animation name="BottomMovement">
+                    <Event event="BottomMovementStart" action="DirectionForward,Play" frame="$this"/>
+
+                    <Controller type="Sound" end="Stop">
+                        <Key type="Sound" time="0" sound="@UI_ActionButtonSelect"/>
+                    </Controller>
+                
+                    <Controller type="Anchor" end="Pause" frame="$this/GlueBottomBorder" side="Top" relative="True">
+                        <Key type="Curve" time="0.0" value="0" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="0.93" value="0" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="0.96" value="3" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="1.06" value="5" out="Fast" in="Fast"/>
+                        <Key type="Curve" time="1.26" value="8" out="Fast" in="Fast"/>
+                        <Key type="Curve" time="2.03" value="8" out="Fast" in="Fast"/>
+                        <Key type="Curve" time="2.20" value="-10" out="Smooth" in="Smooth"/>
+                        <Key type="Curve" time="2.33" value="-12" out="Smooth" in="Smooth"/>
+                        <Key type="Curve" time="2.40" value="-22" out="Smooth" in="Smooth"/>
+                    </Controller>
+
+                    <Controller type="Anchor" end="Pause" frame="$this/GlueBottomBorder" side="Left" relative="True">
+                        <Key type="Curve" time="0.0" value="0" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="1.73" value="0" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="1.93" value="-6" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="2.03" value="-6" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="2.16" value="0" out="Smooth" in="Smooth"/>
+                    </Controller>
+
+                    <Controller type="Anchor" end="Pause" frame="$this/GlueBottomBorder" side="Right" relative="True">
+                        <Key type="Curve" time="0.0" value="0" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="1.73" value="0" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="1.93" value="6" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="2.03" value="6" out="Fast" in="Slow"/>
+                        <Key type="Curve" time="2.16" value="0" out="Smooth" in="Smooth"/>
+                    </Controller>
+
+                </Animation>
+                
+
+                <Anchor side="Top" relative="$parent" pos="Min" offset="251"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Width val="1600"/>
+                <Height val="1100"/>
+                
+                <StateGroup name="PanelSwitchDisplay">
+                    <DefaultState val="FirstShown"/>
+                    
+                    <State name="FirstShown">
+                        <When type="AnimationState" PanelSwitchDisplay="FirstShown"/>
+                        <Action type="SendEvent" frame="$this/MainPanelHomePage" event="HomeBirthStart"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Singleplayer">
+                        <When type="AnimationState" PanelSwitchDisplay="SinglePlayer"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="True"/>
+                    </State>
+
+                    <State name="Multiplayer">
+                        <When type="AnimationState" PanelSwitchDisplay="MultiPlayer"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="HomePage">
+                        <When type="AnimationState" PanelSwitchDisplay="HomePage"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Profile">
+                        <When type="AnimationState" PanelSwitchDisplay="Profile"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Achievement">
+                        <When type="AnimationState" PanelSwitchDisplay="Achievement"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Ladder">
+                        <When type="AnimationState" PanelSwitchDisplay="Ladder"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Database">
+                        <When type="AnimationState" PanelSwitchDisplay="Database"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Community">
+                        <When type="AnimationState" PanelSwitchDisplay="Community"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="Help">
+                        <When type="AnimationState" PanelSwitchDisplay="Help"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+
+                    <State name="None">
+                        <When type="AnimationState" PanelSwitchDisplay="None"/>
+                        <Action type="SetProperty" frame="$this/MainPanelHomePage" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelPlayMultiplayer" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCommunity" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelDatabase" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelProfile" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelAchievement" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelLadder" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/MainPanelCampaign" Visible="False"/>
+                    </State>
+                </StateGroup>
+
+                <Frame type="Image" name="GlueTopBorder">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="-321"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="40"/>
+                    <Texture val="Assets/Textures/WoLGlues/GlueTopBorder.dds"/>
+                    <Unclipped val="true"/>
+                </Frame>
+
+                <Frame type="Image" name="GlueLeftBorder">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="11"/>
+                    <Texture val="Assets/Textures/WoLGlues/GlueLeftBorder.dds"/>
+                </Frame>
+
+                <Frame type="Image" name="GlueRightBorder">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-11"/>
+                    <Texture val="Assets/Textures/WoLGlues/GlueRightBorder.dds"/>
+                </Frame>
+
+                <Frame type="Image" name="GlueBottomBorderBG">
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="32"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-31"/>
+                    <Anchor side="Bottom" relative="$parent/GlueLeftBorder" pos="Max" offset="0"/>
+                    <Texture val="Assets/Textures/WoLGlues/GlueBottom_BG.dds"/>
+                </Frame>
+
+                <Frame type="Image" name="GlueBottomBorder">
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="11"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-11"/>
+                    <Anchor side="Top" relative="$parent/GlueBottomBorderBG" pos="Min" offset="-40"/>
+                    <Texture val="Assets/Textures/WoLGlues/GlueBottom.dds"/>
+                </Frame>
+
+                <Frame type="Image" name="MainPanelBG">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                    <Texture val="Assets/Textures/WoLGlues/MainPanel/MainBG.dds"/>
+                    <Alpha val="150"/>
+                </Frame>
+                
+                <Frame type="Frame" name="MainPanelCampaign" template="GlueMainPanel/ToshCampaignPanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+                <Frame type="Frame" name="MainPanelPlayMultiplayer" template="GlueMainPanel/PlayMultiplayerPanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+
+                <Frame type="Frame" name="MainPanelHomePage" template="GlueHomePagePanel/HomePagePanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                    <Animation name="HomeBirthStart">
+                        <Event event="HomeBirthStart" action="Reset,Play" frame="$this"/>
+
+                        <Controller type="Fade" end="Pause" frame="$this">
+                            <Key type="Curve" time="0" value="0" out="Fast"/>
+                            <Key type="Curve" time="1.5" value="0" out="Fast"/>
+                            <Key type="Curve" time="1.6" value="255" in="Fast"/>
+                        </Controller>
+                    </Animation>
+                </Frame>
+
+                <Frame type="Frame" name="MainPanelDatabase" template="GlueDatabasePanel/DatabasePanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+
+                <Frame type="Frame" name="MainPanelLadder" template="GlueLadderPanel/LadderPanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+
+                <Frame type="Frame" name="MainPanelCommunity" template="GlueCommunityPanel/NewsPanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+
+                <Frame type="Frame" name="MainPanelProfile" template="GluePlayerProfilePanel/ProfilePanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+
+                <Frame type="Frame" name="MainPanelAchievement" template="GlueAchievementPanel/AchievementPanel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+                    <Anchor side="Left" relative="$parent/GlueLeftBorder" pos="Max" offset="-10"/>
+                    <Anchor side="Right" relative="$parent/GlueRightBorder" pos="Min" offset="10"/>
+                    <Anchor side="Bottom" relative="$parent/GlueBottomBorderBG" pos="Min" offset="5"/>
+                </Frame>
+
+                <Frame type="Frame" name="LoadingCircle" Template="SWF_Mimic/LoadingCircle">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="-200"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+
+            </Frame>
+
+            <Frame type="Frame" name="TopHeader" Template="SWF_Mimic/TopHeaderAssembled">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="-50"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+            
+            <Frame type="Frame" name="GluePartyPanel" template="GlueRightPanels/PartyPanelTemplate">
+                <Anchor side="Top" relative="$parent/TopHeader/RightHeaderContent" pos="Min" offset="25"/>
+                <Anchor side="Left" relative="$parent/TopHeader/RightHeaderContent" pos="Min" offset="130"/>
+            </Frame>
+
+            <Frame type="Frame" name="GlueNavigationPanel">
+                <Anchor side="Top" relative="$this/GlueSinglePanel" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$this/GlueSinglePanel" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$this/GlueRightPage" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$this/GlueHomePage" pos="Max" offset="0"/>
+
+                <Frame type="Button" name="GlueSinglePanel" template="GlueLeftPanels/SinglePlayerButtonBeta">
+                    <Anchor side="Top" relative="$parent/$parent/TopHeader/LeftHeaderContent" pos="Min" offset="25"/>
+                    <Anchor side="Left" relative="$parent/$parent/TopHeader/LeftHeaderContent" pos="Min" offset="18"/>
+                </Frame>
+
+                <Frame type="Button" name="GlueMultiPanel" template="GlueLeftPanels/MultiPlayerButtonBeta">
+                    <Anchor side="Top" relative="$parent/GlueSinglePanel" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueSinglePanel" pos="Max" offset="-30"/>
+                </Frame>
+
+                <Frame type="Button" name="GlueHomePage" template="WoL_Buttons/HomePageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueSinglePanel" pos="Max" offset="-10"/>
+                    <Anchor side="Left" relative="$parent/$parent/TopHeader/LeftHeaderContent" pos="Min" offset="30"/>
+
+                    <Frame type="Image" name="IconNormal">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconSelected">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="5"/> 
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="GlueMiddlePage1" template="WoL_Buttons/MiddlePageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueHomePage" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueHomePage" pos="Max" offset="-13"/>
+
+                    <Frame type="Image" name="IconNormal">
+                        <Width val="47"/>
+                        <Height val="47"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ProfileButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconHover">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ProfileButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconDisabled">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ProfileButtonHover.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconPressed">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ProfileButtonPressed.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconSelected">
+                        <Width val="47"/>
+                        <Height val="47"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ProfileButtonPressed.dds"/>
+                    </Frame>
+
+                </Frame>
+
+                <Frame type="Button" name="GlueMiddlePage2" template="WoL_Buttons/MiddlePageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueMiddlePage1" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueMiddlePage1" pos="Max" offset="-13"/>
+
+                    <Frame type="Image" name="IconNormal">
+                        <Width val="45"/>
+                        <Height val="47"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\AchievementButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconHover">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\AchievementButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconDisabled">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\AchievementButtonHover.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconPressed">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\AchievementButtonPressed.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconSelected">
+                        <Width val="45"/>
+                        <Height val="47"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\AchievementButtonPressed.dds"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="GlueMiddlePage3" template="WoL_Buttons/MiddlePageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueMiddlePage2" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueMiddlePage2" pos="Max" offset="-13"/>
+
+                    <Frame type="Image" name="IconNormal">
+                        <Width val="49"/>
+                        <Height val="47"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LadderButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconHover">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LadderButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconDisabled">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LadderButtonHover.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconPressed">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LadderButtonPressed.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconSelected">
+                        <Width val="49"/>
+                        <Height val="47"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LadderButtonPressed.dds"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="GlueMiddlePage4" template="WoL_Buttons/MiddlePageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueMiddlePage3" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueMiddlePage3" pos="Max" offset="-13"/>
+
+                    <Frame type="Image" name="IconNormal">
+                        <Width val="49"/>
+                        <Height val="47"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconHover">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconDisabled">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonHover.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconPressed">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonPressed.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconSelected">
+                        <Width val="49"/>
+                        <Height val="47"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonPressed.dds"/>
+                    </Frame>
+                </Frame>
+                <Frame type="Button" name="GlueMiddlePage5" template="WoL_Buttons/MiddlePageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueMiddlePage4" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueMiddlePage4" pos="Max" offset="-13"/>
+
+                    <Frame type="Image" name="IconNormal">
+                        <Width val="54"/>
+                        <Height val="47"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\CommunityButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconHover">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\CommunityButtonNormal.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconDisabled">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\CommunityButtonHover.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconPressed">
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\CommunityButtonPressed.dds"/>
+                    </Frame>
+
+                    <Frame type="Image" name="IconSelected">
+                        <Width val="54"/>
+                        <Height val="47"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Texture val="Assets\Textures\WoLGlues\NavigationPanel\CommunityButtonPressed.dds"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="GlueRightPage" template="WoL_Buttons/RightPageButtonBetaTemplate">
+                    <Anchor side="Top" relative="$parent/GlueMiddlePage5" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/GlueMiddlePage5" pos="Max" offset="-13"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Frame" name="SearchPanel" template="GlueSearchPanelBlue/SearchPanelBlueMain">
+                <Anchor side="Top" relative="$parent/TopHeader" pos="Min" offset="150"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Visible val="false"/>
+            </Frame>
+
+            <Frame type="Frame" name="SearchPanelOrange" template="GlueSearchPanelOrange/SearchPanelOrangeMain">
+                <Anchor side="Top" relative="$parent/TopHeader" pos="Min" offset="150"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Visible val="false"/>
+            </Frame>
+        </Frame>
+
+
+        <Frame type="Frame" name="PopUpWindows">
+            <Anchor relative="$parent"/>
+            <Frame type="Frame" name="MapVetoFrame" template="MultiPlayerMapVetoTemplates/MapVetoFrame">
+                <Visible val="False"/>
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="CutsceneContainer">
+            <Anchor relative="$parent"/>
+
+            <Frame type="CutsceneFrame" name="CutsceneBG">
+                <Anchor relative="$parent"/>
+                <RenderType val="HDR"/>
+                <Fading val="true"/>
+
+                <Animation name="Default">
+                  <Event event="Default" action="Reset,Play" frame="$parent"/>
+                  <Event event="OnShown" action="Reset,Play" frame="$parent"/>
+
+                  <Controller type="Cutscene" end="Pause">
+                    <Key type="Cutscene" time="0.0" action="SetCutscene" file="Cutscenes/MainMenuSpace.SC2Cutscene"/>
+                    <Key type="Cutscene" time="0.0" action="Play"/>
+                  </Controller>
+
+                  <Controller type="Visibility" end="Pause" frame="$parent/BackButton">
+                    <Key type="Bool" time="0.0" value="False"/>
+                  </Controller>
+                </Animation>
+
+                <Animation name="1">
+                  <Event event="1" action="Play" frame="$parent"/>
+                  <Controller type="Cutscene" end="Stop" frame="$this">
+                        <Key type="Cutscene" time="0" action="SetCutscene" file="Cutscenes/DZmarsara.SC2Cutscene"/>
+                        <Key type="Cutscene" time="0" action="Bookmark" bookmark="StandStart"/>
+                        <Key type="Cutscene" time="0" action="Play"/>
+                  </Controller>
+
+                  <Controller type="Visibility" end="Pause" frame="$parent/BackButton">
+                    <Key type="Bool" time="0" value="True"/>
+                  </Controller>
+
+                </Animation>
+
+                <Animation name="2">
+                  <Event event="2" action="Reset,Play" frame="$parent"/>
+
+                  <Controller type="Cutscene" end="Stop">
+                    <Key type="Cutscene" time="0" action="SetCutscene" file="Cutscenes/DZAiur.SC2Cutscene"/>
+                    <Key type="Cutscene" time="0" action="Play"/>
+                    <Key type="Cutscene" time="0" action="Bookmark" bookmark="StandStart"/>                
+                  </Controller>
+
+                  <Controller type="Visibility" end="Pause" frame="$parent/BackButton">
+                    <Key type="Bool" time="0" value="True"/>
+                  </Controller>
+
+                </Animation>
+
+                <Animation name="3">
+                  <Event event="3" action="Reset,Play" frame="$parent"/>
+
+                  <Controller type="Cutscene" end="Stop">
+                    <Key type="Cutscene" time="0" action="SetCutscene" file="Cutscenes/DZKorhal.SC2Cutscene"/>
+                    <Key type="Cutscene" time="0" action="Bookmark" bookmark="Start"/>
+                    <Key type="Cutscene" time="0" action="Play"/>
+                  </Controller>
+
+                  <Controller type="Visibility" end="Pause" frame="$parent/BackButton">
+                    <Key type="Bool" time="0" value="True"/>
+                  </Controller>
+                </Animation>
+
+                <Animation name="4">
+                  <Event event="4" action="Reset,Play" frame="$parent"/>
+
+                  <Controller type="Cutscene" end="Stop">
+                    <Key type="Cutscene" time="0" action="SetCutscene" file="Cutscenes/DZTarsonis.SC2Cutscene"/>
+                    <Key type="Cutscene" time="0" action="Bookmark" bookmark="Start"/>
+                    <Key type="Cutscene" time="0" action="Play"/>
+                  </Controller>
+
+                  <Controller type="Visibility" end="Pause" frame="$parent/BackButton">
+                    <Key type="Bool" time="0" value="True"/>
+                  </Controller>
+                </Animation>
+            </Frame>
+
+            <Frame type="Button" name="BackButton" template="WoLButtonTemplates/StandardButtonTemplate">
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+                <Visible val="false"/>
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Back"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Image" name="BlackMask">
+                <Anchor relative="$parent"/>
+                <Texture val="Assets\Textures\ui_ingame_blackmask.dds"/>
+                <Alpha val="0"/>
+
+                <Animation name="Fade">
+                  <Event event="FadeIn" action="DirectionForward, Play" frame="$parent"/>
+                  <Event event="FadeOut" action="DirectionReverse, Play" frame="$parent"/>
+
+                    <Controller type="Fade" end="Pause">
+                        <Key type="Curve" time="0" value="0" inout="Slow"/>
+                        <Key type="Curve" time="0.5" value="255" inout="Slow"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+        </Frame>
+    </Frame>
+
+</Desc>

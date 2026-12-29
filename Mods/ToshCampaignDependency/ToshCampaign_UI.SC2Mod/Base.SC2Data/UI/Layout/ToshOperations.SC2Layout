@@ -1,0 +1,3708 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Desc>
+  <Frame type="Frame" name="Briefing">
+    <Anchor relative="$parent" />
+    <Frame type="Image" name="Facility">
+      <Anchor side="Left" relative="$parent" pos="Mid" offset="0" />
+      <Anchor side="Right" relative="$parent" pos="Mid" offset="0" />
+      <Anchor side="Top" relative="$parent" pos="Mid" offset="-20" />
+      <Anchor side="Bottom" relative="$parent" pos="Mid" offset="-20" />
+      <Width val="668" />
+      <Height val="745" />
+      <Texture val="Assets/Textures/Tosh01Tactical.tga" />
+      <TextureCoords left="0.21" right="0.79" top="0.18" bottom="0.83" />
+      <Color val="88,230,197" />
+      <Alpha val="155" />
+      <Animation name="Acquire">
+        <Event event="OnShown" action="Reset,Play" />
+        <Controller type="Fade" end="Pause">
+          <Key type="Curve" time="0" value="0" />
+          <Key type="Curve" time="0.65" value="170" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="MapLargeGridFaded">
+      <Anchor side="Top" relative="$parent" pos="Mid" offset="-90" />
+      <Anchor side="Bottom" relative="$parent" pos="Mid" offset="-90" />
+      <Anchor side="Left" relative="$parent" pos="Mid" offset="0" />
+      <Anchor side="Right" relative="$parent" pos="Mid" offset="0" />
+      <Width val="2400" />
+      <Height val="2400" />
+      <Tiled val="True" />
+      <Alpha val="100" />
+      <LayerCount val="2" />
+      <Texture val="Assets/Textures/white.dds" layer="0" />
+      <AlphaLayer val="True" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_storymode_briefing_largegrid.dds" layer="1" />
+      <WrapUV val="True" layer="1" />
+      <TextureCoords left="0" right="8" top="0" bottom="8" layer="1" />
+      <Animation name="UVAnimation">
+        <Event event="OnShown" action="DirectionForward,Play" frame="$parent" />
+        <Event event="EndBriefingEarly" action="Play" frame="$MissionPreviewPanel" />
+        <Controller type="LayerUV" layer="1" side="Top" relative="False" sidelock="True" end="Loop">
+          <Key type="Curve" time="0" value="1" inout="linear" />
+          <Key type="Curve" time="180" value="0" inout="linear" />
+        </Controller>
+        <Controller type="LayerUV" layer="1" side="Left" relative="False" sidelock="True" end="Loop">
+          <Key type="Curve" time="0" value="1" inout="linear" />
+          <Key type="Curve" time="180" value="0" inout="linear" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="MapLargeGrid">
+      <Anchor side="Top" relative="$parent/MapLargeGridFaded" pos="Min" offset="0" />
+      <Anchor side="Bottom" relative="$parent/MapLargeGridFaded" pos="Max" offset="0" />
+      <Anchor side="Left" relative="$parent/MapLargeGridFaded" pos="Min" offset="0" />
+      <Anchor side="Right" relative="$parent/MapLargeGridFaded" pos="Max" offset="0" />
+      <Handle val="Mission2_MapGrid" />
+      <Tiled val="True" />
+      <Alpha val="255" />
+      <LayerCount val="2" />
+      <Texture val="Assets/Textures/white.dds" layer="0" />
+      <AlphaLayer val="True" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_storymode_briefing_largegrid.dds" layer="1" />
+      <WrapUV val="True" layer="1" />
+      <TextureCoords left="0" right="8" top="0" bottom="8" layer="1" />
+      <Animation name="UVAnimation">
+        <Event event="OnShown" action="DirectionForward,Play" frame="$parent" />
+        <Event event="EndBriefingEarly" action="Play" frame="$MissionPreviewPanel" />
+        <Controller type="LayerUV" layer="1" side="Top" relative="False" sidelock="True" end="Loop">
+          <Key type="Curve" time="0" value="1" inout="linear" />
+          <Key type="Curve" time="120" value="0" inout="linear" />
+        </Controller>
+        <Controller type="LayerUV" layer="1" side="Left" relative="False" sidelock="True" end="Loop">
+          <Key type="Curve" time="0" value="1" inout="linear" />
+          <Key type="Curve" time="120" value="0" inout="linear" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Label" name="Caption">
+      <Anchor side="Left" relative="$parent" pos="Mid" offset="0" />
+      <Anchor side="Right" relative="$parent" pos="Mid" offset="0" />
+      <Anchor side="Bottom" relative="$parent" pos="Max" offset="-58" />
+      <Style val="@ToshMicro" />
+      <RenderPriority val="530" />
+    </Frame>
+  </Frame>
+  <Frame name="HoloScan" type="Frame">
+    <Frame type="Image" name="CornerTopLeftH">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="12" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="12" />
+      <Width val="32" />
+      <Height val="2" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerTopLeftV">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="12" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="12" />
+      <Width val="2" />
+      <Height val="32" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerTopRightH">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="556" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="12" />
+      <Width val="32" />
+      <Height val="2" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerTopRightV">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="586" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="12" />
+      <Width val="2" />
+      <Height val="32" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerBottomLeftH">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="12" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="476" />
+      <Width val="32" />
+      <Height val="2" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerBottomLeftV">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="12" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="446" />
+      <Width val="2" />
+      <Height val="32" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerBottomRightH">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="556" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="476" />
+      <Width val="32" />
+      <Height val="2" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="CornerBottomRightV">
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="0,255,168" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="586" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="446" />
+      <Width val="2" />
+      <Height val="32" />
+      <Alpha val="155" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <Frame type="Image" name="ScanSweep">
+      <Texture val="Assets/Textures/ui_nova_storymode_bggrid_scan.dds" />
+      <Color val="0,255,168" />
+      <Animation name="HoloSweep">
+        <Controller type="Anchor" name="ScanSweepController" end="Loop" side="Top" relative="true">
+          <Key type="Curve" time="0" value="0" />
+          <Key type="Curve" time="4" value="426" />
+        </Controller>
+        <Event event="OnShown" action="Reset,Play" />
+      </Animation>
+      <Anchor side="Left" relative="$parent" pos="Min" offset="0" />
+      <Anchor side="Top" relative="$parent" pos="Min" offset="0" />
+      <Width val="600" />
+      <Height val="64" />
+      <Alpha val="65" />
+      <AcceptsMouse val="False" />
+    </Frame>
+    <AcceptsMouse val="False" />
+  </Frame>
+  <Frame type="Frame" name="TGArt0">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Index0_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="15" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index0_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="15" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index1_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="34" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index1_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="34" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index2_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="53" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index2_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="53" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index3_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="72" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index3_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="72" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index4_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="91" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index4_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="91" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index5_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="110" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index5_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="110" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index6_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="129" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index6_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="129" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index7_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="148" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index7_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="148" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index8_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="167" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index8_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="167" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index9_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="186" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index9_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="186" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index10_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="205" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index10_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="205" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index11_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="224" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index11_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="224" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index12_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="243" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index12_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="243" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index13_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="262" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index13_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="262" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index14_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="281" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index14_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="281" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index15_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="300" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index15_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="300" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index16_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="319" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index16_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="319" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index17_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="338" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index17_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="338" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index18_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="357" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index18_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="357" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index19_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="376" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index19_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="376" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index20_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="395" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index20_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="395" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index21_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="414" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index21_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="414" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index22_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="433" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index22_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="433" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index23_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="452" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index23_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="452" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index24_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="471" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index24_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="471" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index25_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="490" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index25_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="490" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index26_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="509" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index26_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="509" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index27_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="528" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index27_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="528" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index28_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="547" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index28_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="547" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index29_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="566" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index29_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="566" />
+      <Width val="5" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index30_0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="12" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="585" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Index30_1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="578" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="585" />
+      <Width val="12" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="54,255,193" />
+      <Alpha val="120" />
+    </Frame>
+    <Frame type="Image" name="Rail0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="145" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="15" />
+      <Width val="1" />
+      <Height val="574" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="37,255,201" />
+      <Alpha val="44" />
+    </Frame>
+    <Frame type="Image" name="Rail1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="455" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="15" />
+      <Width val="1" />
+      <Height val="574" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="37,255,201" />
+      <Alpha val="44" />
+    </Frame>
+    <Frame type="Image" name="Shelf0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="25" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="95" />
+      <Width val="550" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="37,255,201" />
+      <Alpha val="32" />
+    </Frame>
+    <Frame type="Image" name="Shelf1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="25" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="230" />
+      <Width val="550" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="37,255,201" />
+      <Alpha val="32" />
+    </Frame>
+    <Frame type="Image" name="Shelf2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="25" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="365" />
+      <Width val="550" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="37,255,201" />
+      <Alpha val="32" />
+    </Frame>
+    <Frame type="Image" name="Shelf3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="25" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="500" />
+      <Width val="550" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="37,255,201" />
+      <Alpha val="32" />
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt1">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Tosh">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="115" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="0" />
+      <Width val="336" />
+      <Height val="604" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshRig.tga" />
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt2">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Carried">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="438" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="111" />
+      <Width val="114" />
+      <Height val="344" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_PlasmaRifleSelected" />
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="545" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="465" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="451" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="545" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="465" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="451" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="283" />
+      <Width val="13" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="568" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="279" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt11">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="232" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="99" />
+      <Height val="115" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="232" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="99" />
+      <Height val="115" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_PlasmaRifleSelected" />
+      <TextureCoords left="0.16" right="0.655" top="0.4586092715231788" bottom="0.6490066225165563" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="232" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="232" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="317" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="331" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="232" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="392" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="232" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="378" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="317" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="392" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="331" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="378" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="334" />
+      <Width val="124" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="330" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt12">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="239" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="36" />
+      <Width val="117" />
+      <Height val="118" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="239" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="36" />
+      <Width val="117" />
+      <Height val="118" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_PlasmaRifleSelected" />
+      <TextureCoords left="0.195" right="0.78" top="0.059602649006622516" bottom="0.25496688741721857" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="239" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="36" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="239" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="36" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="342" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="36" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="356" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="36" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="239" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="154" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="239" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="140" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="342" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="154" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="356" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="140" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="356" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="95" />
+      <Width val="136" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="91" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt13">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="221" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="55" />
+      <Height val="108" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="221" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="55" />
+      <Height val="108" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_PlasmaRifleSelected" />
+      <TextureCoords left="0.105" right="0.38" top="0.27980132450331124" bottom="0.4586092715231788" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="221" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="221" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="262" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="276" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="221" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="221" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="263" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="262" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="277" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="276" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="263" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="223" />
+      <Width val="113" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="219" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt14">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="240" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="442" />
+      <Width val="149" />
+      <Height val="151" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="240" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="442" />
+      <Width val="149" />
+      <Height val="151" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_PlasmaRifleSelected" />
+      <TextureCoords left="0.2" right="0.945" top="0.7317880794701986" bottom="0.9817880794701986" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="240" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="442" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="240" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="442" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="375" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="442" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="389" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="442" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="240" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="593" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="240" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="579" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="375" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="593" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="389" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="579" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="389" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="517" />
+      <Width val="103" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="513" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt3">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Carried">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="438" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="111" />
+      <Width val="114" />
+      <Height val="344" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_GunSelected" />
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="545" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="465" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="451" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="545" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="465" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="451" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="283" />
+      <Width val="13" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="568" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="279" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt15">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="284" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="317" />
+      <Width val="84" />
+      <Height val="103" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="284" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="317" />
+      <Width val="84" />
+      <Height val="103" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_GunSelected" />
+      <TextureCoords left="0.42" right="0.84" top="0.5248344370860927" bottom="0.695364238410596" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="284" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="317" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="284" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="317" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="354" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="317" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="368" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="317" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="284" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="420" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="284" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="406" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="354" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="420" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="368" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="406" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="368" />
+      <Width val="176" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="364" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt16">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="247" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="20" />
+      <Width val="60" />
+      <Height val="219" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="247" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="20" />
+      <Width val="60" />
+      <Height val="219" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_GunSelected" />
+      <TextureCoords left="0.235" right="0.535" top="0.033112582781456956" bottom="0.3956953642384106" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="247" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="20" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="247" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="20" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="293" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="20" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="307" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="20" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="247" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="239" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="247" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="225" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="293" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="239" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="307" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="225" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="307" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="129" />
+      <Width val="185" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="125" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt17">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="207" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="294" />
+      <Width val="52" />
+      <Height val="198" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="207" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="294" />
+      <Width val="52" />
+      <Height val="198" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_GunSelected" />
+      <TextureCoords left="0.035" right="0.295" top="0.4867549668874172" bottom="0.8145695364238411" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="207" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="294" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="207" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="294" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="245" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="294" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="259" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="294" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="207" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="492" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="207" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="478" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="245" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="492" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="259" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="478" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="393" />
+      <Width val="99" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="389" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt18">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="235" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="468" />
+      <Width val="138" />
+      <Height val="128" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="235" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="468" />
+      <Width val="138" />
+      <Height val="128" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_GunSelected" />
+      <TextureCoords left="0.175" right="0.865" top="0.7748344370860927" bottom="0.9867549668874173" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="235" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="468" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="235" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="468" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="359" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="468" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="373" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="468" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="235" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="596" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="235" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="582" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="359" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="596" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="373" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="582" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="373" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="532" />
+      <Width val="119" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="528" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt4">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Carried">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="438" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="111" />
+      <Width val="114" />
+      <Height val="344" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_ShotgunSelected" />
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="545" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="101" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="465" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="432" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="451" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="545" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="465" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="451" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="559" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="283" />
+      <Width val="13" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="568" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="279" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt19">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="281" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="259" />
+      <Width val="62" />
+      <Height val="137" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="281" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="259" />
+      <Width val="62" />
+      <Height val="137" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_ShotgunSelected" />
+      <TextureCoords left="0.405" right="0.715" top="0.4288079470198676" bottom="0.6556291390728477" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="281" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="259" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="281" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="259" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="329" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="259" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="343" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="259" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="281" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="396" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="281" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="382" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="329" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="396" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="343" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="382" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="327" />
+      <Width val="173" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="323" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt20">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="227" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="3" />
+      <Width val="88" />
+      <Height val="178" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="227" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="3" />
+      <Width val="88" />
+      <Height val="178" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_ShotgunSelected" />
+      <TextureCoords left="0.135" right="0.575" top="0.004966887417218543" bottom="0.2996688741721854" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="227" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="3" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="227" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="3" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="301" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="3" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="315" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="3" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="227" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="181" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="227" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="167" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="301" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="181" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="315" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="167" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="315" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="92" />
+      <Width val="177" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="88" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt21">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="202" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="202" />
+      <Width val="62" />
+      <Height val="229" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="202" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="202" />
+      <Width val="62" />
+      <Height val="229" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_ShotgunSelected" />
+      <TextureCoords left="0.01" right="0.32" top="0.3344370860927152" bottom="0.7135761589403974" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="202" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="202" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="202" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="202" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="250" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="202" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="264" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="202" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="202" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="431" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="202" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="417" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="250" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="431" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="264" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="417" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="316" />
+      <Width val="94" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="312" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt22">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Contrast">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="230" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="418" />
+      <Width val="161" />
+      <Height val="180" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="2,16,15" />
+      <Alpha val="186" />
+    </Frame>
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="230" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="418" />
+      <Width val="161" />
+      <Height val="180" />
+      <AcceptsMouse val="False" />
+      <Texture val="@UI/NovaStory/EquipmentUpgrades/PaperDoll_Weapon_ShotgunSelected" />
+      <TextureCoords left="0.15" right="0.955" top="0.6920529801324503" bottom="0.9900662251655629" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="230" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="418" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="230" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="418" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="377" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="418" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="391" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="418" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="230" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="598" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="230" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="584" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="377" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="598" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="391" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="584" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="391" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="508" />
+      <Width val="101" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="504" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt5">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="212" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="79" />
+      <Width val="142" />
+      <Height val="47" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshLit.tga" />
+      <TextureCoords left="0.28869047619047616" right="0.7113095238095238" top="0.13079470198675497" bottom="0.20860927152317882" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="212" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="79" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="212" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="79" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="340" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="79" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="354" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="79" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="212" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="126" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="212" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="112" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="340" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="126" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="354" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="112" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="354" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="102" />
+      <Width val="138" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="98" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt6">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="127" />
+      <Width val="180" />
+      <Height val="84" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshLit.tga" />
+      <TextureCoords left="0.23214285714285715" right="0.7678571428571429" top="0.21026490066225165" bottom="0.34933774834437087" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="127" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="127" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="359" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="127" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="373" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="127" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="211" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="197" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="359" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="211" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="373" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="197" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="169" />
+      <Width val="85" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="165" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt7">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="249" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="40" />
+      <Width val="68" />
+      <Height val="24" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshLit.tga" />
+      <TextureCoords left="0.39880952380952384" right="0.6011904761904762" top="0.06622516556291391" bottom="0.10596026490066225" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="249" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="40" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="249" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="40" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="303" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="40" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="317" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="40" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="249" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="64" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="249" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="50" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="303" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="64" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="317" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="50" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="317" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="52" />
+      <Width val="175" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="48" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt8">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="378" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="193" />
+      <Width val="60" />
+      <Height val="77" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshLit.tga" />
+      <TextureCoords left="0.7827380952380952" right="0.9613095238095238" top="0.3195364238410596" bottom="0.4470198675496689" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="378" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="193" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="378" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="193" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="424" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="193" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="438" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="193" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="378" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="270" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="378" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="256" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="424" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="270" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="438" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="256" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="438" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="231" />
+      <Width val="54" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="488" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="227" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt9">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="89" />
+      <Width val="88" />
+      <Height val="85" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshLit.tga" />
+      <TextureCoords left="0.05952380952380952" right="0.32142857142857145" top="0.14735099337748345" bottom="0.28807947019867547" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="89" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="89" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="209" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="89" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="223" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="89" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="174" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="160" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="209" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="174" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="223" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="160" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="131" />
+      <Width val="27" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="127" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="TGArt10">
+    <Width val="600" />
+    <Height val="604" />
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="Active">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="204" />
+      <Width val="58" />
+      <Height val="79" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/ToshLit.tga" />
+      <TextureCoords left="0.05952380952380952" right="0.23214285714285715" top="0.33774834437086093" bottom="0.4685430463576159" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Image" name="H0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="204" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V0">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="204" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="179" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="204" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V1">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="204" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="283" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V2">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="135" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="269" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="H3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="179" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="283" />
+      <Width val="16" />
+      <Height val="2" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="V3">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="193" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="269" />
+      <Width val="2" />
+      <Height val="16" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+    </Frame>
+    <Frame type="Image" name="Leader">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="108" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="243" />
+      <Width val="27" />
+      <Height val="1" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="190" />
+    </Frame>
+    <Frame type="Image" name="Node">
+      <Anchor relative="$parent" pos="Min" side="Left" offset="104" />
+      <Anchor relative="$parent" pos="Min" side="Top" offset="239" />
+      <Width val="9" />
+      <Height val="9" />
+      <AcceptsMouse val="False" />
+      <Texture val="Assets/Textures/white.dds" />
+      <Color val="255,154,70" />
+      <Alpha val="224" />
+      <Animation name="Signal">
+        <Event event="OnShown" action="Reset,Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="242" />
+          <Key type="Curve" time="0.8" value="172" />
+          <Key type="Curve" time="1.6" value="242" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+</Desc>

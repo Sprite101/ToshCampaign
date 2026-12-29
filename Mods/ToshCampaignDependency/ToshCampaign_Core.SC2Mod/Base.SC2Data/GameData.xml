@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Includes>
+    <Catalog path="GameData/SecurityBot.xml"/>
+    <Catalog path="GameData/X88T.xml"/>
+    <Catalog path="GameData/X88T_Abilities.xml"/>
+    <Catalog path="GameData/ConfederateGrenadier.xml"/>
+    <Catalog path="GameData/ConfederateSeismicTower.xml"/>
+    <Catalog path="GameData/ConfederateRiotTrooper.xml"/>
+    <Catalog path="GameData/ConfederateSentinel.xml"/>
+    <Catalog path="GameData/ConfederateRailgunTurret.xml"/>
+    <Catalog path="GameData/SecurityBotBoss.xml"/>
+</Includes>

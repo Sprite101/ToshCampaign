@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CActorUnit id="DOMLabDoorWideNEModified" parent="DOMLabDoorWide" unitName="DOMLabDoorWideNEClosedModified">
+        <On index="69" Terms="UnitBirth.DOMLabDoorWideNEOpenedModified" Send="Create"/>
+        <On index="70" Terms="UnitBirth.DOMLabDoorWideNEOpenedModified" Send="AnimGroupApply Work Start End Instant"/>
+        <On index="71" Terms="AbilMorph.*.Start; MorphTo DOMLabDoorWideNEOpenedModified" Send="AnimGroupApply Work Start End"/>
+        <On Terms="AbilMorph.*.Start; MorphTo DOMLabDoorWideNEOpenedModified" Send="TimerSet 1.000000 Wind"/>
+        <On Terms="TimerExpired; TimerName Wind" Send="Create DOMLabDoorWideAirlockWind"/>
+        <Model value="DOMLabDoorWideModified"/>
+        <Scale value="1.500000"/>
+        <HighlightTooltip value="Unit/Name/DOMLabDoorWideNEModified"/>
+    </CActorUnit>
+</Catalog>

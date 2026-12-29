@@ -1,0 +1,11 @@
+﻿Abil/Name/DOMLabDoorWideNEClosedModified=DOMLab Door Wide NEClosed Modified
+Abil/Name/DOMLabDoorWideNEOpenedModified=DOMLab Door Wide NEOpened Modified
+DocInfo/DescLong=Completely devoid of any description whatsoever.
+DocInfo/DescShort=Any
+DocInfo/Name=Just Another StarCraft II Map
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Dominion
+MapInfo/Player02/Name=Confederacy Lab
+MapInfo/Player03/Name=Hostile
+Unit/Name/DOMLabDoorWideNEClosedModified=Lab Door
+Unit/Name/DOMLabDoorWideNEOpenedModified=Lab Door

@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="CancelButtonOrange">
+        <Width val="190"/>
+        <Height val="61"/>
+        <CollapseLayout val="True"/>
+        <HitTestFrame val="HitTest"/>
+
+        <StateGroup name="MatchSearching">
+            <DefaultState val="Searching"/>
+
+            <State name="Searching">
+                <Action type="SetProperty" frame="$this/Label" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StartingAttachments" Visible="False"/>
+                <Action type="SetProperty" frame="$this" AcceptsMouse="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="True"/>
+            </State>
+
+            <State name="MatchFound">
+                <Action type="SetProperty" frame="$this/Label" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StartingAttachments" Visible="True"/>
+                <Action type="SetProperty" frame="$this" AcceptsMouse="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="False"/>
+            </State>
+        </StateGroup>
+
+        <Animation name="HoveredAnim">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/CancelButton">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".1" value="50" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/BG">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".1" value="100" in="Fast"/>
+            </Controller>
+
+        </Animation>
+
+        <Frame type="Image" name="CancelButton">
+            <Width val="190"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\CancelButtonOrange.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BG">
+            <Width val="346"/>
+            <Height val="46"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Unclipped val="true"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\CancelButtonOrangeBG.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTest">
+            <Anchor side="Top" relative="$parent/CancelButton" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent/CancelButton" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent/CancelButton" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/CancelButton" pos="Max" offset="0"/>
+            <Width val="170"/>
+            <Height val="30"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent/CancelButton" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent/CancelButton" pos="Min" offset="10"/>
+            <Anchor side="Right" relative="$parent/CancelButton" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/CancelButton" pos="Max" offset="0"/>
+            <Text val="@UI/SearchPanel/Cancel"/>
+            <Style val="GlueStandardButtonAlternate"/>
+        </Frame>
+
+        <Frame type="Frame" name="StartingAttachments">
+            <Width val="49"/>
+            <Height val="9"/>
+            <Anchor side="Top" relative="$parent/CancelButton" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent/CancelButton" pos="Min" offset="10"/>
+            <Anchor side="Right" relative="$parent/CancelButton" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/CancelButton" pos="Max" offset="0"/>
+            <Visible val="false"/>
+
+            <Frame type="Image" name="StartingImg">
+                <Width val="50"/>
+                <Height val="34"/>
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeStarting.dds"/>
+                <Alpha val="0"/>
+            </Frame>
+
+            <Animation name="CancelStartingImg">
+                <Event event="OnShown" action="Reset, Play"/>
+                <Controller type="Fade" end="Pause" frame="$this/StartingImg">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="0.1" value="255" in="Fast"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Frame" name="SearchFigureOrange">
+        <Width val="62"/>
+        <Height val="62"/>
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+
+        <Animation name="Blur">
+            <Event event="OnShown" action="Reset, Play"/>
+            <Controller type="Fade" end="Pause" frame="$this/FigureBlur">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.1" value="255" in="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/Figure">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+                <Key type="Curve" time="0.4" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Hide">
+            <Event event="Hide" action="Reset, Play"/>
+            <Controller type="Fade" end="Pause" frame="$this/FigureBlur">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.1" value="255" in="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/Figure">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+                <Key type="Curve" time="0.3" value="0" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <StateGroup name="SearchOrangeState">
+            <DefaultState val="PlayerSearching"/>
+
+            <State name="PlayerSearching">
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureBlur" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Figure" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureCommLeft" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureCommRight" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureExclaimationMark" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BNetIcon" Visible="False"/>
+            </State>
+        
+            <State name="PlayerFound">
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureBlur" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Figure" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureCommLeft" Visible="False"/>
+                <Action type="SetProperty" frame="$this/FigureCommRight" Visible="False"/>
+                <Action type="SetProperty" frame="$this/FigureExclaimationMark" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BNetIcon" Visible="False"/>
+                <Action type="SendEvent" frame="$this" event="Hide" on="Exit"/>
+            </State>
+
+            <State name="GameStarting">
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+                <Action type="SetProperty" frame="$this/FigureBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Figure" Visible="False"/>
+                <Action type="SetProperty" frame="$this/FigureCommLeft" Visible="False"/>
+                <Action type="SetProperty" frame="$this/FigureCommRight" Visible="False"/>
+                <Action type="SetProperty" frame="$this/FigureExclaimationMark" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BNetIcon" Visible="True"/>
+
+            </State>
+
+            <State name="FigureNone">
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+            </State>
+
+        </StateGroup>
+
+        <Frame type="Image" name="FigureBlur">
+            <Width val="45"/>
+            <Height val="30"/>
+            <Alpha val="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Unclipped val="true"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeFigureBlur.dds"/>
+        </Frame>
+        
+
+        <Frame type="Image" name="Figure">
+            <Width val="23"/>
+            <Height val="31"/>
+            <Alpha val="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeFigure.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="FigureCommLeft">
+            <Width val="33"/>
+            <Height val="19"/>
+            <Anchor side="Top" relative="$parent/Figure" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Figure" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent/Figure" pos="Max" offset="-12"/>
+            <Visible val="false"/>
+            <Frame type="Image" name="FigureCommLeftImg">
+                <Width val="33"/>
+                <Height val="19"/>
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="16"/>
+                <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeFigureComm.dds"/>
+            </Frame>
+
+            <Animation name="Searching">
+                <Event event="OnShown" action="Reset,Play" frame="$this"/>
+                <Event event="Play" action="Reset,Play" frame="$this"/>
+
+                <Controller type="Event" end="Stop" frame="$this">
+                    <Key type="Event" time="0.45" event="Play"/>
+                </Controller>
+
+                <Controller type="Fade" end="Pause" frame="$this">
+                    <Key type="Curve" time="0" value="255" out="Fast"/>
+                    <Key type="Curve" time="0.2" value="255" in="Fast"/>
+                    <Key type="Curve" time="0.4" value="0" in="Fast"/>
+                </Controller>
+
+                <Controller type="Anchor" end="Pause" frame="$this" side="Right" relative="True">
+                    <Key type="Curve" time="0.0" value="0" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="0.4" value="-8" out="Fast" in="Slow"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Frame" name="FigureCommRight">
+            <Width val="33"/>
+            <Height val="19"/>
+            <Anchor side="Top" relative="$parent/Figure" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Figure" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/Figure" pos="Min" offset="12"/>
+            <Visible val="false"/>
+
+            <Frame type="Image" name="FigureCommLeftImg">
+                <Width val="33"/>
+                <Height val="19"/>
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Min" offset="16"/>
+                <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeFigureComm.dds"/>
+                <TextureCoords left="1" top="0" right="0" bottom="1"/>
+            </Frame>
+
+            <Animation name="Searching">
+                <Event event="OnShown" action="Reset,Play" frame="$this"/>
+                <Event event="Play" action="Reset,Play" frame="$this"/>
+
+                <Controller type="Event" end="Stop" frame="$this">
+                    <Key type="Event" time="0.45" event="Play"/>
+                </Controller>
+
+                <Controller type="Fade" end="Pause" frame="$this">
+                    <Key type="Curve" time="0" value="255" out="Fast"/>
+                    <Key type="Curve" time="0.2" value="255" in="Fast"/>
+                    <Key type="Curve" time="0.4" value="0" in="Fast"/>
+                </Controller>
+
+                <Controller type="Anchor" end="Pause" frame="$this" side="Left" relative="True">
+                    <Key type="Curve" time="0.0" value="0" out="Fast" in="Slow"/>
+                    <Key type="Curve" time="0.4" value="8" out="Fast" in="Slow"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Frame" name="FigureExclaimationMark">
+            <Width val="7"/>
+            <Height val="17"/>
+            <Anchor side="Top" relative="$parent/Figure" pos="Min" offset="-25"/>
+            <Anchor side="Bottom" relative="$parent/Figure" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/Figure" pos="Min" offset="25"/>
+            <Anchor side="Right" relative="$parent/Figure" pos="Max" offset="0"/>
+            <Visible val="false"/>
+
+            <Frame type="Image" name="ExclaimationMark">
+                <Width val="7"/>
+                <Height val="17"/>
+                <Anchor relative="$parent"/>
+                <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeExclaimationMark.dds"/>
+            </Frame>
+
+            <Animation name="Found">
+                <Event event="OnShown" action="Reset,Play" frame="$this"/>
+                <Event event="Play" action="Reset,Play" frame="$this"/>
+
+               <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this">
+                    <Key type="Curve" time="0" value="9"/>
+                    <Key type="Curve" time="0.1" value="7"/>
+               </Controller>
+
+               <Controller type="Dimension" dimension="Height" relative="False" percentage="False" end="Pause" frame="$this">
+                    <Key type="Curve" time="0" value="22"/>
+                    <Key type="Curve" time="0.1" value="17"/>
+               </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Frame" name="BNetIcon">
+            <Width val="64"/>
+            <Height val="64"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+
+            <Frame type="Image" name="BNetIconBlur">
+                <Width val="50"/>
+                <Height val="34"/>
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeBNetBlur.dds"/>
+                <Alpha val="0"/>
+
+            </Frame>
+
+            <Frame type="Image" name="BNetIconNormal">
+                <Width val="64"/>
+                <Height val="64"/>
+                <Anchor relative="$parent"/>
+                <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangeBNet.dds"/>
+                <Alpha val="0"/>
+            </Frame>
+
+            <Animation name="Starting">
+                <Event event="OnShown" action="Reset, Play"/>
+                <Controller type="Fade" end="Pause" frame="$this/BNetIconBlur">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="0.1" value="255" in="Fast"/>
+                    <Key type="Curve" time="0.2" value="0" in="Fast"/>
+                </Controller>
+
+                <Controller type="Fade" end="Pause" frame="$this/BNetIconNormal">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="0.2" value="0" in="Fast"/>
+                    <Key type="Curve" time="0.4" value="255" in="Fast"/>
+                </Controller>
+            </Animation>
+        </Frame>        
+    </Frame>
+
+    <Frame type="Frame" name="SearchPanelOrangeFrame">
+        <Width val="612"/>
+        <Height val="214"/>
+
+        <Animation name="Birth">
+            <Event event="Birth" action="Reset" frame="$this"/>
+            <Event event="Birth" action="Play" frame="$this"/>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGBlur01">
+                <Key type="Curve" time="0" value="734"/>
+                <Key type="Curve" time="0.12" value="612"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Height" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGBlur01">
+                <Key type="Curve" time="0" value="257"/>
+                <Key type="Curve" time="0.12" value="214"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/OrangeBGBlur01">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="125" out="Fast"/>
+                <Key type="Curve" time="0.15" value="0" out="Fast"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBG">
+                <Key type="Curve" time="0" value="612"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Height" relative="False" percentage="False" end="Pause" frame="$this/OrangeBG">
+                <Key type="Curve" time="0" value="0"/>
+                <Key type="Curve" time="0.10" value="214"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/OrangeBG">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="255" out="Smooth"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGBlur02">
+                <Key type="Curve" time="0" value="612"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Height" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGBlur02">
+                <Key type="Curve" time="0" value="0"/>
+                <Key type="Curve" time="0.10" value="214"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/OrangeBGBlur02">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="255" out="Smooth"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGCircle">
+                <Key type="Curve" time="0" value="112"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Height" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGCircle">
+                <Key type="Curve" time="0" value="0"/>
+                <Key type="Curve" time="0.10" value="112"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/OrangeBGCircle">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="255" out="Smooth"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/Cancel">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="255" out="Smooth"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="SearchBlur">
+            <Event event="PlaySearchBlur" action="Reset, Play" frame="$this"/>
+
+            <Controller type="Event" end="Pause" frame="$this">
+                <Key type="Event" time="5.50" event="PlaySearchBlur"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/OrangeBGBlur02">
+                <Key type="Bool" time="0.0" value="false"/>
+                <Key type="Bool" time="1.95" value="True"/>
+                <Key type="Bool" time="2.05" value="false"/>
+                <Key type="Bool" time="2.45" value="True"/>
+                <Key type="Bool" time="2.51" value="false"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Close">
+            <Event event="Close" action="Reset, Play" frame="$this"/>
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGBlur01">
+                <Key type="Curve" time="0" value="612"/>
+                <Key type="Curve" time=".1" value="612"/>
+                <Key type="Curve" time=".15" value="406"/>
+                <Key type="Curve" time=".20" value="0"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBG">
+                <Key type="Curve" time="0" value="612"/>
+                <Key type="Curve" time=".1" value="612"/>
+                <Key type="Curve" time=".15" value="406"/>
+                <Key type="Curve" time=".20" value="0"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGBlur02">
+                <Key type="Curve" time="0" value="612"/>
+                <Key type="Curve" time=".1" value="612"/>
+                <Key type="Curve" time=".15" value="406"/>
+                <Key type="Curve" time=".20" value="0"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/OrangeBGCircle">
+                <Key type="Curve" time="0" value="112"/>
+                <Key type="Curve" time=".1" value="112"/>
+                <Key type="Curve" time=".15" value="48"/>
+                <Key type="Curve" time=".20" value="0"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/Cancel">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="0" out="Smooth"/>
+            </Controller>
+        </Animation>
+
+
+        <Frame type="Image" name="OrangeBGBlur01">
+            <Width val="612"/>
+            <Height val="214"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Unclipped val="true"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangePanelBlur01.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="OrangeBG">
+            <Width val="612"/>
+            <Height val="214"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangePanel.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="OrangeBGBlur02">
+            <Width val="612"/>
+            <Height val="214"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangePanelBlur02.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="OrangeBGCircle">
+            <Width val="112"/>
+            <Height val="112"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangePanelCircle.dds"/>
+            <Animation name="Spin">
+                <Event event="OnShown" action="Reset, Play"/>
+                                
+                <Controller type="Property" property="TextureCoordRotation" curve="True" end="Loop" frame="$this">
+                    <Key type="Property" time="0.000" value="0" inOut="Linear"/>
+                    <Key type="Property" time="8.000" value="360" inOut="Linear"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Button" name="Cancel" template="GlueSearchPanelOrange/CancelButtonOrange">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="-80"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="-10"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Frame" name="SearchPanelOrangeMain">
+        <Width val="612"/>
+        <Height val="214"/>
+
+        <Animation name="Start">
+            <Event event="SearchStageStart" action="Reset,Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+           <Controller type="Event" end="Stop" frame="$this/MainPanel">
+                <Key type="Event" time="0.00" event="Birth"/>
+                <Key type="Event" time="2.00" event="PlaySearchBlur"/>
+            </Controller>
+
+           <Controller type="Dimension" dimension="Width" relative="False" percentage="False" end="Pause" frame="$this/MainPanelFigure">
+                <Key type="Curve" time="0" value="0"/>
+                <Key type="Curve" time="0.15" value="62"/>
+           </Controller>
+
+           <Controller type="Dimension" dimension="Height" relative="False" percentage="False" end="Pause" frame="$this/MainPanelFigure">
+                <Key type="Curve" time="0" value="0"/>
+                <Key type="Curve" time="0.15" value="62"/>
+           </Controller>
+        </Animation>
+
+        <Animation name="End">
+            <Event event="SearchStageEnd" action="Pause, Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Stop" frame="$this">
+                <Key type="Bool" time="0.3" value="False"/>
+            </Controller>
+
+           <Controller type="Event" end="Stop" frame="$this/MainPanel">
+                <Key type="Event" time="0.00" event="Close"/>
+            </Controller>
+
+            <Controller type="Fade" end="Stop" frame="$this/OrangeShimmer">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.15" value="0" in="Fast"/>
+                <Key type="Curve" time="0.20" value="255" in="Fast"/>
+                <Key type="Curve" time="0.30" value="0" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="LabelLeftWorkStart">
+           <Event event="LabelLeftWorkStart" action="Reset,Play" frame="$this"/>
+            <Controller type="Fade" end="Pause" frame="$this/LeftLabel">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="255" out="Smooth"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="LabelLeftWorkStop">
+           <Event event="LabelLeftWorkStop" action="Reset,Play" frame="$this"/>
+            <Controller type="Fade" end="Pause" frame="$this/LeftLabel">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="0" out="Smooth"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="LabelRightWorkStart">
+           <Event event="LabelRightWorkStart" action="Reset,Play" frame="$this"/>
+            <Controller type="Fade" end="Pause" frame="$this/RightLabel">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="255" out="Smooth"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="LabelRightWorkStop">
+           <Event event="LabelRightWorkStop" action="Reset,Play" frame="$this"/>
+            <Controller type="Fade" end="Pause" frame="$this/RightLabel">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.12" value="50" out="Smooth"/>
+                <Key type="Curve" time="0.15" value="0" out="Smooth"/>
+            </Controller>
+        </Animation>
+
+        <StateGroup name="SearchStage">
+            <DefaultState val="None"/>
+            
+            <State name="Searching">
+                <When type="AnimationState" SearchStage="Searching"/>
+                <Action type="SetState" frame="$this/MainPanelFigure" group="SearchOrangeState" state="PlayerSearching"/>
+                <Action type="SetState" frame="$this/MainPanel/Cancel" group="MatchSearching" state="MatchFound"/>
+                <Action type="SendEvent" frame="$this" event="LabelLeftWorkStart"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStop" on="Exit"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/SearchingForOpponent"/>
+            </State>
+            
+            <State name="Found">
+                <When type="AnimationState" SearchStage="Found"/>
+                <Action type="SetState" frame="$this/MainPanelFigure" group="SearchOrangeState" state="PlayerFound"/>
+                <Action type="SetState" frame="$this/MainPanel/Cancel" group="MatchSearching" state="MatchFound"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStop" on="Exit"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/PlayerFound"/>
+            </State>
+
+            <State name="Starting">
+                <When type="AnimationState" SearchStage="Starting"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStop" on="Exit"/>
+                <Action type="SetState" frame="$this/MainPanelFigure" group="SearchOrangeState" state="GameStarting"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/GameStarting"/>
+            </State>
+
+            <State name="Countdown3">
+                <When type="AnimationState" SearchStage="Countdown3"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/Countdown3"/>
+            </State>
+
+            <State name="Countdown2">
+                <When type="AnimationState" SearchStage="Countdown2"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/Countdown2"/>
+            </State>
+
+            <State name="Countdown1">
+                <When type="AnimationState" SearchStage="Countdown1"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/Countdown1"/>
+            </State>
+
+            <State name="Countdown0">
+                <When type="AnimationState" SearchStage="Countdown0"/>
+                <Action type="SendEvent" frame="$this" event="LabelRightWorkStart"/>
+                <Action type="SetProperty" frame="$this/LeftLabel" Text="@UI/SearchPanel/1v1Ranked"/>
+                <Action type="SetProperty" frame="$this/RightLabel" Text="@UI/SearchPanel/Countdown0"/>
+            </State>
+
+            <State name="None">
+                <When type="AnimationState" SearchStage="None"/>
+                <Action type="SetState" frame="$this/MainPanelFigure" group="SearchOrangeState" state="FigureNone"/>
+                <Action type="SetState" frame="$this/MainPanel/Cancel" group="MatchSearching" state="Searching"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Frame" name="MainPanel" template="GlueSearchPanelOrange/SearchPanelOrangeFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="MainPanelFigure" template="GlueSearchPanelOrange/SearchFigureOrange">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Label" name="LeftLabel">
+            <Width val="160"/>
+            <Height val="80"/>
+            <Alpha val="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="-280"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Style val="SearchPanelLabel"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+
+        <Frame type="Label" name="RightLabel">
+            <Width val="160"/>
+            <Height val="80"/>
+            <Alpha val="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="280"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Style val="SearchPanelLabel"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+
+        <Frame type="Image" name="OrangeShimmer">
+            <Width val="102"/>
+            <Height val="464"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\SearchPanel\SearchOrangePanelShimmer.dds"/>
+            <Unclipped val="true"/>
+        </Frame>
+
+    </Frame>
+
+</Desc>

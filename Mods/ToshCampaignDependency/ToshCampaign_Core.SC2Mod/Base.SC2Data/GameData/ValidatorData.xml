@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CValidatorUnitType id="MobileDefensiveBot@IsMobileDefensiveBot">
+        <Value value="MobileDefensiveBot"/>
+    </CValidatorUnitType>
+    <CValidatorLocationCompareRange id="MobileHealingBot@CasterRangeGreaterThan6">
+        <WhichLocation Value="TargetUnit"/>
+        <Compare value="GT"/>
+        <Range value="5"/>
+    </CValidatorLocationCompareRange>
+    <CValidatorUnitCompareBehaviorCount id="HealingBotHeal@HealNotCasting">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="HealingBotHeal@Controller"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="HealingBotHeal@TargetNotBeingHealed">
+        <ResultFailed value="Error,VoidScienceVesselNanoRepairTargetNotBeingHealed"/>
+        <Behavior value="HealingBotHeal@Target"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorCombine id="EMPRound@IsNotMine">
+        <Type value="And"/>
+        <CombineArray value="ProximityMine@IsNotProximityMine"/>
+        <CombineArray value="ProximityMine@IsNotProximityMineBurrowed"/>
+        <CombineArray value="NotSpiderMine"/>
+        <CombineArray value="NotSpiderMineBurrowed"/>
+    </CValidatorCombine>
+    <CValidatorUnitType id="GasTurret@IsGasTurret">
+        <Value value="GasTurret"/>
+    </CValidatorUnitType>
+    <CValidatorCombine id="GasTurret@IsGasTurretCombined">
+        <CombineArray value="GasTurret@IsGasTurret"/>
+        <CombineArray value="GasTurret@IsGasTurretBurrowed"/>
+    </CValidatorCombine>
+    <CValidatorUnitType id="GasTurret@IsGasTurretBurrowed">
+        <Value value="GasTurret@Burrowed"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="Modified@IsSpiderMineBurrowed">
+        <ResultFailed value="CantTargetThatUnit"/>
+        <Value value="SpiderMineBurrowed"/>
+    </CValidatorUnitType>
+    <CValidatorCombine id="Modified@MarineDeathSoundValidators">
+        <Type value="And"/>
+        <CombineArray value="IsNotNeuralParasited"/>
+        <CombineArray value="GasTurret@NotHasHallucination"/>
+    </CValidatorCombine>
+    <CValidatorLocationEnumArea id="Duel_Tosh@TargetsGE1" parent="HostileSearch">
+        <ResultFailed value="CantFindEnoughTargets"/>
+        <WhichLocation Effect="Duel_Tosh@CP" Value="TargetPoint"/>
+        <AreaArray Radius="3"/>
+        <SearchFlags index="ExtendByUnitRadius" value="1"/>
+        <SearchFilters value="Ground,Biological,Visible;Player,Ally,Neutral,Worker,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+    </CValidatorLocationEnumArea>
+    <CValidatorUnitCompareBehaviorCount id="GasTurret@CasterIsNeuralGased">
+        <WhichUnit Value="Caster"/>
+        <Value value="1"/>
+        <Behavior value="GasTurret@NeuralGas"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="GasTurret@NotHasHallucination">
+        <Behavior value="GasTurret@Hallucination"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="GasTurret@TargetNotNeuralGased">
+        <Behavior value="GasTurret@NeuralGas"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorCombine id="HackIn_Tosh@Targets">
+        <CombineArray value="Modified@IsUmojanLabMicrobot"/>
+        <CombineArray value="Modified@IsGunTurretCombined"/>
+        <CombineArray value="GasTurret@IsGasTurretCombined"/>
+        <CombineArray value="ProximityMine@IsProximityMineCombined"/>
+        <CombineArray value="Modified@IsSpiderMine"/>
+        <CombineArray value="Modified@IsSpiderMineBurrowed"/>
+        <ResultFailed value="Error,Error/HackIn_ToshTargets"/>
+    </CValidatorCombine>
+    <CValidatorUnitCompareBehaviorCount id="GasTurret@HasHallucination">
+        <Value value="1"/>
+        <Behavior value="GasTurret@Hallucination"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitType id="Modified@IsUmojanLabMicrobot">
+        <Value value="UmojanLabMicrobot"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="Modified@IsSpiderMine">
+        <ResultFailed value="CantTargetThatUnit"/>
+        <Value value="SpiderMine"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="ProximityMine@IsProximityMine">
+        <Value value="ProximityMine"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="ProximityMine@IsNotProximityMine">
+        <Value value="ProximityMine"/>
+        <Find value="0"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="ProximityMine@IsProximityMineBurrowed">
+        <Value value="ProximityMine@Burrowed"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="Modified@IsGunTurret">
+        <Value value="GunTurret"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="Modified@IsGunTurretUnderground">
+        <Value value="GunTurretUnderground"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="ProximityMine@IsNotProximityMineBurrowed">
+        <Value value="ProximityMine@Burrowed"/>
+        <Find value="0"/>
+    </CValidatorUnitType>
+    <CValidatorCombine id="ProximityMine@IsProximityMineCombined">
+        <CombineArray value="ProximityMine@IsProximityMine"/>
+        <CombineArray value="ProximityMine@IsProximityMineBurrowed"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="Modified@IsGunTurretCombined">
+        <CombineArray value="Modified@IsGunTurret"/>
+        <CombineArray value="Modified@IsGunTurretUnderground"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="EMPRound@IsMine">
+        <CombineArray value="ProximityMine@IsProximityMine"/>
+        <CombineArray value="ProximityMine@IsProximityMineBurrowed"/>
+        <CombineArray value="Modified@IsSpiderMine"/>
+        <CombineArray value="Modified@IsSpiderMineBurrowed"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="SteadyTargeting_Tosh@Validators">
+        <Type value="And"/>
+        <CombineArray value="SteadyTargeting_Tosh@CasterHasCombatBehavior"/>
+        <CombineArray value="SteadyTargeting_Tosh@CasterFilters"/>
+        <CombineArray value="SteadyTargeting_Tosh@TargetFilters"/>
+    </CValidatorCombine>
+    <CValidatorUnitCompareBehaviorCount id="SteadyTargeting_Tosh@CasterHasCombatBehavior">
+        <WhichUnit Value="Caster"/>
+        <Value value="1"/>
+        <Behavior value="SteadyTargeting_Tosh@Combat"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="SteadyTargeting_Tosh@CasterHasRefundBehavior">
+        <WhichUnit Value="Caster"/>
+        <Value value="1"/>
+        <Behavior value="SteadyTargeting_Tosh@Refund"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitFilters id="SteadyTargeting_Tosh@CasterFilters">
+        <WhichUnit Value="Caster"/>
+        <Filters value="-;Stasis,Dead,Hidden,Stunned"/>
+    </CValidatorUnitFilters>
+    <CValidatorUnitFilters id="SteadyTargeting_Tosh@TargetFilters">
+        <Filters value="Visible;Structure,Destructible,Stasis,Dead,Hidden,Invulnerable"/>
+    </CValidatorUnitFilters>
+    <CValidatorLocationEnumArea id="GasTurret@HallucinationHasHauntedUnitsNearby">
+        <AreaArray>
+            <Compare value="GE"/>
+            <Count value="1"/>
+            <Radius value="4.5"/>
+            <Validator value="GasTurret@TargetIsNeuralGased"/>
+        </AreaArray>
+        <SearchFilters value="-;Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+    </CValidatorLocationEnumArea>
+    <CValidatorUnitCompareBehaviorCount id="GasTurret@TargetIsNeuralGased">
+        <Value value="1"/>
+        <Behavior value="GasTurret@NeuralGas"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitType id="ToshM1Tower">
+        <Value value="MissileTurret" />
+    </CValidatorUnitType>
+    <CValidatorUnitCompareBehaviorCount id="ToshM1Contact">
+        <Compare value="GT" />
+        <Value value="0" />
+        <Behavior value="DetectorConeDetected" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="ToshM1Idle">
+        <Compare value="Eq" />
+        <Value value="0" />
+        <Behavior value="ToshM1Warning" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="ToshM1Safe">
+        <Compare value="Eq" />
+        <Value value="0" />
+        <Behavior value="ToshM1Exposed" />
+    </CValidatorUnitCompareBehaviorCount>
+</Catalog>

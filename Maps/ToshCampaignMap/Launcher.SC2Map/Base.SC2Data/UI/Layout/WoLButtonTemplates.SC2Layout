@@ -1,0 +1,1067 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="ModeSelectionButtonTemplate">
+        <Height val="90"/>
+        <Width val="180"/>
+
+        <ClickSound val="@UI_ActionButtonSelect"/>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressDown" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressUp" enabled="False"/>
+                <Action type="SetProperty" frame="$this" Tooltip=""/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressDown" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressUp" enabled="True"/>
+                <Action type="SetProperty" frame="$this" Tooltip=""/>
+            </State>
+
+            <State name="Disabled">
+                <When type="Property" frame="$this" Enabled="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Disabled" Visible="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressDown" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressUp" enabled="False"/>
+                <Action type="SetProperty" frame="$this" Tooltip="Disabled during Beta."/>
+            </State>
+        </StateGroup>
+
+        <Animation name="HoveredAnim">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Normal">
+                <Key type="Curve" time="0" value="200" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="PressDown">
+            <Event event="OnMouseDown" action="Reset"/>
+            <Event event="OnMouseDown" action="Play"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Normal">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="PressUp">
+            <Event event="OnMouseUp" action="Reset"/>
+            <Event event="OnMouseUp" action="Play"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Normal">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+        </Animation>
+
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <Alpha val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <Alpha val="100"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonHover.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Pressed">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonPressed.dds"/>
+            <Unclipped val="True"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Disabled">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonDisabled.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="25"/>
+            <Style val="ModeSelection"/>
+            <Text val="1v1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="RaceSelectionButtonTemplate">
+        <Height val="90"/>
+        <Width val="180"/>
+
+        <ClickSound val="@UI_ActionButtonSelect"/>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="True"/>
+                <Action type="SetProperty" frame="$this/RaceIconNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/RaceIconPressed" Visible="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressDown" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressUp" enabled="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/RaceIconNormal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/RaceIconPressed" Visible="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressDown" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressUp" enabled="True"/>
+
+            </State>
+
+            <State name="Disabled">
+                <When type="AnimationState" SelectedToggle="Disabled"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Disabled" Visible="True"/>
+                <Action type="SetProperty" frame="$this/RaceIconNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/RaceIconPressed" Visible="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoveredAnim" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressDown" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="PressUp" enabled="True"/>
+            </State>
+        </StateGroup>
+
+        <Animation name="HoveredAnim">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Normal">
+                <Key type="Curve" time="0" value="200" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="PressDown">
+            <Event event="OnMouseDown" action="Reset"/>
+            <Event event="OnMouseDown" action="Play"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RaceIconHover">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Normal">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RaceIconNormal">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="PressUp">
+            <Event event="OnMouseUp" action="Reset"/>
+            <Event event="OnMouseUp" action="Play"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RaceIconHover">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Normal">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RaceIconNormal">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+        </Animation>
+
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <Alpha val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <Alpha val="100"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonHover.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Pressed">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonPressed.dds"/>
+            <Unclipped val="True"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Disabled">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/SelectionButtonDisabled.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RaceIconNormal">
+            <Height val="59"/>
+            <Width val="55"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-15"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ProtossIconNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="RaceIconHover">
+            <Height val="59"/>
+            <Width val="55"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-15"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ProtossIconHover.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RaceIconPressed">
+            <Height val="59"/>
+            <Width val="55"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-15"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ProtossIconPressed.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="25"/>
+            <Style val="ModeSelection"/>
+            <Text val="1v1"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="StandardButtonTemplate">
+        <NormalImage val="NormalImage"/>
+        <HoverImage val="HoverImage"/>
+        <Label val="Label"/>
+        <HitTestFrame val="HitTestFrame"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+        <Style val="StandardButton"/>
+        <Width val="300"/>
+        <Height val="101"/>
+
+        <StateGroup name="ButtonActivation">
+            <DefaultState val="Allowed"/>
+
+            <State name="NotAllowed">
+                <When type="AnimationState" ButtonActivation="NotAllowed"/>
+                <Action type="SetProperty" frame="$this" Enabled="false"/>
+            </State>
+
+            <State name="Allowed">
+                <When type="AnimationState" ButtonActivation="Allowed"/>
+                <Action type="SetProperty" frame="$this" Enabled="true"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/ui_battlenet_glue_navbuttons_blue_normalpressed.dds"/>
+            <TextureType val="EndCap"/>
+            <Tiled val="True"/>
+            <StateCount val="2"/>
+            <DesaturateOnDisable val="false"/>
+            <DisabledAlpha val="128"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/ui_battlenet_glue_navbuttons_blue_normaloverpressedover.dds"/>
+            <TextureType val="EndCap"/>
+            <Tiled val="True"/>
+            <StateCount val="2"/>
+            <DesaturateOnDisable val="false"/>
+            <DisabledAlpha val="128"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="StandardButtonAlternateTemplate">
+        <NormalImage val="NormalImage"/>
+        <HoverImage val="HoverImage"/>
+        <Label val="Label"/>
+        <HitTestFrame val="HitTestFrame"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+        <Style val="StandardButtonAlternate"/>
+        <Width val="300"/>
+        <Height val="101"/>
+
+        <StateGroup name="ButtonActivation">
+            <DefaultState val="Allowed"/>
+
+            <State name="NotAllowed">
+                <When type="AnimationState" ButtonActivation="NotAllowed"/>
+                <Action type="SetProperty" frame="$this" Enabled="false"/>
+            </State>
+
+            <State name="Allowed">
+                <When type="AnimationState" ButtonActivation="Allowed"/>
+                <Action type="SetProperty" frame="$this" Enabled="true"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/ui_battlenet_glue_navbuttons_orange_normalpressed.dds"/>
+            <TextureType val="EndCap"/>
+            <Tiled val="True"/>
+            <StateCount val="2"/>
+            <DesaturateOnDisable val="false"/>
+            <DisabledAlpha val="128"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/ui_battlenet_glue_navbuttons_orange_normaloverpressedover.dds"/>
+            <TextureType val="EndCap"/>
+            <Tiled val="True"/>
+            <StateCount val="2"/>
+            <DesaturateOnDisable val="false"/>
+            <DisabledAlpha val="128"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="StandardTabButtonTemplate">
+        <NormalImage val="NormalImage"/>
+        <HoverImage val="HoverImage"/>
+        <Label val="Label"/>
+        <HitTestFrame val="HitTestFrame"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+        <Style val="ModeSelection"/>
+        <Width val="372"/>
+        <Height val="90"/>
+        <CollapseLayout val="True"/>
+
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/ui_battlenet_glue_tabbutton_normalpressed.dds" layer="0"/>
+            <TextureType val="EndCap" layer="0"/>
+            <Tiled val="false" layer="0"/>
+            <StateCount val="3" layer="0"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">            
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Buttons/ui_battlenet_glue_tabbutton_normaloverpressedover.dds" layer="0"/>
+            <TextureType val="EndCap" layer="0"/>
+            <Tiled val="false" layer="0"/>
+            <StateCount val="3" layer="0"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="60"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-60"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <StateGroup name="ToggledStateGroup">
+            <DefaultState val="NotToggled"/>
+            
+            <State name="Toggled">
+                <When type="Property" toggled="true"/>
+                <Action type="SetProperty" HoverSound=""/>
+            </State>
+            
+            <State name="NotToggled">
+            </State>
+        </StateGroup>
+    </Frame>
+
+    <Frame type="Button" name="StandardTabTreeViewButtonTemplate" template="WoLButtonTemplates/StandardTabButtonTemplate">
+        <Frame type="Label" name="Label">
+            <Anchor side="Right" relative="$parent/Arrow" pos="Min" offset="-10"/>
+        </Frame>
+
+        <Frame type="Image" name="Arrow">
+            <Anchor side="Top" relative="$parent/HitTestFrame" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/HitTestFrame" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/HitTestFrame" pos="Max" offset="-40"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_PageArrow"/>
+            <Rotation val="180"/>
+            <DesaturateOnDisable val="false"/>
+            <RenderPriority val="650"/>
+
+            <StateGroup name="ExpansionState">
+                <State name="Collapsed">
+                    <When type="StateGroup" frame="$parent" ExpansionState="Collapsed"/>
+
+                    <Action type="SetProperty" frame="$this" rotation="180"/>
+                </State>
+
+                <State name="Expanded">
+                    <When type="StateGroup" frame="$parent" ExpansionState="Expanded"/>
+
+                    <Action type="SetProperty" frame="$this" rotation="270"/>
+                </State>
+            </StateGroup>
+        </Frame>
+
+        <Frame type="Button" name="UntoggleButton">
+            <Anchor relative="$parent/HitTestFrame"/>
+            <Visible val="False"/>
+            <Alpha val="0"/>
+
+            <HitTestFrame val="HitTestFrame"/>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor relative="$parent"/>
+            </Frame>
+
+            <Animation name="UntoggleHover">
+                <Event event="MouseEnter" action="DirectionForward,Play" frame="$this"/>
+                <Event event="MouseEnter" action="DirectionReverse,Play" frame="$this"/>
+
+                <Controller type="Property" end="Pause" frame="$parent" property="Hovering">
+                    <Key type="Property" time="0.0" value="False"/>
+                    <Key type="Property" time="0.001" value="True"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <StateGroup name="ClickSoundState">
+            <DefaultState val="DoNotPlay"/>
+            
+            <State name="Play">
+                <When type="Property" Toggled="False"/>
+                <Action type="SetProperty" ClickSound="@UI_FileSelectionSelect"/>
+            </State>
+            
+            <State name="DoNotPlay">
+                <Action type="SetProperty" ClickSound=""/>
+            </State>
+        </StateGroup>
+        
+        <StateGroup name="HoverSoundState">
+            <DefaultState val="DoNotPlay"/>
+            
+            <State name="Play">
+                <When type="Property" Toggled="False"/>
+                <When type="Property" Hovering="False"/>
+                <Action type="SetProperty" HoverSound="@UI_HoverTick"/>
+            </State>
+            
+            <State name="DoNotPlay">
+                <Action type="SetProperty" HoverSound=""/>
+            </State>
+        </StateGroup>
+
+        <StateGroup name="ExpansionState">
+            <DefaultState val="Collapsed"/>
+            
+            <State name="Expanded">
+                <Action type="SetProperty" frame="Arrow" rotation="270"/>
+            </State>
+            
+            <State name="Collapsed">
+                <Action type="SetProperty" frame="Arrow" Rotation="180"/>
+            </State>
+
+        </StateGroup>
+
+        <!--Animation name="Toggleon">
+            <Event event="OnClick" action="Reset,Play" frame="$this"/>
+
+            <Controller type="State" end="Pause" frame="$this" stateGroup="ExpansionState">
+                <Key type="Identifier" time="0.0" value="Expanded"/>
+            </Controller>
+        </Animation-->
+
+        <Animation name="ToggleOff">
+            <Event event="OnClick" action="Reset,Play" frame="$this/UntoggleButton"/>
+
+            <Controller type="State" end="Pause" frame="$this" stateGroup="ExpansionState">
+                <Key type="Identifier" time="0.0" value="Collapsed"/>
+                
+            </Controller>
+
+            <Controller type="Property" end="Pause" frame="$this" property="Toggled">
+                <Key type="Property" time="0.0" value="False"/>
+            </Controller>
+        </Animation>
+
+        <StateGroup name="Reset">
+            <DefaultState val="Untoggleable"/>
+
+            <State name="Untoggleable">
+                <When type="StateGroup" frame="$this" ExpansionState="Collapsed"/>
+                <Action type="SetProperty" frame="$this/UntoggleButton" Visible="False"/>
+                <Action type="SetProperty" frame="$this" AcceptsMouse="True"/>
+            </State>
+                
+            <State name="Toggleable">
+                <When type="StateGroup" frame="$this" ExpansionState="Expanded"/>
+                <Action type="SetProperty" frame="$this/UntoggleButton" Visible="True"/>
+                <Action type="SetProperty" frame="$this" AcceptsMouse="False"/>
+            </State>
+        </StateGroup>        
+    </Frame>
+
+    <Frame type="Frame" name="ProgressBarContainerTemplate">
+        <Anchor side="Top" relative="ProgressBar" pos="Min" offset="-7"/>
+        <Anchor side="Bottom" relative="ProgressBar" pos="Max" offset="7"/>
+        <Anchor side="Left" relative="ProgressBar" pos="Min" offset="-7"/>
+        <Anchor side="Right" relative="ProgressBar" pos="Max" offset="7"/>
+
+        <Frame type="Image" name="BorderImage">
+            <Anchor relative="$parent/ProgressBar"/>
+            <Texture val="Assets/Textures/white.dds"/>
+            <Color val="8,57,106"/>
+            <Alpha val="153"/>
+        </Frame>
+        
+        <Frame type="Image" name="RealFillImage">
+            <Anchor side="Top" relative="$parent/BorderImage" pos="Min" offset="-7"/>
+            <Anchor side="Bottom" relative="$parent/BorderImage" pos="Max" offset="7"/>
+            <Anchor side="Left" relative="$parent/BorderImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/ProgressBar/FillImageContainer" pos="Max" offset="7"/>
+            <Texture val="@UI/SC2_UI_UserProfile_Summary_ProgressBar_Fill"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+        
+        <Frame type="ProgressBar" name="ProgressBar">
+            <UseFillContainer val="true"/>
+            <FillInset val="0"/>
+
+            <Frame type="Frame" name="FillImageContainer">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+
+                <Frame type="Image" name="FillImage">
+                    <Anchor relative="$parent"/>
+                    <Visible val="False"/>
+                </Frame>
+
+                <Frame type="Frame" name="FillImageAccentMask">
+                    <Anchor relative="$parent"/>
+
+                    <Frame type="Image" name="FillImageAccent">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+                        <Texture val="@UI/SC2_UI_UserProfile_Summary_ProgressBar_Highlight"/>
+                        <Width val="49"/>
+                    </Frame>
+                </Frame>
+            </Frame>
+        </Frame>
+    </Frame>
+
+
+    <Frame type="Frame" name="AchievementShowcaseFrame">
+        <Width val="120"/>
+        <Height val="140"/>
+        <AcceptsMouse val="True"/>
+
+        <StateGroup name="AchievementState">
+            <DefaultState val="Empty"/>
+            
+            <State name="Empty">
+                <When type="AnimationState" frame="$this" AchievementState="Empty"/>
+                <Action type="SetProperty" frame="$this/AchievementFrame" Visible="False"/>
+            </State>
+            
+            <State name="Chosen">
+                <When type="AnimationState" frame="$this" AchievementState="Chosen"/>
+                <Action type="SetProperty" frame="$this/AchievementFrame" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="FrameImage">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Texture val="@UI/SC2_UI_UserProfile_Achievements_Showcase_Frame_Empty"/>
+            <Width val="120"/>
+            <Height val="140"/>
+
+            <Frame type="Image" name="HoverAdd">
+                <Anchor relative="$parent"/>
+                <Texture val="{$parent/@Texture}"/>
+                <BlendMode val="Add"/>
+                <Alpha val="72"/>
+                <Visible val="False"/>
+            </Frame>
+            
+            <StateGroup name="FrameState">
+                <DefaultState val="EmptyNotHovered"/>
+                
+                <State name="NotEmptyHovered">
+                    <When type="Property" frame="$parent/AchievementButton" Hovering="True"/>
+                    <When type="StateGroup" frame="$parent" AchievementState="Chosen"/>
+                    <Action type="SetProperty" texture="@UI/SC2_UI_UserProfile_Achievements_Showcase_Frame_Hover"/>
+                    <Action type="SetProperty" frame="HoverAdd" visible="False"/>
+                </State>
+                
+                <State name="NotEmptyNotHovered">
+                    <When type="StateGroup" frame="$parent" AchievementState="Chosen"/>
+                    <Action type="SetProperty" texture="@UI/SC2_UI_UserProfile_Achievements_Showcase_Frame_Normal"/>
+                    <Action type="SetProperty" frame="HoverAdd" visible="False"/>
+                </State>
+                
+                <State name="EmptyHoveredMine">
+                    <When type="Property" frame="$parent/AchievementButton" Hovering="True"/>
+                    <When type="StateGroup" frame="$parent" AchievementState="Empty"/>
+                    <Action type="SetProperty" texture="@UI/SC2_UI_UserProfile_Achievements_Showcase_Frame_Empty"/>
+                    <Action type="SetProperty" frame="HoverAdd" visible="True"/>
+                </State>
+                
+                <State name="EmptyNotHovered">
+                    <When type="StateGroup" frame="$parent" AchievementState="Empty"/>
+                    <Action type="SetProperty" texture="@UI/SC2_UI_UserProfile_Achievements_Showcase_Frame_Empty"/>
+                    <Action type="SetProperty" frame="HoverAdd" visible="False"/>
+                </State>
+            </StateGroup>
+        </Frame>
+
+        <Frame type="Frame" name="AchievementFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="-2"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="134"/>
+            <Height val="132"/>
+            <Visible val="False"/>
+
+            <Frame type="Image" name="Icon">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+                <Width val="112"/>
+                <Height val="112"/>
+                <Texture val="Assets\Textures\btn-upgrade-protoss-khaydarinamulet.dds"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="AchievementButton">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="-2"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="112"/>
+            <Height val="112"/>
+        </Frame> 
+    </Frame>
+
+    <!-- Pulldown -->
+    <Frame type="Image" name="StandardPulldownBackground">
+        <Texture val="@UI/StandardPulldown" layer="0"/>
+        <TextureType val="EndCap" layer="0"/>
+        <Tiled val="false" layer="0"/>
+        <StateCount val="2" layer="0"/>
+    </Frame>
+
+    <Frame type="Image" name="StandardPulldownBackgroundHover">
+        <Texture val="@UI/StandardPulldownHover" layer="0"/>
+        <TextureType val="EndCap" layer="0"/>
+        <Tiled val="false" layer="0"/>
+        <StateCount val="2" layer="0"/>
+    </Frame>
+
+    <Frame type="Image" name="StandardPulldownArrow">
+        <Texture val="@UI/StandardPulldownArrow" layer="0"/>
+        <TextureType val="Normal" layer="0"/>
+        <Tiled val="false" layer="0"/>
+        <StateCount val="2" layer="0"/>
+    </Frame>
+
+    <Frame type="Image" name="StandardPulldownArrowHover">
+        <Texture val="@UI/StandardPulldownArrowHover" layer="0"/>
+        <TextureType val="Normal" layer="0"/>
+        <Tiled val="false" layer="0"/>
+        <StateCount val="2" layer="0"/>
+    </Frame>
+
+    <Frame type="Image" name="StandardPulldownMenuBackground">
+        <Texture val="@UI/StandardPulldownMenu" layer="0"/>
+        <TextureType val="Border" layer="0"/>
+        <Tiled val="true" layer="0"/>
+    </Frame>
+
+    <Frame type="Image" name="StandardPulldownMenuSelected">
+        <Texture val="@UI/StandardPulldownMenuSelected" layer="0"/>
+        <TextureType val="Border" layer="0"/>
+        <Tiled val="true" layer="0"/>
+    </Frame>
+
+    <Frame type="Image" name="StandardPulldownMenuHover">
+        <Texture val="@UI/StandardPulldownMenuHover" layer="0"/>
+        <TextureType val="Border" layer="0"/>
+        <Tiled val="true" layer="0"/>
+    </Frame>
+
+    <Frame type="ListBox" name="StandardPulldownMenuTemplate">
+        <ItemHeight val="30"/>
+        <Insets top="16" left="16" bottom="16" right="16"/>
+        <HighlightInsets top="-6" left="-10" bottom="-6" right="-10"/>
+        <Style val="StandardPulldownMenu"/>
+        <BackgroundImage val="WoLButtonTemplates/StandardPulldownMenuBackground"/>
+        <SelectedImage val="WoLButtonTemplates/StandardPulldownMenuSelected"/>
+        <HoverImage val="WoLButtonTemplates/StandardPulldownMenuHover"/>
+        <HighlightOnHover val="true"/>
+        <ItemClickSound val="@UI_DropdownListSelect"/>
+        <ItemHoverSound val="@UI_DropdownListHover"/>
+    </Frame>
+
+    <Frame type="Pulldown" name="StandardPulldownTemplate">
+        <NormalImage val="PulldownBackground"/>
+        <HoverImage val="PulldownBackgroundHover"/>
+        <ArrowImage val="PulldownArrow"/>
+        <ArrowHoverImage val="PulldownArrowHover"/>
+        <ItemContainer val="ItemContainer"/>
+        <Menu val="WoLButtonTemplates/StandardPulldownMenuTemplate"/>
+        <Style val="StandardPulldown"/>
+        <HighlightOnHover val="true"/>
+        <Height val="48"/>
+        <Width val="350"/>
+        <MenuShownSound val="@UI_DropdownSelect"/>
+
+        <Frame type="Image" name="PulldownBackground" template="WoLButtonTemplates/StandardPulldownBackground">
+            <Anchor relative="$parent" offset="6"/>
+        </Frame>
+
+        <Frame type="Image" name="PulldownBackgroundHover" template="WoLButtonTemplates/StandardPulldownBackgroundHover">
+            <Anchor relative="$parent" offset="6"/>
+        </Frame>
+
+        <Frame type="Image" name="PulldownArrow" template="WoLButtonTemplates/StandardPulldownArrow">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-8"/>
+            <Height val="20"/>
+            <Width val="20"/>
+        </Frame>
+
+        <Frame type="Image" name="PulldownArrowHover" template="WoLButtonTemplates/StandardPulldownArrowHover">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-8"/>
+            <Height val="20"/>
+            <Width val="20"/>
+        </Frame>
+
+        <Frame type="Frame" name="ItemContainer">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="8"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="8"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-8"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-40"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="MatchDetailTabButton">
+        <Height val="47"/>
+        <HitTestFrame val="HitTestFrame"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/ButtonLabel" pos="Max" offset="35"/>
+        
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Normal"/>
+            
+            <State name="Normal">
+                <When type="Property" frame="$this" Hovering="False"/>
+                <When type="Property" frame="$this" Toggled="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SelectedGlow" Visible="False"/>
+            </State>
+        
+            <State name="Hover">
+                <When type="Property" frame="$this" Hovering="True"/>
+                <When type="Property" frame="$this" Toggled="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SelectedGlow" Visible="False"/>
+            </State>
+
+            <State name="Toggled">
+                <When type="Property" frame="$this" Toggled="True"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SelectedGlow" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Selected">
+            <Anchor relative="$parent"/>
+            <Visible val="False"/>
+            <TextureType val="NineSlice"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabSelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="SelectedGlow">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ButtonLabel" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/ButtonLabel" pos="Max" offset="0"/>
+            <TextureCoords left="0" top="1" right="1" bottom="0"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabSelectedGlow.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="ButtonLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Text val="Economic Breakdown"/>
+            <Style val="MatchDetailTab"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ButtonLabel" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/ButtonLabel" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="MatchDetailTabButtonSecondary">
+        <Height val="42"/>
+        <HitTestFrame val="HitTestFrame"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/ButtonLabel" pos="Max" offset="35"/>
+        
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Normal"/>
+            
+            <State name="Normal">
+                <When type="Property" frame="$this" Hovering="False"/>
+                <When type="Property" frame="$this" Toggled="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SelectedGlow" Visible="False"/>
+            </State>
+        
+            <State name="Hover">
+                <When type="Property" frame="$this" Hovering="True"/>
+                <When type="Property" frame="$this" Toggled="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SelectedGlow" Visible="False"/>
+            </State>
+
+            <State name="Toggled">
+                <When type="Property" frame="$this" Toggled="True"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SelectedGlow" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabSecondaryNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabSecondaryHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Selected">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Visible val="False"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabSecondarySelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="SelectedGlow">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ButtonLabel" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/ButtonLabel" pos="Max" offset="0"/>
+            <TextureCoords left="0" top="1" right="1" bottom="0"/>
+            <Unclipped val="True"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailTabSelectedGlow.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="ButtonLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="35"/>
+            <Text val="Economic Breakdown"/>
+            <Style val="MatchDetailTab"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ButtonLabel" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/ButtonLabel" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="ArrowButtonTemplate">
+        <Height val="27"/>
+        <Width val="20"/>
+        <NormalImage val="Normal"/>
+        <HoverImage val="Hover"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>        
+       
+        <Animation name="PressDown">
+            <Event event="OnMouseDown" action="Reset"/>
+            <Event event="OnMouseDown" action="Play"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Pressed">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Normal">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="PressUp">
+            <Event event="OnMouseUp" action="Reset"/>
+            <Event event="OnMouseUp" action="Play"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Pressed">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Normal">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/Armaments/Arrow_Normal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/Armaments/Arrow_Hover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Pressed">
+            <Height val="35"/>
+            <Width val="28"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/Armaments/Arrow_Pressed.dds"/>
+            <Unclipped val="True"/>
+            <Visible val="false"/>
+        </Frame>
+    </Frame>
+
+</Desc>

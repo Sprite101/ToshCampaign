@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="10111166353585696944" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12617004261534560432" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="5401201636948309608" cameraIndex="0" objectGuid="13308418165851217886"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="13715553142326390960" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="6837518735563780272" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="8973270727639396528" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="12090899548350410928" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="5531161929489019056" lightGUID="0" lightID="PlanetViewTyrador" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="13308418165851217886" locked="1" name="Planet View Tyrador" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewTyrador" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8380315932428001246" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12634961263704334302" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="6784055946339082206" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

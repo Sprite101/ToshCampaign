@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CSound id="ToshBrief01" parent="UI">
+        <AssetArray File="Assets\Sounds\Tosh\Brief01.wav"/>
+        <DupeDestroyCount value="1"/>
+    </CSound>
+</Catalog>

@@ -1,0 +1,3 @@
+DocInfo/Name=ToshCampaign_UI
+DocInfo/DescShort=托什战役 · 共享界面
+DocInfo/DescLong=托什战役 · 共享界面

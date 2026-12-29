@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="11882354106536121091" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="9472944759912616707" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6986197722160994301" cameraIndex="0" objectGuid="13060573570171382324"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="13374305159664718595" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="6784095520932320003" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="5667319413116588803" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="13361191151336248067" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="6643633541844128515" lightGUID="0" lightID="PlanetViewMonlyth" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="13060573570171382324" locked="1" name="Planet View Monlyth" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewMonlyth" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="5832697953842342452" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12103866950697593396" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="8601974810537077300" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

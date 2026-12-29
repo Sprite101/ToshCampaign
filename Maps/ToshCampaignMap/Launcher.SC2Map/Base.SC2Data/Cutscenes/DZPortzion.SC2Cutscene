@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="12166569111334894655" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="11052998560950467647" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="8756007802653166764" cameraIndex="0" objectGuid="12597722837469282758"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="12387714237216799807" name="Bookmarks">
+            <CCutsceneElementBookmark guid="8388588042366696511" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="5886909363567410239" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="12946471778571205695" name="Active Light">
+            <CCutsceneElementActiveLight guid="6791998632286174271" lightGUID="0" lightID="PlanetViewPortZion" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12597722837469282758" name="Planet View Port Zion" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewPortZion" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="6630335657689399750" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="9533103401468732635" name="Слой анимации">
+            <CCutsceneElementAnim guid="8690142969285354715" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

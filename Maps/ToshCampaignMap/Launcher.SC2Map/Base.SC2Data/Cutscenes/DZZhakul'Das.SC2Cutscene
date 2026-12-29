@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="11143572042528639550" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12101082770074552894" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="5165626256882190910" cameraIndex="0" objectGuid="10439968382679042622"/>
+            <CCutsceneElementActiveCamera guid="6964696189380693291" start="8575" cameraIndex="0" objectGuid="10439968381871943854"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="12520902440140458558" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="8921016089931205182" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="6093616793734400574" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="9401358317418498622" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="5946089017918671422" lightGUID="0" lightID="PlanetViewZhakul&apos;Das" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="10439968381871943854" name="Planet View Zhakul&apos;Das" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewZhakulDas" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8293445591070503086" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12035600177020646512" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="5336646720882324592" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

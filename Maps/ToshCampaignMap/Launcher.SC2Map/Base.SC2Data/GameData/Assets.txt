@@ -1,0 +1,12 @@
+UI/Database/Worlds/WorldPanel/Item1=Assets\Textures\loading-marsara.dds
+UI/Database/Worlds/WorldPanel/Item2=Assets\Textures\loading-korhal.dds
+UI/Database/Worlds/WorldPanel/Item3=Assets\Textures\loading-char.dds
+UI/Database/Worlds/WorldPanel/Item4=Assets\Textures\loading-aiur.dds
+UI/Database/Worlds/WorldPanel/Item5=Assets\Textures\loading-shakuras.dds
+UI/Database/Worlds/WorldPanel/Item6=Assets\Textures\loading-braxisalpha.dds
+UI/Database/Worlds/WorldPanel/Item7=Assets\Textures\loading-tarsonis.dds
+UI/Database/Worlds/WorldPanel/Item8=Assets\Textures\loading-Haven.dds
+UI/Database/Worlds/WorldPanel/Item9=Assets\Textures\ui_hots_loading_missionselect_zlab02.dds
+UI/Database/Worlds/WorldPanel/Item10=Assets\Textures\ui_hots_loading_planetviewkaldir.dds
+UI/Database/Worlds/WorldPanel/Item11=Assets\Textures\loading-moria.jpg
+UI/Database/Worlds/WorldPanel/Item12=Assets\Textures\loading-newfolsom.dds

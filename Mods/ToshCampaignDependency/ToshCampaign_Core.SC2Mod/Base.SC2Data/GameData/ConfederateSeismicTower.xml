@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CUnit id="ConfederateSeismicTower">
+        <Race value="Terr"/>
+        <EditorCategories value="ObjectType:Structure,Level:Campaign,Race:Terran"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Mechanical" value="1"/>
+        <Attributes index="Structure" value="1"/>
+        <LifeStart value="150"/>
+        <LifeMax value="150"/>
+        <EnergyStart value="50"/>
+        <EnergyMax value="50"/>
+        <EnergyRegenRate value="2"/>
+        <Sight value="10"/>
+        <Radius value="0.75"/>
+        <Footprint value="Footprint1x1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <BehaviorArray Link="CST@Clock"/>
+    </CUnit>
+    <CActorUnit id="ConfederateSeismicTower" parent="TerranBuildingEx" unitName="ConfederateSeismicTower">
+        <Model value="SensorTower"/>
+        <UnitIcon value="Assets\Textures\btn-building-terran-sensordome.dds"/>
+        <BarOffset value="130"/>
+        <DeathArray index="Normal" ModelLink="SensorTowerDeath" SoundLink="SensorTower_Explode"/>
+    </CActorUnit>
+    <CActorModel id="CST@Charge" parent="ModelAddition">
+        <Model value="MothershipCoreBeaconLightLow"/>
+        <HostSiteOps Ops="SOpAttachOverhead"/>
+        <Scale value="0.18,0.18,0.18"/>
+        <On Terms="Behavior.CST@Warning.On" Send="Create"/>
+        <On Terms="ActorCreation" Send="SetOpacity 0.12"/>
+        <On Terms="ActorCreation" Send="SetOpacity 0.48 1.800000"/>
+        <On Terms="Behavior.CST@Warning.Off" Send="Destroy"/>
+        <On Terms="ActorOrphan" Send="Destroy"/>
+    </CActorModel>
+    <CSound id="CST@ChargeTone" parent="Battlecruiser_YamatoAttackChargeUp">
+        <Volume value="-8,-8"/>
+        <AssetArray index="0" LoopCount="-1"/>
+    </CSound>
+    <CActorSound id="CST@ChargeAudio" parent="SoundContinuous">
+        <Host Subject="CST@Charge"/>
+        <Sound value="CST@ChargeTone"/>
+        <On Terms="Behavior.CST@Warning.On" Send="Create"/>
+        <On Terms="Behavior.CST@Warning.Off" Send="Destroy"/>
+        <On Terms="UnitDeath.ConfederateSeismicTower" Send="Destroy"/>
+        <On Terms="ActorOrphan" Send="Destroy"/>
+    </CActorSound>
+    <CEffectSet id="CST@Contact">
+        <ValidatorArray value="CST@Moving"/>
+        <EffectArray value="CST@Launch"/>
+    </CEffectSet>
+    <CMoverMissile id="CST@Bolt" parent="EMP2Weapon">
+        <MotionPhases index="0">
+            <MaxSpeed value="13"/>
+            <YawPitchRoll value="MAX"/>
+        </MotionPhases>
+    </CMoverMissile>
+    <CUnit id="CST@Bolt" parent="EMP2Weapon">
+        <Mover value="CST@Bolt"/>
+    </CUnit>
+    <CActorMissile id="CST@Bolt" parent="GenericAttackMissile" unitName="CST@Bolt">
+        <Model value="EMP2Weapon"/>
+        <Scale value="1.35,1.35,1.35"/>
+    </CActorMissile>
+    <CEffectLaunchMissile id="CST@Launch">
+        <AmmoUnit value="CST@Bolt"/>
+        <ImpactLocation Value="TargetUnit"/>
+        <ImpactEffect value="EMPSearch"/>
+    </CEffectLaunchMissile>
+    <CActorAction id="CST@Flight" parent="GenericAttack" effectLaunch="CST@Launch" effectImpact="EMPSearch">
+        <Missile value="CST@Bolt"/>
+        <LaunchAttachQuery Fallback="Overhead"/>
+        <ImpactAttachQuery Methods="AMFilterTarget AMArcTestWeapon AMClosestToCaster" Fallback="Center"/>
+        <LaunchAssets Sound="Ghost_EMPAttackLaunch"/>
+        <ImpactMap index="None" Sound="Ghost_EMPAttackImpact"/>
+    </CActorAction>
+
+    <CActorRange id="CST@Ring">
+        <Range value="8"/>
+        <Icon value="Assets\Textures\ScannerSweepRadius_Diffuse.dds"/>
+        <IconArcLength value="0.75"/>
+        <On Terms="Behavior.CST@Warning.On" Send="Create"/>
+        <On Terms="Behavior.CST@Warning.Off" Send="Destroy"/>
+        <On Terms="ActorOrphan" Send="Destroy"/>
+    </CActorRange>
+    <CValidatorUnitCompareVital id="CST@Powered">
+        <WhichUnit Value="Caster"/>
+        <Compare value="GE"/>
+        <Vital value="Energy"/>
+        <Value value="30"/>
+    </CValidatorUnitCompareVital>
+    <CValidatorUnitCompareSpeed id="CST@Moving">
+        <WhichUnit Value="Target"/>
+        <Compare value="GT"/>
+        <Value value="0.05"/>
+    </CValidatorUnitCompareSpeed>
+    <CBehaviorBuff id="CST@Clock">
+        <InfoFlags index="Hidden" value="1"/>
+        <Period value="8"/>
+        <PeriodicEffect value="CST@Arm"/>
+    </CBehaviorBuff>
+    <CEffectApplyBehavior id="CST@Arm">
+        <ValidatorArray value="CST@Powered"/>
+        <WhichUnit Value="Caster"/>
+        <Behavior value="CST@Warning"/>
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CST@Warning">
+        <InfoIcon value="Assets\Textures\btn-building-terran-sensordome.dds"/>
+        <Duration value="2"/>
+        <ExpireEffect value="CST@Scan"/>
+    </CBehaviorBuff>
+    <CEffectEnumArea id="CST@Scan">
+        <ValidatorArray value="CST@Powered"/>
+        <ImpactLocation Value="CasterPoint"/>
+        <SearchFilters value="Ground;Self,Player,Ally,Neutral,Structure,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="8" Effect="CST@Contact"/>
+    </CEffectEnumArea>
+
+</Catalog>

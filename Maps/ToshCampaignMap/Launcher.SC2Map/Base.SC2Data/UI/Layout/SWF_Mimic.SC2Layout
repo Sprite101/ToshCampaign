@@ -1,0 +1,1461 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Frame" name="LoadingCircle">
+        <Width val="92"/>
+        <Height val="87"/>
+
+        <Animation name="LoadingMimic">
+            <Event event="OnShown" action="Reset,Play" frame="$this"/>
+            <Controller type="Fade" end="Pause" frame="$this">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="1.5" value="255" out="Fast"/>
+                <Key type="Curve" time="1.6" value="0" in="Fast"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this">
+                <Key type="Bool" time="0.0" value="True"/>
+                <Key type="Bool" time="1.6" value="False"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="BG">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Width val="74"/>
+            <Height val="74"/>
+            <Texture val="Assets/Textures/WoLGlues/LoadingCircle/LoadingCircleBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Circle">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Width val="92"/>
+            <Height val="87"/>
+            <Texture val="Assets/Textures/WoLGlues/LoadingCircle/LoadingCircle.dds"/>
+            <Animation name="Spin">
+                <Event event="OnShown" action="Reset, Play"/>
+                                
+                <Controller type="Property" property="TextureCoordRotation" curve="True" end="Loop" frame="$this">
+                    <Key type="Property" time="0.000" value="0" inOut="Linear"/>
+                    <Key type="Property" time="1.000" value="360" inOut="Linear"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Frame" name="BNIconCircle">
+        <Width val="73"/>
+        <Height val="73"/>
+        <Frame type="Image" name="Circle">
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="73"/>
+            <Height val="73"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNCircle.dds"/>
+            <Animation name="Spin">
+                <Event event="OnShown" action="Reset, Play"/>
+                                
+                <Controller type="Property" property="TextureCoordRotation" curve="True" end="Loop" frame="$this">
+                    <Key type="Property" time="0.000" value="0" inOut="Linear"/>
+                    <Key type="Property" time="8.000" value="360" inOut="Linear"/>
+                </Controller>
+            </Animation>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="BNIcon">
+        <Width val="62"/>
+        <Height val="62"/>
+
+        <Frame type="Image" name="BNIcon01">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon01.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon02">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon02.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon03">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon03.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon04">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon04.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon05">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon05.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon06">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon06.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon07">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon07.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon08">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon08.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon09">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon09.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon10">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon10.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon11">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon11.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon12">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon12.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon13">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon13.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon14">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon14.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="BNIcon15">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/BNIcon/BNIcon15.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Animation name="Birth">
+            <Event event="OnShown" action="Reset,Play" frame="$this"/>
+            <Event event="Play" action="Reset,Play" frame="$this"/>
+
+            <Controller type="Event" end="Stop" frame="$this">
+                <Key type="Event" time="1.28" event="Play"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon01">
+                <Key type="Bool" time="0.0" value="True"/>
+                <Key type="Bool" time="0.04" value="True"/>
+                <Key type="Bool" time="0.08" value="False"/>
+                <Key type="Bool" time="1.28" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon02">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.08" value="True"/>
+                <Key type="Bool" time="0.12" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon03">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.12" value="True"/>
+                <Key type="Bool" time="0.16" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon04">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.16" value="True"/>
+                <Key type="Bool" time="0.20" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon05">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.20" value="True"/>
+                <Key type="Bool" time="0.24" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon06">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.24" value="True"/>
+                <Key type="Bool" time="0.28" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon07">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.28" value="True"/>
+                <Key type="Bool" time="0.32" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon08">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.32" value="True"/>
+                <Key type="Bool" time="0.36" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon09">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.36" value="True"/>
+                <Key type="Bool" time="0.40" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon10">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.40" value="True"/>
+                <Key type="Bool" time="0.44" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon11">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.44" value="True"/>
+                <Key type="Bool" time="0.48" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon12">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.48" value="True"/>
+                <Key type="Bool" time="0.52" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon13">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.52" value="True"/>
+                <Key type="Bool" time="0.56" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon14">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.56" value="True"/>
+                <Key type="Bool" time="0.60" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon15">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.60" value="True"/>
+                <Key type="Bool" time="1.28" value="False"/>
+            </Controller>
+        </Animation>
+    </Frame>
+
+    <Frame type="Frame" name="GlueTopHeader">
+        <Width val="680"/>
+        <Height val="380"/>
+
+        <Frame type="Image" name="TopHeader01">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader01.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader02">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader02.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader03">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader03.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader04">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader04.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader05">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader05.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader06">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader06.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader07">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader07.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader08">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader08.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader09">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader09.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader10">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader10.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader11">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader11.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader12">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader12.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader13">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader13.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader14">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader14.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader15">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader15.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader16">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader16.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader17">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader17.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader18">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader18.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader19">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader19.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader20">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader20.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader21">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader21.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader22">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader22.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader23">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader23.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader24">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader24.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader25">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader25.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader26">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader26.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader27">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader27.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader28">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader28.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader29">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader29.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeader30">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeader30.dds"/>
+        </Frame>
+        
+
+        <Animation name="Birth">
+            <Event event="Play" action="Reset,Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader01">
+                <Key type="Bool" time="0.0" value="True"/>
+                <Key type="Bool" time="0.03" value="True"/>
+                <Key type="Bool" time="0.06" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader02">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.06" value="True"/>
+                <Key type="Bool" time="0.09" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader03">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.09" value="True"/>
+                <Key type="Bool" time="0.12" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader04">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.12" value="True"/>
+                <Key type="Bool" time="0.15" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader05">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.15" value="True"/>
+                <Key type="Bool" time="0.18" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader06">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.18" value="True"/>
+                <Key type="Bool" time="0.21" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader07">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.21" value="True"/>
+                <Key type="Bool" time="0.24" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader08">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.24" value="True"/>
+                <Key type="Bool" time="0.27" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader09">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.27" value="True"/>
+                <Key type="Bool" time="0.30" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader10">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.30" value="True"/>
+                <Key type="Bool" time="0.33" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader11">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.33" value="True"/>
+                <Key type="Bool" time="0.36" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader12">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.36" value="True"/>
+                <Key type="Bool" time="0.39" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader13">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.39" value="True"/>
+                <Key type="Bool" time="0.42" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader14">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.42" value="True"/>
+                <Key type="Bool" time="0.45" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader15">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.45" value="True"/>
+                <Key type="Bool" time="0.48" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader16">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.48" value="True"/>
+                <Key type="Bool" time="0.51" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader17">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.51" value="True"/>
+                <Key type="Bool" time="0.54" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader18">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.54" value="True"/>
+                <Key type="Bool" time="0.57" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader19">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.57" value="True"/>
+                <Key type="Bool" time="0.60" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader20">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.60" value="True"/>
+                <Key type="Bool" time="0.63" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader21">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.63" value="True"/>
+                <Key type="Bool" time="0.66" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader22">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.66" value="True"/>
+                <Key type="Bool" time="0.69" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader23">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.69" value="True"/>
+                <Key type="Bool" time="0.72" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader24">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.72" value="True"/>
+                <Key type="Bool" time="0.75" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader25">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.75" value="True"/>
+                <Key type="Bool" time="0.78" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader26">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.78" value="True"/>
+                <Key type="Bool" time="0.81" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader27">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.81" value="True"/>
+                <Key type="Bool" time="0.84" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader28">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.84" value="True"/>
+                <Key type="Bool" time="0.87" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader29">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.87" value="True"/>
+                <Key type="Bool" time="0.90" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/TopHeader30">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.90" value="True"/>
+            </Controller>
+        </Animation>
+    </Frame>
+
+   <Frame type="Frame" name="GlueRightHeaderBorder">
+        <Width val="710"/>
+        <Height val="251"/>
+
+        <Frame type="Image" name="RightHeaderBorder">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanelBorder.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="GlueRightHeaderContent">
+        <Width val="710"/>
+        <Height val="251"/>
+
+        <Frame type="Image" name="RightHeader01">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel01.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader02">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel02.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader03">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel03.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader04">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel04.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader05">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel05.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader06">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel06.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader07">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel07.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader08">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel08.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader09">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel09.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader10">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel10.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader11">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel11.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader12">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel12.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader13">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel13.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader14">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel14.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="RightHeader15">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel15.dds"/>
+            <Visible val="false"/>
+        </Frame>        
+
+        <Frame type="Image" name="RightHeader16">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="166"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel16.dds"/>
+            <Visible val="false"/>
+        </Frame>   
+
+        <Animation name="Birth">
+            <Event event="Play" action="Reset,Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader01">
+                <Key type="Bool" time="0.0" value="True"/>
+                <Key type="Bool" time="0.03" value="True"/>
+                <Key type="Bool" time="0.06" value="False"/>
+                <Key type="Bool" time="0.51" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader02">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.06" value="True"/>
+                <Key type="Bool" time="0.09" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader03">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.09" value="True"/>
+                <Key type="Bool" time="0.12" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader04">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.12" value="True"/>
+                <Key type="Bool" time="0.15" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader05">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.15" value="True"/>
+                <Key type="Bool" time="0.18" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader06">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.18" value="True"/>
+                <Key type="Bool" time="0.21" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader07">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.21" value="True"/>
+                <Key type="Bool" time="0.24" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader08">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.24" value="True"/>
+                <Key type="Bool" time="0.27" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader09">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.27" value="True"/>
+                <Key type="Bool" time="0.30" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader10">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.30" value="True"/>
+                <Key type="Bool" time="0.33" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader11">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.33" value="True"/>
+                <Key type="Bool" time="0.36" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader12">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.36" value="True"/>
+                <Key type="Bool" time="0.39" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader13">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.39" value="True"/>
+                <Key type="Bool" time="0.42" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader14">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.42" value="True"/>
+                <Key type="Bool" time="0.45" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader15">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.45" value="True"/>
+                <Key type="Bool" time="0.48" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/RightHeader16">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.48" value="True"/>
+                <Key type="Bool" time="0.51" value="False"/>
+            </Controller>            
+        </Animation>
+    </Frame>
+
+
+   <Frame type="Frame" name="GlueLeftHeaderBorder">
+        <Width val="710"/>
+        <Height val="251"/>
+
+        <Frame type="Image" name="LeftHeaderBorder">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueLeftPanel/LeftPanelBorder.dds"/>
+        </Frame>
+    </Frame>
+
+
+   <Frame type="Frame" name="GlueLeftHeaderContent">
+        <Width val="710"/>
+        <Height val="251"/>
+
+        <Frame type="Image" name="LeftHeader01">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel01.dds"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader02">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel02.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader03">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel03.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader04">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel04.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader05">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel05.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader06">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel06.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader07">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel07.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader08">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel08.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader09">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel09.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader10">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel10.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader11">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel11.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader12">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel12.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader13">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel13.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader14">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel14.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>
+
+        <Frame type="Image" name="LeftHeader15">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel15.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>        
+
+        <Frame type="Image" name="LeftHeader16">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="26"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Width val="513"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/WoLGlues/GlueRightPanel/RightPanel16.dds"/>
+            <Visible val="false"/>
+            <TextureCoords left="1" top="0" right="0" bottom="1"/>
+        </Frame>   
+
+        <Animation name="Birth">
+            <Event event="Play" action="Reset,Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader01">
+                <Key type="Bool" time="0.0" value="True"/>
+                <Key type="Bool" time="0.04" value="True"/>
+                <Key type="Bool" time="0.07" value="False"/>
+                <Key type="Bool" time="0.57" value="True"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader02">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.07" value="True"/>
+                <Key type="Bool" time="0.10" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader03">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.10" value="True"/>
+                <Key type="Bool" time="0.13" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader04">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.13" value="True"/>
+                <Key type="Bool" time="0.16" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader05">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.16" value="True"/>
+                <Key type="Bool" time="0.20" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader06">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.20" value="True"/>
+                <Key type="Bool" time="0.23" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader07">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.23" value="True"/>
+                <Key type="Bool" time="0.26" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader08">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.26" value="True"/>
+                <Key type="Bool" time="0.30" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader09">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.30" value="True"/>
+                <Key type="Bool" time="0.33" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader10">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.33" value="True"/>
+                <Key type="Bool" time="0.36" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader11">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.36" value="True"/>
+                <Key type="Bool" time="0.40" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader12">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.40" value="True"/>
+                <Key type="Bool" time="0.43" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader13">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.43" value="True"/>
+                <Key type="Bool" time="0.46" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader14">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.46" value="True"/>
+                <Key type="Bool" time="0.50" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader15">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.50" value="True"/>
+                <Key type="Bool" time="0.53" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/LeftHeader16">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="0.53" value="True"/>
+                <Key type="Bool" time="0.57" value="False"/>
+            </Controller>            
+        </Animation>
+    </Frame>
+
+
+    <Frame type="Frame" name="TopHeaderLogo">
+        <Width val="600"/>
+        <Height val="300"/>
+
+        <Frame type="Image" name="LogoBG">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="276"/>
+            <Height val="169"/>
+            <Texture val="Assets/Textures/TopHeaderLogo/LogoBG.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="LogoShimmer">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="276"/>
+            <Height val="169"/>
+            <Frame type="Image" name="LogoBGShimmer01">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Visible val="false"/>
+                <Width val="220"/>
+                <Height val="133"/>
+                <Texture val="Assets/Textures/TopHeaderLogo/LogoBGShimmer01.dds"/>
+            </Frame>
+
+            <Frame type="Image" name="LogoBGShimmer02">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Visible val="false"/>
+                <Width val="220"/>
+                <Height val="133"/>
+                <Texture val="Assets/Textures/TopHeaderLogo/LogoBGShimmer02.dds"/>
+            </Frame>
+
+            <Animation name="Shimmer">
+                <Event event="OnShown" action="Reset,Play" frame="$this"/>
+                <Event event="Play" action="Reset,Play" frame="$this"/>
+
+                <Controller type="Event" end="Stop" frame="$this">
+                    <Key type="Event" time="0.14" event="Play"/>
+                </Controller>
+
+                <Controller type="Visibility" end="Pause" frame="$this/LogoBGShimmer01">
+                    <Key type="Bool" time="0.0" value="True"/>
+                    <Key type="Bool" time="0.05" value="True"/>
+                    <Key type="Bool" time="0.09" value="False"/>
+                    <Key type="Bool" time="0.14" value="True"/>
+                </Controller>
+
+                <Controller type="Visibility" end="Pause" frame="$this/LogoBGShimmer02">
+                    <Key type="Bool" time="0.0" value="False"/>
+                    <Key type="Bool" time="0.05" value="False"/>
+                    <Key type="Bool" time="0.09" value="True"/>
+                    <Key type="Bool" time="0.14" value="False"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Image" name="LogoMiddlePanel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="224"/>
+            <Height val="206"/>
+            <Texture val="Assets/Textures/TopHeaderLogo/LogoMiddlePanel.dds"/>
+        </Frame>        
+
+        <Frame type="Image" name="LogoLeftPanel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="80"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Width val="168"/>
+            <Height val="223"/>
+            <Texture val="Assets/Textures/TopHeaderLogo/LogoLeftPanel.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="LogoRightPanel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-80"/>
+            <Width val="168"/>
+            <Height val="223"/>
+            <Texture val="Assets/Textures/TopHeaderLogo/LogoRightPanel.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Logo">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="10"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="471"/>
+            <Height val="200"/>
+            <Texture val="Assets/Textures/TopHeaderLogo/Logo.dds"/>
+        </Frame>
+
+        <Animation name="Birth">
+            <Event event="Play" action="Play" frame="$this"/>
+
+            <Controller type="Dimension" dimension="Width" frame="$this/LogoMiddlePanel" relative="False" percentage="False" end="Pause">
+                <Key type="Curve" time="0" value="224"/>
+                <Key type="Curve" time="1.73" value="224"/>
+                <Key type="Curve" time="1.90" value="187"/>
+            </Controller>
+            
+            <Controller type="Dimension" dimension="Height" frame="$this/LogoMiddlePanel" relative="False" percentage="False" end="Pause">
+                <Key type="Curve" time="0" value="206"/>
+                <Key type="Curve" time="1.73" value="206"/>
+                <Key type="Curve" time="1.90" value="172"/>
+            </Controller>
+
+            <Controller type="Dimension" dimension="Width" frame="$this/Logo" relative="False" percentage="False" end="Pause">
+                <Key type="Curve" time="0" value="471"/>
+                <Key type="Curve" time="1.73" value="471"/>
+                <Key type="Curve" time="1.90" value="393"/>
+            </Controller>
+            
+            <Controller type="Dimension" dimension="Height" frame="$this/Logo" relative="False" percentage="False" end="Pause">
+                <Key type="Curve" time="0" value="200"/>
+                <Key type="Curve" time="1.73" value="200"/>
+                <Key type="Curve" time="1.90" value="167"/>
+            </Controller>
+
+            <Controller type="Anchor" end="Pause" frame="$this/LogoLeftPanel" side="Top" relative="True">
+                <Key type="Curve" time="0.0" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.20" value="5" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.33" value="0" out="Slow" in="Slow"/>
+            </Controller>
+
+            <Controller type="Anchor" end="Pause" frame="$this/LogoLeftPanel" side="Bottom" relative="True">
+                <Key type="Curve" time="0.0" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.20" value="5" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.33" value="0" out="Slow" in="Slow"/>
+            </Controller>
+
+            <Controller type="Anchor" end="Pause" frame="$this/LogoRightPanel" side="Top" relative="True">
+                <Key type="Curve" time="0.0" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.20" value="5" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.33" value="0" out="Slow" in="Slow"/>
+            </Controller>
+
+            <Controller type="Anchor" end="Pause" frame="$this/LogoRightPanel" side="Bottom" relative="True">
+                <Key type="Curve" time="0.0" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.20" value="5" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.33" value="0" out="Slow" in="Slow"/>
+            </Controller>
+
+            <Controller type="Anchor" end="Pause" frame="$this/LogoLeftPanel" side="Left" relative="True">
+                <Key type="Curve" time="0.0" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.53" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.73" value="-60" out="Slow" in="Slow"/>
+                <Key type="Curve" time="2.06" value="-60" out="Slow" in="Slow"/>
+                <Key type="Curve" time="2.20" value="0" out="Slow" in="Slow"/>
+            </Controller>
+
+            <Controller type="Anchor" end="Pause" frame="$this/LogoRightPanel" side="Right" relative="True">
+                <Key type="Curve" time="0.0" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.53" value="0" out="Slow" in="Slow"/>
+                <Key type="Curve" time="0.73" value="60" out="Slow" in="Slow"/>
+                <Key type="Curve" time="2.06" value="60" out="Slow" in="Slow"/>
+                <Key type="Curve" time="2.20" value="0" out="Slow" in="Slow"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" frame="$this/LogoLeftPanel" end="Pause">
+                <Key type="Property" time="0" value="true"/>
+                <Key type="Property" time="2.25" value="false"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" frame="$this/LogoRightPanel" end="Pause">
+                <Key type="Property" time="0" value="true"/>
+                <Key type="Property" time="2.25" value="false"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" frame="$this/LogoMiddlePanel" end="Pause">
+                <Key type="Property" time="0" value="true"/>
+                <Key type="Property" time="2.25" value="false"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" frame="$this/LogoBG" end="Pause">
+                <Key type="Property" time="0" value="true"/>
+                <Key type="Property" time="2.25" value="false"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" frame="$this/LogoShimmer" end="Pause">
+                <Key type="Property" time="0" value="true"/>
+                <Key type="Property" time="2.25" value="false"/>
+            </Controller>
+        </Animation>
+    </Frame>
+
+    <Frame type="Frame" name="TopHeaderAssembled">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Width val="2000"/>
+        <Height val="1000"/>
+
+        <Animation name="Test">
+			<Event event="OnShown" action="Reset,Play"/>
+            <Controller type="Event" end="Stop" frame="$this/TopHeaderLogo">
+                <Key type="Event" time="0" event="Play"/>
+            </Controller>
+            <Controller type="Event" end="Stop" frame="$this/TopHeader">
+                <Key type="Event" time="2.25" event="Play"/>
+            </Controller>
+          <Controller type="Event" end="Stop" frame="$this/LeftHeaderContent">
+                <Key type="Event" time="1.25" event="Play"/>
+            </Controller>
+            <Controller type="Event" end="Stop" frame="$this/RightHeaderContent">
+                <Key type="Event" time="1.25" event="Play"/>
+            </Controller>
+            <Controller type="Visibility" end="Pause" frame="$this/BNIcon">
+                <Key type="Bool" time="0.0" value="False"/>
+                <Key type="Bool" time="2.25" value="True"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="TopHeaderAttachment02">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="385"/>
+            <Height val="126"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeaderAttachment02.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="TopHeaderAttachment01">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="692"/>
+            <Height val="131"/>
+            <Texture val="Assets/Textures/WoLGlues/TopHeader/GlueTopHeaderAttachment01.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="LeftHeaderBorder" template="SWF_Mimic/GlueLeftHeaderBorder">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="60"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="-82"/>
+        </Frame>
+
+        <Frame type="Frame" name="RightHeaderBorder" template="SWF_Mimic/GlueRightHeaderBorder">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="60"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="82"/>
+        </Frame>
+
+        <Frame type="Frame" name="TopHeader" template="SWF_Mimic/GlueTopHeader">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="BNIcon" template="SWF_Mimic/BNIcon">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="230"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="BNIconCircle" template="SWF_Mimic/BNIconCircle">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="240"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="LeftHeaderContent" template="SWF_Mimic/GlueLeftHeaderContent">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="60"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="-82"/>
+        </Frame>
+
+        <Frame type="Frame" name="RightHeaderContent" template="SWF_Mimic/GlueRightHeaderContent">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="60"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="82"/>
+        </Frame>
+
+        <Frame type="Frame" name="TopHeaderLogo" template="SWF_Mimic/TopHeaderLogo">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+    </Frame>
+
+</Desc>

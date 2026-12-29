@@ -1,0 +1,164 @@
+<Desc>
+  <Frame type="Button" name="Amber">
+    <DisplayType val="ImageLayer" />
+    <Width val="250" />
+    <Height val="58" />
+    <Frame type="Image" name="NormalImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="4" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_normal.dds" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_down.dds" layer="1" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_down.dds" layer="2" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_disabled.dds" layer="3" />
+      <TextureType val="EndCap" layer="0" />
+      <TextureType val="EndCap" layer="1" />
+      <TextureType val="EndCap" layer="2" />
+      <TextureType val="EndCap" layer="3" />
+      <DesaturateOnDisable val="false" />
+    </Frame>
+    <Frame type="Image" name="HoverImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="4" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_over.dds" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_down.dds" layer="1" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_down.dds" layer="2" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_disabled.dds" layer="3" />
+      <TextureType val="EndCap" layer="0" />
+      <TextureType val="EndCap" layer="1" />
+      <TextureType val="EndCap" layer="2" />
+      <TextureType val="EndCap" layer="3" />
+      <DesaturateOnDisable val="false" />
+    </Frame>
+    <Frame type="Image" name="CalloutImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="1" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_selected.dds" layer="0" />
+      <TextureType val="EndCap" layer="0" />
+      <DesaturateOnDisable val="false" />
+      <Visible val="False" />
+      <Animation name="Shimmer">
+        <Event event="OnShown" action="Reset, Play" frame="$parent" />
+        <Controller type="Fade" end="Loop">
+          <Key type="Curve" time="0" value="0" out="Linear" />
+          <Key type="Curve" time="0.75" value="255" out="Linear" />
+          <Key type="Curve" time="1.5" value="0" out="Linear" />
+        </Controller>
+      </Animation>
+    </Frame>
+    <Frame type="Label" name="Label">
+      <Anchor side="Top" relative="$parent" pos="Min" offset="2" />
+      <Anchor side="Bottom" relative="$parent" pos="Max" offset="0" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="10" />
+      <Anchor side="Right" relative="$parent" pos="Max" offset="-10" />
+      <Style val="@ToshAmber" />
+    </Frame>
+  </Frame>
+  <Frame type="Button" name="Green">
+    <DisplayType val="ImageLayer" />
+    <Width val="250" />
+    <Height val="58" />
+    <Frame type="Image" name="NormalImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="4" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_normal.dds" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_down.dds" layer="1" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_down.dds" layer="2" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_disabled.dds" layer="3" />
+      <TextureType val="EndCap" layer="0" />
+      <TextureType val="EndCap" layer="1" />
+      <TextureType val="EndCap" layer="2" />
+      <TextureType val="EndCap" layer="3" />
+      <DesaturateOnDisable val="false" />
+    </Frame>
+    <Frame type="Image" name="HoverImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="4" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_over.dds" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_down.dds" layer="1" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_down.dds" layer="2" />
+      <Texture val="Assets/Textures/ui_nova_global_mediumButton_green_disabled.dds" layer="3" />
+      <TextureType val="EndCap" layer="0" />
+      <TextureType val="EndCap" layer="1" />
+      <TextureType val="EndCap" layer="2" />
+      <TextureType val="EndCap" layer="3" />
+      <DesaturateOnDisable val="false" />
+    </Frame>
+    <Frame type="Label" name="Label">
+      <Anchor side="Top" relative="$parent" pos="Min" offset="2" />
+      <Anchor side="Bottom" relative="$parent" pos="Max" offset="0" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="10" />
+      <Anchor side="Right" relative="$parent" pos="Max" offset="-10" />
+      <Style val="@ToshGreen" />
+    </Frame>
+  </Frame>
+  <Frame type="Button" name="Launch">
+    <DisplayType val="ImageLayer" />
+    <Width val="334" />
+    <Height val="112" />
+    <Frame type="Image" name="NormalImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="4" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_normal.dds" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_down.dds" layer="1" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_down.dds" layer="2" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_disabled.dds" layer="3" />
+      <DesaturateOnDisable val="false" />
+    </Frame>
+    <Frame type="Image" name="HoverImage">
+      <Anchor relative="$parent" />
+      <StateCount val="1" />
+      <LayerCount val="4" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_over.dds" layer="0" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_down.dds" layer="1" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_down.dds" layer="2" />
+      <Texture val="Assets/Textures/ui_nova_global_largebutton_disabled.dds" layer="3" />
+      <DesaturateOnDisable val="false" />
+    </Frame>
+    <Frame type="Label" name="Label">
+      <Anchor side="Top" relative="$parent" pos="Min" offset="5" />
+      <Anchor side="Bottom" relative="$parent" pos="Max" offset="0" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="0" />
+      <Anchor side="Right" relative="$parent" pos="Max" offset="0" />
+      <Style val="@ToshLaunch" />
+    </Frame>
+  </Frame>
+  <Frame type="Frame" name="Grid">
+    <AcceptsMouse val="False" />
+    <Frame type="Image" name="GridImage">
+      <Anchor relative="$parent" />
+      <Color val="0,255,168" />
+      <Alpha val="17" />
+      <Texture val="Assets/Textures/ui_nova_storymode_bggrid.dds" />
+      <TextureCoords left="0" right="29" top="0" bottom="20" />
+      <WrapUV val="True" />
+    </Frame>
+    <Frame type="Image" name="Scan">
+      <Anchor side="Top" relative="$parent" pos="Min" offset="0" />
+      <Anchor side="Left" relative="$parent" pos="Min" offset="0" />
+      <Anchor side="Right" relative="$parent" pos="Max" offset="0" />
+      <Height val="240" />
+      <Color val="0,255,168" />
+      <Alpha val="22" />
+      <Texture val="Assets/Textures/ui_nova_storymode_bggrid_scan.dds" />
+      <Animation name="Sweep">
+        <Event event="OnShown" action="Reset,Play" />
+        <Controller type="Anchor" end="Loop" side="Top" relative="true">
+          <Key type="Curve" time="0" value="-300" out="Slow" />
+          <Key type="Curve" time="2" value="-300" out="Slow" />
+          <Key type="Curve" time="12" value="1150" in="Slow" />
+        </Controller>
+      </Animation>
+    </Frame>
+  </Frame>
+  <Frame type="Image" name="Tactical">
+    <Texture val="Assets/Textures/Tosh01Tactical.tga" />
+    <TextureCoords left="0.212" right="0.788" top="0.18" bottom="0.827" />
+    <Color val="151,255,223" />
+  </Frame>
+</Desc>

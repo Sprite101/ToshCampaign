@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="13251271419685291738" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="11995001912331126490" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6428092961539150432" cameraIndex="0" objectGuid="9383947611637593972"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="9308278802421434074" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="5117276270767425242" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="5509767918627374810" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="11134380639051106010" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="5210475184189916890" lightGUID="0" lightID="PlanetViewTarsonis" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="9383947611637593972" locked="1" name="Planet View Tarsonis" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewTarsonis" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="7795728926890616098" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="11948403151056273213" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="4994937977430736701" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

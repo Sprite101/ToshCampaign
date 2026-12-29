@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CModel id="GlueVoidRaynorCommander">
+        <RequiredAnims value="Assets\StoryModeCharacters\Terran\SM_RaynorCommander_BridgeAnims\SM_RaynorCommander_BridgeAnims.m3a"/>
+    </CModel>
+    <CModel id="HornerPortrait">
+        <FacialController value="LocalizedData\Facial\SM_FirstOfficer.fxa"/>
+    </CModel>
+</Catalog>

@@ -1,0 +1,114 @@
+include "TriggerLibs/ToshAI/SecurityBotBossAI"
+int labPanel;
+int[16] labLabel;
+bool labShow=true;
+bool labLeft=true;
+bool labGod=false;
+trigger labPulse;
+trigger labChat;
+string[7] labNames;
+int labRun=0;
+bool labFollow=true;
+unitgroup labFocus;
+void LabCamera(){
+ if(labRun<=0){return;}
+ CameraForceFollowUnitGroup(1,false);CameraFollowUnitGroup(1,labFocus,labFollow,false);CameraForceFollowUnitGroup(1,labFollow);
+ if(!labFollow){CameraPan(1,UnitGetPosition(sbHero),0.0,-1,0,false);}
+}
+void LabRow(int i,string s){
+ DialogControlSetPropertyAsText(labLabel[i],c_triggerControlPropertyText,PlayerGroupSingle(1),StringToText(s));
+}
+string LabI(int v){return IntToString(v);}
+void LabUI(){
+ int i=0;
+ playergroup p=PlayerGroupSingle(1);
+ labPanel=DialogCreate(410,480,c_anchorTopLeft,18,68,false);
+ while(i<16){
+  labLabel[i]=DialogControlCreate(labPanel,c_triggerControlTypeLabel);
+  DialogControlSetSize(labLabel[i],p,360,26);
+  DialogControlSetPosition(labLabel[i],p,c_anchorTopLeft,30,28+i*26);
+  DialogControlSetVisible(labLabel[i],p,true);
+  if(i==0 || i==6 || i==13){DialogControlSetPropertyAsColor(labLabel[i],c_triggerControlPropertyColor,p,Color(30,88,100));}
+  i+=1;
+ }
+ labNames[1]="压制扫射"; labNames[2]="定点覆盖"; labNames[3]="移动预判";labNames[4]="后撤封锁";labNames[5]="机器人增援";labNames[6]="震动探测";
+ DialogSetVisible(labPanel,p,true);
+}
+void LabDraw(){
+ int i=1;
+ string v;
+ string s="失联";
+ if(!labShow){return;}
+ LabRow(0,"ARES   /   安保主管     ·     AI 调试");
+ LabRow(14,"-p1  -p2  -p3    -emp    -cam 跟随");
+ LabRow(15,"-reset 重开   -god 无敌   -ui 面板");
+ if(!sbActive){
+  if(UnitIsAlive(sbBoss)){LabRow(1,"托什阵亡    ·    -reset 重新挑战");}
+  else{LabRow(1,"安保主管已摧毁    ·    -reset 重开");}
+  i=2;while(i<=13){LabRow(i,"");i+=1;}return;
+ }
+ if(labFollow){
+  if(labLeft && PointGetX(UnitGetPosition(sbBoss))<PointGetX(UnitGetPosition(sbHero))-4.0){labLeft=false;DialogSetPosition(labPanel,c_anchorTopRight,18,68);}
+  else if(!labLeft && PointGetX(UnitGetPosition(sbBoss))>PointGetX(UnitGetPosition(sbHero))+4.0){labLeft=true;DialogSetPosition(labPanel,c_anchorTopLeft,18,68);}
+ }
+ if(sbVisible){s="可见   "+FixedToString(sbDistance,1)+" 格";}
+ else{if(sbLost<32){s="失联   "+FixedToString(IntToFixed(sbLost)*0.25,1)+" 秒";}}
+ LabRow(1,"阶段  "+LabI(sbPhase)+"     生命  "+LabI(FixedToInt(UnitGetPropertyFixed(sbBoss,c_unitPropLife,true)))+" / 2000");
+ LabRow(2,"热量  "+LabI(sbHeat)+" / 100       增援  "+LabI(SBCount()));
+ LabRow(3,"目标  "+s);
+ LabRow(4,"状态  "+sbState);
+ LabRow(5,"决策  "+sbReason);
+ LabRow(6,"候选动作      最近评分   /   冷却或执行");
+ while(i<=6){
+  v="  —";
+  if(sbScore[i]>=0){v="  "+LabI(sbScore[i]);}
+  if(sbAction==i){v+="       执行 "+FixedToString(IntToFixed(sbAge)*0.25,1)+" 秒";}
+  else if(sbReady[i]>sbTick){v+="       "+FixedToString(IntToFixed(sbReady[i]-sbTick)*0.25,1)+" 秒";}
+  LabRow(i+6,labNames[i]+"      "+v);i+=1;
+ }
+ s="正常";if(labGod){s="无敌";}
+ LabRow(13,"托什  "+s+"       EMP "+LabI(sbEmp)+"   散热 "+LabI(sbVents));
+}
+void LabReset(){
+ unit hero;
+ unit boss;
+ if(labRun>0){
+  CameraForceFollowUnitGroup(1,false);CameraFollowUnitGroup(1,labFocus,false,false);
+  SBBEnd();
+  if(UnitIsAlive(sbHero)){UnitRemove(sbHero);}
+  if(UnitIsAlive(sbBoss)){UnitRemove(sbBoss);}
+ }
+ labRun+=1;
+ UnitCreate(1,"ToshM1",0,1,Point(58,64),0);
+ hero=UnitLastCreated();
+ UnitCreate(1,"SecurityBotBoss",0,2,Point(68,64),180);
+ boss=UnitLastCreated();
+ UnitSetState(hero,c_unitStateInvulnerable,labGod);
+ UnitSelect(hero,1,true);
+ CameraPan(1,Point(63,64),0.0,-1,0,false);
+ SBBStart(boss,hero);labFocus=UnitGroupEmpty();UnitGroupAdd(labFocus,hero);LabCamera();LabDraw();
+}
+void LabPhase(int p){
+ if(!sbActive){return;}
+ UnitSetPropertyFixed(sbBoss,c_unitPropLife,IntToFixed(2000-(p-1)*700));
+ sbPhase=p;
+}
+bool LabCommand(bool check,bool run){
+ string msg=EventChatMessage(false);
+ if(msg=="-cam" && sbActive){labFollow=!labFollow;LabCamera();}
+ if(msg=="-reset"){LabReset();}
+ if(msg=="-ui"){labShow=!labShow;DialogSetVisible(labPanel,PlayerGroupSingle(1),labShow);}
+ if(msg=="-god"){labGod=!labGod;if(sbActive){UnitSetState(sbHero,c_unitStateInvulnerable,labGod);}}
+ if(msg=="-emp" && sbActive){UnitCreateEffectUnit(sbHero,"EMPSearch",sbBoss);}
+ if(msg=="-p1"){LabPhase(1);}if(msg=="-p2"){LabPhase(2);}if(msg=="-p3"){LabPhase(3);}
+ LabDraw();return true;
+}
+bool LabUpdate(bool check,bool run){
+ if(sbActive){SBBTick();if(!sbActive){CameraForceFollowUnitGroup(1,false);CameraFollowUnitGroup(1,labFocus,false,false);}LabDraw();}
+ return true;
+}
+void LabStart(){
+ LabUI();LabReset();
+ labChat=TriggerCreate("LabCommand");TriggerAddEventChatMessage(labChat,1,"",false);
+ labPulse=TriggerCreate("LabUpdate");TriggerAddEventTimePeriodic(labPulse,0.25,c_timeGame);
+}

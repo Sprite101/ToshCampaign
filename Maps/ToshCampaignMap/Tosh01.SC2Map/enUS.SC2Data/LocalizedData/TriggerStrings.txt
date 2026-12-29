@@ -1,0 +1,4 @@
+﻿Trigger/Name/3194FD12=Map Init
+Trigger/Name/68A4F6FC=Airlock
+Variable/Name/47FC252D=Airlock_Area
+Variable/Name/A5F84F51=Airlock_Beacon

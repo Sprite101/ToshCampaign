@@ -1,0 +1,6 @@
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Player 1
+MapInfo/Player02/Name=Hostile
+DocInfo/Name=幽魂之殇 · 行动终端
+DocInfo/DescShort=幽魂之殇 · 行动终端
+DocInfo/DescLong=幽魂之殇 · 行动终端

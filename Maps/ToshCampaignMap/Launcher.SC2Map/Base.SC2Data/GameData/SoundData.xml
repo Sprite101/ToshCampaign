@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CSound id="Character_Horner" parent="Campaign" Portrait="PortraitHorner" Speaker="Horner">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray index="0">
+            <File value="LocalizedData\Sounds\TerranVO\StoryModeVO\TScene05Horner003.ogg"/>
+            <FacialAnim value="TScene05Horner003"/>
+            <PortraitModel value=""/>
+            <Speaker value=""/>
+            <Subtitle value=""/>
+        </AssetArray>
+        <AssetArray>
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroHyperion_Horner_001.ogg"/>
+            <FacialAnim value="zUnit_HeroHyperion_Horner_001"/>
+            <FacialGroup value="zUnit_HeroHyperion_Horner_001"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroHyperion_Horner_001.fxe"/>
+        </AssetArray>
+        <AssetArray>
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroHyperion_Horner_005.ogg"/>
+            <FacialAnim value="zUnit_HeroHyperion_Horner_005"/>
+            <FacialGroup value="zUnit_HeroHyperion_Horner_005"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroHyperion_Horner_005.fxe"/>
+        </AssetArray>
+        <AssetArray>
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroHyperion_Horner_012.ogg"/>
+            <FacialAnim value="zUnit_HeroHyperion_Horner_012"/>
+            <FacialGroup value="zUnit_HeroHyperion_Horner_012"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroHyperion_Horner_012.fxe"/>
+        </AssetArray>
+        <Flags index="AutoUnload" value="0"/>
+        <Flags index="Download" value="0"/>
+        <Flags index="Ignorable" value="1"/>
+        <Flags index="Wait" value="0"/>
+        <Category value="Voice"/>
+        <Select value="Sequential"/>
+        <SpeakerMix index="BackLeft" value="1.000000"/>
+        <SpeakerMix index="BackRight" value="1.000000"/>
+        <SpeakerMix index="SideLeft" value="1.000000"/>
+        <SpeakerMix index="SideRight" value="1.000000"/>
+        <Volume value="-3.000000,-3.000000"/>
+    </CSound>
+    <CSound id="GlueMusicLibertyBnet" parent="MUSIC">
+        <AssetArray File="Assets\Music\MainTitleIntro.ogg" FacialGroup="">
+            <SyncPoints value="1144702859"/>
+            <SyncPoints value="1144702859"/>
+        </AssetArray>
+        <AssetArray File="Assets\Music\Original_BattleNet_MusicLoop.mp3" LoopTime="0,1242002">
+            <SyncPoints value="0"/>
+            <SyncPoints value="1242002"/>
+        </AssetArray>
+        <AssetArray File="Assets\Music\MainTitleSC1-01.ogg" FacialGroup="">
+            <SyncPoints value="1242002"/>
+            <SyncPoints value="1242002"/>
+        </AssetArray>
+        <AssetArray File="Assets\Music\SC1_Terran3.ogg" FacialGroup="">
+            <SyncPoints value="1242002"/>
+            <SyncPoints value="1242002"/>
+        </AssetArray>
+        <AssetArray File="Assets\Music\TerranSC2-05.ogg" FacialGroup="">
+            <SyncPoints value="1242002"/>
+            <SyncPoints value="1242002"/>
+        </AssetArray>
+        <DupeFadeOut/>
+        <DupeFadeOut Time="2000" Volume="-96.000000"/>
+        <FogFadeOut/>
+        <FogFadeOut Time="2000" Volume="-96.000000"/>
+        <MuteFadeOut/>
+        <MuteFadeOut Time="2000" Volume="-96.000000"/>
+        <OffsetFadeOut/>
+        <OffsetFadeOut Time="2000" Volume="-96.000000"/>
+        <Volume value="6.000000,6.000000"/>
+        <Select value="Sequential"/>
+    </CSound>
+    <CSound id="Character_Raynor" parent="Campaign" Portrait="RaynorMarinePortrait" Speaker="Raynor">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray index="0">
+            <File value="LocalizedData\Sounds\TerranVO\CampaignUnits\Raynor\Raynor_What00.ogg"/>
+            <FacialAnim value="Raynor_What00"/>
+            <PortraitModel value="RaynorMarinePortrait"/>
+            <Speaker value=""/>
+            <Subtitle value=""/>
+        </AssetArray>
+        <AssetArray File="LocalizedData\Sounds\TerranVO\CampaignUnits\Raynor\Raynor_Pissed00.ogg" FacialAnim="Raynor_Pissed00"/>
+        <AssetArray File="LocalizedData\Sounds\TerranVO\CampaignUnits\Raynor\Raynor_Pissed02.ogg" FacialAnim="Raynor_Pissed02"/>
+        <Flags index="AutoUnload" value="0"/>
+        <Flags index="Download" value="0"/>
+        <Flags index="Ignorable" value="1"/>
+        <Flags index="Wait" value="0"/>
+        <Category value="Voice"/>
+        <ReverbBalance Room="-1500"/>
+        <SpeakerMix index="BackLeft" value="1.000000"/>
+        <SpeakerMix index="BackRight" value="1.000000"/>
+        <SpeakerMix index="SideLeft" value="1.000000"/>
+        <SpeakerMix index="SideRight" value="1.000000"/>
+        <Volume value="-3.000000,-3.000000"/>
+    </CSound>
+    <CSound id="Character_Kerrigan" parent="Campaign">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray index="0">
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_033.ogg"/>
+            <FacialAnim value="zUnit_HeroKerriganGhost_Kerrigan_033"/>
+            <FacialGroup value="zUnit_HeroKerriganGhost_Kerrigan_033"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_033.fxe"/>
+            <PortraitModel value=""/>
+            <Speaker value=""/>
+            <Subtitle value=""/>
+        </AssetArray>
+        <AssetArray>
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_208.ogg"/>
+            <FacialAnim value="zUnit_HeroKerriganGhost_Kerrigan_208"/>
+            <FacialGroup value="zUnit_HeroKerriganGhost_Kerrigan_208"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_208.fxe"/>
+        </AssetArray>
+        <AssetArray>
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_222.ogg"/>
+            <FacialAnim value="zUnit_HeroKerriganGhost_Kerrigan_222"/>
+            <FacialGroup value="zUnit_HeroKerriganGhost_Kerrigan_222"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_222.fxe"/>
+        </AssetArray>
+        <AssetArray>
+            <File value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_118.ogg"/>
+            <FacialAnim value="zUnit_HeroKerriganGhost_Kerrigan_118"/>
+            <FacialGroup value="zUnit_HeroKerriganGhost_Kerrigan_118"/>
+            <FacialFile value="LocalizedData\Sounds\VO\zUnit_HeroKerriganGhost_Kerrigan_118.fxe"/>
+        </AssetArray>
+        <Flags index="AutoUnload" value="0"/>
+        <Flags index="Download" value="0"/>
+        <Flags index="Ignorable" value="1"/>
+        <Flags index="Wait" value="0"/>
+        <Category value="Voice"/>
+        <ReverbBalance Room="-1500"/>
+        <SpeakerMix index="BackLeft" value="1.000000"/>
+        <SpeakerMix index="BackRight" value="1.000000"/>
+        <SpeakerMix index="SideLeft" value="1.000000"/>
+        <SpeakerMix index="SideRight" value="1.000000"/>
+        <Volume value="-3.000000,-3.000000"/>
+    </CSound>
+</Catalog>

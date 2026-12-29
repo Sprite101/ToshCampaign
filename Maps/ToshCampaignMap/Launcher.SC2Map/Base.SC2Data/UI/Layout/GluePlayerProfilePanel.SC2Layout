@@ -1,0 +1,2278 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Constant name="TabWidth" val="321"/>
+    <Constant name="TabHeight" val="72"/>
+    <Constant name="SubTabWidth" val="321"/>
+    <Constant name="VerticalModification" val="-15"/>
+    
+    <Frame type="Button" name="MatchHistoryItem">
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Height val="48.000000"/>
+        <CollapseLayout val="True"/>
+
+        <Frame type="Image" name="Hover">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-4"/>
+            <Visible val="False"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentItemHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BottomLine">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-2"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentItemBottomLine.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="ModeNameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Text val="1v1"/>
+            <Width val="100"/>
+            <Style val="ProfileAchievementNumberSub"/>
+        </Frame>
+
+        <Frame type="Label" name="MapNameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ModeNameLabel" pos="Max" offset="5"/>
+            <Text val="Desert Oasis LE"/>
+            <Style val="ProfileAchievementNumberSub"/>
+        </Frame>
+
+        <Frame type="Label" name="ResultLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-50"/>
+            <Text val="Victory!"/>
+            <Style val="ProfileAchievementNumberSub"/>
+        </Frame>
+
+        <Animation name="Show">
+            <Event event="OnMouseEnter" action="DirectionForward,Play" frame="$this"/>
+            <Event event="OnMouseExit" action="DirectionReverse,Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0" value="False"/>
+                <Key type="Bool" time="0.01" value="True"/>
+            </Controller>
+        </Animation>
+    </Frame>
+
+    <Frame type="Button" name="MatchHistoryItemExtended">
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <CollapseLayout val="True"/>
+        <HitTestFrame val="HitTestFrame"/>        
+        <Height val="48.000000"/>
+
+        <Frame type="Image" name="Hover">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-4"/>
+            <Visible val="False"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentItemHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BottomLine">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-2"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentItemBottomLine.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="ModeNameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Text val="1v1"/>
+            <Width val="150"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="MapNameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ModeNameLabel" pos="Max" offset="50"/>
+            <Text val="Desert Oasis LE"/>
+            <Width val="200"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="GameLengthLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/MapNameLabel" pos="Max" offset="50"/>
+            <Text val="15:14"/>
+            <Width val="200"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="ResultLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/GameLengthLabel" pos="Max" offset="250"/>
+            <Text val="Victory!"/>
+            <Width val="150"/>
+
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Animation name="Show">
+            <Event event="OnMouseEnter" action="DirectionForward,Play" frame="$this"/>
+            <Event event="OnMouseExit" action="DirectionReverse,Play" frame="$this"/>
+
+            <Controller type="Visibility" end="Pause" frame="$this/Hover">
+                <Key type="Bool" time="0" value="False"/>
+                <Key type="Bool" time="0.01" value="True"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="ScrollableFrame" name="MatchHistoryList">
+
+        <AcceptsMouse val="True"/>
+
+        <!--
+        ============================
+        Tree View Container Frame
+        ============================
+        
+        Contains all Tabs inside the TreeView
+        -->
+
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <!-- Modify Anchor to last button in the list -->
+            <Anchor side="Bottom" relative="$this/Item9" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Right" relative="$parent/ScrollBar" pos="Min" offset="-10"/>
+
+            <!-- Do Not Remove or Modify Tab 0 -->
+
+            <Frame type="Button" name="Item0" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item1" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item2" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item3" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item4" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item5" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item6" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item6" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item7" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item8" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item9" template="GluePlayerProfilePanel/MatchHistoryItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="ScrollBarBackground">
+            <Anchor side="Top" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+            <Anchor side="Bottom" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+            <Anchor side="Left" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+            <Anchor side="Right" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Background"/>
+            <Visible val="{$parent/ScrollBar/@Visible}"/>
+            <CollapseLayout val="True"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="255"/>
+            <Unclipped val="true"/>
+                
+            <StateGroup name="AlphaState">
+                <DefaultState val="NotVisible"/>
+            
+                <State name="Visible">
+                    <When type="Property" frame="$parent/ScrollBar" Visible="True"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+            
+                <State name="NotVisible">
+                    <Action type="SetProperty" frame="$this" Alpha="100"/>
+                </State>
+            </StateGroup>
+        </Frame>
+
+
+        <Frame type="ScrollBar" name="ScrollBar">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="8"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-8"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-7"/>
+            <Width val="12"/>
+            <Orientation val="Vertical"/>
+            <PreserveAnchorOffset val="True"/>
+            <StepValue val="25"/>
+            <Continuous val="true"/>
+            
+            <Frame type="Button" name="Button">
+                <NormalImage val="NormalImage"/>
+                <HoverImage val="HoverImage"/>`
+                <Unclipped val="True"/>
+
+                <Frame type="Image" name="NormalImage">
+                    <Anchor relative="$parent"/>
+                    <LayerCount val="2"/>
+                    
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="0"/>
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="1"/>
+                    <TextureType val="NineSlice" layer="0"/>
+                    <TextureType val="NineSlice" layer="1"/>
+                </Frame>
+
+                <Frame type="Image" name="HoverImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Hover"/>
+                    <TextureType val="NineSlice"/>
+                </Frame>
+            </Frame>
+        </Frame>
+    </Frame>
+
+    <Frame type="ScrollableFrame" name="MatchHistoryListLarge">
+
+        <AcceptsMouse val="True"/>
+        <!--
+        ============================
+        Tree View Container Frame
+        ============================
+        
+        Contains all Tabs inside the TreeView
+        -->
+
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <!-- Modify Anchor to last button in the list -->
+            <Anchor side="Bottom" relative="$this/Item29" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Right" relative="$parent/ScrollBar" pos="Min" offset="-10"/>
+
+            <!-- Do Not Remove or Modify Tab 0 -->           
+
+            <Frame type="Button" name="Item0" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item1" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item2" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item3" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item4" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item5" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item6" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item6" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item7" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item8" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item9" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item10" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item11" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item12" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item13" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item14" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item15" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item16" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item17" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item18" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item19" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item20" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item21" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item22" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item23" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item24" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item25" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item26" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item27" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item28" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="Item29" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="ScrollBarBackground">
+            <Anchor side="Top" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+            <Anchor side="Bottom" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+            <Anchor side="Left" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+            <Anchor side="Right" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Background"/>
+            <Visible val="{$parent/ScrollBar/@Visible}"/>
+            <CollapseLayout val="True"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="255"/>
+            <Unclipped val="true"/>
+                
+            <StateGroup name="AlphaState">
+                <DefaultState val="NotVisible"/>
+            
+                <State name="Visible">
+                    <When type="Property" frame="$parent/ScrollBar" Visible="True"/>
+                    <Action type="SetProperty" frame="$this" Alpha="255"/>
+                </State>
+            
+                <State name="NotVisible">
+                    <Action type="SetProperty" frame="$this" Alpha="100"/>
+                </State>
+            </StateGroup>
+        </Frame>
+
+
+        <Frame type="ScrollBar" name="ScrollBar">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="8"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-8"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-7"/>
+            <Width val="12"/>
+            <Orientation val="Vertical"/>
+            <PreserveAnchorOffset val="True"/>
+            <StepValue val="48"/>
+            <Continuous val="true"/>
+            
+            <Frame type="Button" name="Button">
+                <NormalImage val="NormalImage"/>
+                <HoverImage val="HoverImage"/>`
+                <Unclipped val="True"/>
+
+                <Frame type="Image" name="NormalImage">
+                    <Anchor relative="$parent"/>
+                    <LayerCount val="2"/>
+                    
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="0"/>
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="1"/>
+                    <TextureType val="NineSlice" layer="0"/>
+                    <TextureType val="NineSlice" layer="1"/>
+                </Frame>
+
+                <Frame type="Image" name="HoverImage">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Hover"/>
+                    <TextureType val="NineSlice"/>
+                </Frame>
+            </Frame>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MatchHistorySubPanel">
+        <Width val="700"/>
+        <Height val="350"/>
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryBG.dds"/>
+        </Frame>
+
+        <StateGroup name="HistoryList">
+            <DefaultState val="Any"/>
+            <State name="None">
+                <When type="AnimationState" HistoryList="None"/>
+                <Action type="SetProperty" frame="$this/Content/ScrollableFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Content/NoMatchLabel" Visible="True"/>
+            </State>
+            <State name="Any">
+                <When type="AnimationState" HistoryList="Any"/>
+                <Action type="SetProperty" frame="$this/Content/ScrollableFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Content/NoMatchLabel" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="Icon">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Width val="48"/>
+            <Height val="32"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryIcon.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="PanelName">
+            <Anchor side="Top" relative="$parent/Icon" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Icon" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/Icon" pos="Max" offset="5"/>
+            <Text val="@UI/Profile/MatchHistory"/>
+            <Style val="ProfileSubPanelHeader"/>
+        </Frame>
+
+        <Frame type="Frame" name="Content">
+            <Anchor side="Top" relative="$parent/Icon" pos="Max" offset="5"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+
+            <Frame type="Image" name="ContentBG">
+                <Anchor relative="$parent"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentBG.dds"/>
+            </Frame>
+            
+            <Frame type="ScrollableFrame" name="MatchHistoryList" template="GluePlayerProfilePanel/MatchHistoryList">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="4"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-4"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="3"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-3"/>
+            </Frame>
+
+            <Frame type="Label" name="NoMatchLabel">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="3"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-3"/>
+                <Text val="@UI/Profile/MatchHistoryNotFound"/>
+                <Style val="ProfileNoMatchHistory"/>
+            </Frame>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="StatsItem">
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Height val="38.000000"/>
+
+        <Frame type="Image" name="BottomLine">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-2"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentItemBottomLine.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="ModeNameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Text val="@UI/Profile/CareerWins"/>
+            <Style val="ProfileAchievementNumberSub"/>
+        </Frame>
+
+        <Frame type="Label" name="ResultLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-50"/>
+            <Text val="21"/>
+            <Style val="ProfileAchievementNumberSub"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="StatsSubPanel">
+        <Width val="700"/>
+        <Height val="350"/>
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Icon">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Width val="48"/>
+            <Height val="32"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/StatsIcon.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="PanelName">
+            <Anchor side="Top" relative="$parent/Icon" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Icon" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/Icon" pos="Max" offset="5"/>
+            <Text val="@UI/Profile/Statistics"/>
+            <Style val="ProfileSubPanelHeader"/>
+        </Frame>
+
+        <Frame type="Frame" name="Content">
+            <Anchor side="Top" relative="$parent/Icon" pos="Max" offset="5"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+
+            <Frame type="Image" name="ContentBG">
+                <Anchor relative="$parent"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/StatsContentBG1.dds"/>
+            </Frame>
+
+            <Frame type="Pulldown" name="Pulldown" template="StandardTemplates/StandardPulldownTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Height val="45"/>
+                <Width val="200"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item0" template="GluePlayerProfilePanel/StatsItem">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="55"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+            </Frame>
+
+            <Frame type="Frame" name="Item1" template="GluePlayerProfilePanel/StatsItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                <Frame type="Label" name="ModeNameLabel">
+                    <Text val="@UI/Profile/Statistics/SeasonalWins"/>
+                </Frame>
+                <Frame type="Label" name="ResultLabel">
+                    <Text val="21"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Frame" name="Item2" template="GluePlayerProfilePanel/StatsItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                <Frame type="Label" name="ModeNameLabel">
+                    <Text val="@UI/Profile/Statistics/SeasonalWR"/>
+                </Frame>
+                <Frame type="Label" name="ResultLabel">
+                    <Text val="67%"/>
+                </Frame>
+
+            </Frame>
+
+            <Frame type="Frame" name="Item3" template="GluePlayerProfilePanel/StatsItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                <Frame type="Label" name="ModeNameLabel">
+                    <Text val="@UI/Profile/Statistics/MostSuccessfulMap"/>
+                </Frame>
+                <Frame type="Label" name="ResultLabel">
+                    <Text val="Steppes of War LE"/>
+                </Frame>
+
+            </Frame>
+
+            <Frame type="Frame" name="Item4" template="GluePlayerProfilePanel/StatsItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                <Frame type="Label" name="ModeNameLabel">
+                    <Text val="@UI/Profile/Statistics/HighestRank"/>
+                </Frame>
+                <Frame type="Label" name="ResultLabel">
+                    <Text val="Diamond"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Frame" name="Item5" template="GluePlayerProfilePanel/StatsItem">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                <Frame type="Label" name="ModeNameLabel">
+                    <Text val="@UI/Profile/Statistics/BestAgainst"/>
+                </Frame>
+                <Frame type="Label" name="ResultLabel">
+                    <Text val="Terran"/>
+                </Frame>
+            </Frame>
+
+        </Frame>
+    </Frame>
+    
+    <Frame type="Frame" name="AchievementSubPanel">
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Icon">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Width val="48"/>
+            <Height val="48"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/AchievementIcon.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="PanelName">
+            <Anchor side="Top" relative="$parent/Icon" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Icon" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/Icon" pos="Max" offset="5"/>
+            <Text val="@UI/Profile/Achivements"/>
+            <Style val="ProfileSubPanelHeader"/>
+        </Frame>
+
+        <Frame type="Frame" name="AchievementStatsPanel">
+            <Anchor side="Top" relative="$parent/Icon" pos="Max" offset="10"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+
+            <Frame type="Frame" name="OverallFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$this/Item5" pos="Max" offset="10"/>
+
+                <Frame type="Image" name="ContentBG">
+                    <Anchor relative="$parent"/>
+                    <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentBG.dds"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item0">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-10"/>
+                    <Anchor side="Bottom" relative="$this/AchievementBar" pos="Max" offset="10"/>
+
+                    <Frame type="Label" name="Name">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Style val="ProfileAchievementNumber"/>
+                        <Text val="@UI/Profile/Achivements/Overall"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Number">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Style val="ProfileAchievementNumber"/>
+                        <Text val="370/640"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchievementBar" template="WoLButtonTemplates/ProgressBarContainerTemplate">
+                        <Anchor side="Top" relative="$parent/Name" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="-12"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="12"/>
+                        <Visible val="True"/>
+                        <Frame type="ProgressBar" name="ProgressBar">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                            <Value val="0.37"/>
+                            <MaxValue val="1"/>
+                            <Height val="30"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Frame" name="Item1">
+                    <Anchor side="Top" relative="$parent/Item0" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="15"/>
+                    <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="-15"/>
+                    <Anchor side="Bottom" relative="$this/AchievementBar" pos="Max" offset="10"/>
+
+                    <Frame type="Label" name="Name">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="@UI/Profile/Achivements/Campaign"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Number">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="51/55"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchievementBar" template="WoLButtonTemplates/ProgressBarContainerTemplate">
+                        <Anchor side="Top" relative="$parent/Name" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="-12"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="12"/>
+                        <Visible val="True"/>
+                        <Frame type="ProgressBar" name="ProgressBar">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                            <Value val="51"/>
+                            <MaxValue val="55"/>
+                            <Height val="20"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Frame" name="Item2">
+                    <Anchor side="Top" relative="$parent/Item1" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item1" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Item1" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$this/AchievementBar" pos="Max" offset="10"/>
+
+                    <Frame type="Label" name="Name">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="@UI/Profile/Achivements/Skirmish"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Number">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="53/72"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchievementBar" template="WoLButtonTemplates/ProgressBarContainerTemplate">
+                        <Anchor side="Top" relative="$parent/Name" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="-12"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="12"/>
+                        <Visible val="True"/>
+                        <Frame type="ProgressBar" name="ProgressBar">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                            <Value val="53"/>
+                            <MaxValue val="72"/>
+                            <Height val="20"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Frame" name="Item3">
+                    <Anchor side="Top" relative="$parent/Item2" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item2" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Item2" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$this/AchievementBar" pos="Max" offset="10"/>
+
+                    <Frame type="Label" name="Name">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="@UI/Profile/Achivements/Multiplayer"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Number">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="72/80"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchievementBar" template="WoLButtonTemplates/ProgressBarContainerTemplate">
+                        <Anchor side="Top" relative="$parent/Name" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="-12"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="12"/>
+                        <Visible val="True"/>
+                        <Frame type="ProgressBar" name="ProgressBar">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                            <Value val="72"/>
+                            <MaxValue val="80"/>
+                            <Height val="20"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Frame" name="Item4">
+                    <Anchor side="Top" relative="$parent/Item3" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item3" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Item3" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$this/AchievementBar" pos="Max" offset="10"/>
+
+                    <Frame type="Label" name="Name">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="@UI/Profile/Achivements/Arcade"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Number">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="75/200"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchievementBar" template="WoLButtonTemplates/ProgressBarContainerTemplate">
+                        <Anchor side="Top" relative="$parent/Name" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="-12"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="12"/>
+                        <Visible val="True"/>
+                        <Frame type="ProgressBar" name="ProgressBar">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                            <Value val="75"/>
+                            <MaxValue val="200"/>
+                            <Height val="20"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Frame" name="Item5">
+                    <Anchor side="Top" relative="$parent/Item4" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item4" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Item4" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$this/AchievementBar" pos="Max" offset="10"/>
+
+                    <Frame type="Label" name="Name">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="@UI/Profile/Achivements/FeatsofStrength"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Number">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Style val="ProfileAchievementNumberSub"/>
+                        <Text val="8/30"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchievementBar" template="WoLButtonTemplates/ProgressBarContainerTemplate">
+                        <Anchor side="Top" relative="$parent/Name" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="-12"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="12"/>
+                        <Visible val="True"/>
+                        <Frame type="ProgressBar" name="ProgressBar">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="-15"/>
+                            <Value val="8"/>
+                            <MaxValue val="30"/>
+                            <Height val="20"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+            </Frame>
+
+            <Frame type="Frame" name="RecentAchivementPanel">
+                <Anchor side="Top" relative="$parent/OverallFrame" pos="Max" offset="10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Height val="300"/>
+
+                <Frame type="Label" name="Name">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                    <Style val="ProfileAchievementNumber"/>
+                    <Text val="@UI/Profile/Achivements/RecentAchivements"/>
+                </Frame>
+
+                <Frame type="Frame" name="AchivementFrame">
+                    <Anchor side="Top" relative="$parent/Name" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Height val="300"/>
+
+                    <Frame type="Image" name="ContentBG">
+                        <Anchor relative="$parent"/>
+                        <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentBG.dds"/>
+                    </Frame>
+
+                    <Frame type="Frame" name="AchivementDetailFrame">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="-10"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+
+                        <Frame type="Label" name="AchivementName">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                            <Style val="Profile_Achievement_Title"/>
+                            <Text val="Beta test breaker"/>
+                        </Frame>
+
+                        <Frame type="Label" name="AchivementDate">
+                            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                            <Style val="Profile_Achievement_Title"/>
+                            <Text val="23/03/2025"/>
+                        </Frame>
+
+                        <Frame type="Label" name="AchivementDescription">
+                            <Anchor side="Top" relative="$parent/AchivementName" pos="Max" offset="5"/>
+                            <Anchor side="Left" relative="$parent/AchivementName" pos="Min" offset="10"/>
+                            <Anchor side="Right" relative="$parent/AchivementDate" pos="Max" offset="-10"/>
+                            <Style val="Profile_Achievement_Description"/>
+                            <Text val="Play 5 Games During Beta test."/>
+                        </Frame>
+
+                        <Frame type="Frame" name="AchievementItem2" template="WoLButtonTemplates/AchievementShowcaseFrame">
+                            <Anchor side="Top" relative="$parent/AchievementItem1" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="AchievementItem1" template="WoLButtonTemplates/AchievementShowcaseFrame">
+                            <Anchor side="Top" relative="$parent/AchivementDescription" pos="Max" offset="10"/>
+                            <Anchor side="Right" relative="$parent/AchievementItem2" pos="Min" offset="-10"/>
+                        </Frame>
+
+                        <Frame type="Frame" name="AchievementItem3" template="WoLButtonTemplates/AchievementShowcaseFrame">
+                            <Anchor side="Top" relative="$parent/AchievementItem2" pos="Min" offset="0"/>
+                            <Anchor side="Left" relative="$parent/AchievementItem2" pos="Max" offset="10"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="DisabledFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>                
+
+            <Frame type="Image" name="BackgroundFrame">
+                <Anchor relative="$parent"/>
+                <LayerColor val="000000"/>
+                <Alpha val="220"/>
+        
+                <Animation name="DialogAnimation">
+                    <Event event="OnShown" action="DirectionForward" frame="$parent"/>
+                    <Event event="OnShown" action="Play" frame="$parent"/>
+                    <Event event="DialogDismissed" action="DirectionReverse" frame="$parent"/>
+                    <Event event="DialogDismissed" action="Play" frame="$parent"/>
+
+                    <Controller type="Blur" end="Pause">
+                        <Key type="Curve" time="0" value="0.0" out="Auto"/>
+                        <Key type="Curve" time="0.2" value="1.0" in="Auto"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+
+            <Frame type="Label" name="Info">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="13"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="13"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-13"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-13"/>
+                <Text val="@UI/Profile/AchievementDisabled"/>
+                <Style val="ProfileNoMatchHistory"/>
+            </Frame>
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Frame" name="PortraitFrame">
+        <Frame type="Image" name="PortraitBG">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="280"/>
+            <Height val="320"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/CategoryTabPortraitBG.dds"/>        
+        </Frame>
+
+        <Frame type="Frame" name="Portrait">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="25"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="230"/>
+            <Height val="230"/>
+
+            <Frame type="Image" name="PortraitImage">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="120"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Width val="244"/>
+                <Height val="366"/>
+                <Texture val="Assets\Textures\marineportrait_static.dds"/>        
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="PortraitBorder">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="256"/>
+            <Height val="256"/>
+            <Texture val="Assets/Textures/WoLGlues/ProfilePanel/CategoryTabPortraitBorder.dds"/>        
+        </Frame>
+    </Frame>
+
+
+
+    <Frame type="Frame" name="TabFrame">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <!-- Modify Anchor to last button in the list -->
+        <Anchor side="Bottom" relative="$this/TabButton5" pos="Max" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+        <!-- Do Not Remove or Modify Tab 0 -->
+
+        <Frame type="Button" name="TabButton0" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Handle val="SummaryTab"/>
+            <Width val="#TabWidth"/>
+            <Height val="#TabHeight"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Profile/Category0TabLabel"/>
+            </Frame>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        <!-- Regular Tab -->
+
+        <Frame type="Button" name="TabButton1" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Handle val="Tab1"/>
+            <Width val="#TabWidth"/>
+            <Height val="#TabHeight"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Profile/Category1TabLabel"/>
+            </Frame>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="TabButton2" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Handle val="Tab2"/>
+            <Width val="#TabWidth"/>
+            <Height val="#TabHeight"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Profile/Category2TabLabel"/>
+            </Frame>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        
+        <Frame type="Button" name="TabButton3" template="WoLButtonTemplates/StandardTabButtonTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Handle val="Tab3"/>
+            <Width val="#TabWidth"/>
+            <Height val="#TabHeight"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Profile/Category3TabLabel"/>
+            </Frame>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="TabButton4" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Handle val="Tab4"/>
+            <Width val="#TabWidth"/>
+            <Height val="#TabHeight"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Profile/Category4TabLabel"/>
+            </Frame>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="TabButton5" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Handle val="Tab5"/>
+            <Width val="#TabWidth"/>
+            <Height val="#TabHeight"/>
+            <Visible val="false"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/ScreenUserProfile/Category5TabLabel"/>
+            </Frame>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+            </Frame>
+        </Frame>
+        <StateGroup name="TabToggles">
+            <DefaultState val="Summary"/>
+        
+            <State name="Summary">
+                <Action type="SetProperty" frame="$SummaryTab" Toggled="True"/>
+                <Action type="SetProperty" frame="$parent/$parent/RecentAchievementsListBox" Visible="True"/>                
+                <Action type="SetProperty" frame="$parent/$parent/LastMatchPanel" Visible="True"/>
+                <Action type="SetProperty" frame="$parent/$parent/MatchStoryPanel" Visible="True"/>
+
+                <!--
+                    DEVELOPERS ONLY
+
+                    Disabled Unused Frames
+
+                    <Action type="SetProperty" frame="$parent/$parent/AchievementProgressPanel" Visible="True"/>
+                    <Action type="SetProperty" frame="$parent/$parent/CampaignPanel" Visible="True"/>
+                -->
+
+                <!-- Any Parents of Subtabs should be toggled Off when pressing the Summary Button -->
+                <Action type="SetProperty" frame="$Tab2" Toggled="False"/>
+            </State>
+
+            <!--
+            ============================
+            Regular Tab States Template
+            ============================
+            
+            Regular Tabs do not require On and Off States
+
+            Modify Copy paste and modify the frames it's pointing at
+            -->
+
+            <State name="Tab01">
+                <Action type="SetProperty" frame="$Tab1" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox01" Visible="True"/>
+            </State>
+
+            <State name="Tab02">
+                <Action type="SetProperty" frame="$Tab2" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox07" Visible="True"/>
+            </State>
+
+            <State name="Tab03">
+                <Action type="SetProperty" frame="$Tab3" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox08" Visible="True"/>
+            </State>
+
+            <State name="Tab04">
+                <Action type="SetProperty" frame="$Tab4" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox09" Visible="True"/>
+            </State>
+
+            <State name="Tab05">
+                <Action type="SetProperty" frame="$Tab5" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox09" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Animation name="SummaryToggle">
+            <Event event="OnClick" action="Reset,Play" frame="$SummaryTab"/>
+
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Summary"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab01Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab1"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab01"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab02Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab2"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab02"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab03Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab3"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab03"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab04Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab4"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab04"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab05Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab5"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab05"/>
+            </Controller>
+        </Animation>
+    </Frame>
+
+    <Frame type="Frame" name="MatchDetailTab">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Button0" pos="Max" offset="0"/>
+
+        <Frame type="Button" name="Button0" template="WoLButtonTemplates/MatchDetailTabButton">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Frame type="Label" name="ButtonLabel">
+                <Text val="@UI/Profile/MatchDetail/ScoreSummary"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="Button1" template="WoLButtonTemplates/MatchDetailTabButtonSecondary">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="15"/>
+            <Anchor side="Left" relative="$parent/Button0" pos="Max" offset="-25"/>
+            <Frame type="Label" name="ButtonLabel">
+                <Text val="@UI/Profile/MatchDetail/Performance"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="Button2" template="WoLButtonTemplates/MatchDetailTabButtonSecondary">
+            <Anchor side="Top" relative="$parent/Button1" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Button1" pos="Max" offset="-25"/>
+            <Frame type="Label" name="ButtonLabel">
+                <Text val="@UI/Profile/MatchDetail/Units"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="Button3" template="WoLButtonTemplates/MatchDetailTabButtonSecondary">
+            <Anchor side="Top" relative="$parent/Button1" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Button2" pos="Max" offset="-25"/>
+            <Enabled val="false"/>
+            <Frame type="Label" name="ButtonLabel">
+                <Text val="@UI/Profile/MatchDetail/BuildOrder"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="Button4" template="WoLButtonTemplates/MatchDetailTabButtonSecondary">
+            <Anchor side="Top" relative="$parent/Button1" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Button3" pos="Max" offset="-25"/>
+            <Enabled val="false"/>
+            <Frame type="Label" name="ButtonLabel">
+                <Text val="@UI/Profile/MatchDetail/Graph"/>
+            </Frame>
+        </Frame>
+    </Frame>
+
+    <Frame type="ProgressBar" name="ProgressBarTemplate">
+        <UseFillContainer val="true"/>
+            
+        <Frame type="Image" name="BorderImage">
+            <Anchor relative="$parent"/>
+            <Color val="0,0,0"/>
+            <Alpha val="190"/>
+        </Frame>
+
+        <Frame type="Frame" name="FillImageContainer">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="3"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-3"/>
+
+            <Frame type="Image" name="FillImage">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-6"/>
+                <Color val="3,33,64"/>
+
+                <!-- This animation causes the bar to fill up -->
+                <Animation name="CountUp">
+                    <Event event="OnShown" action="Reset,Play" frame="$parent/$parent/$parent"/>
+                    <Event event="OnUpdateData" action="Reset,Play" frame="$parent/$parent/$parent/$parent"/>
+
+                    <Controller type="Anchor" side="Right" relative="True" end="Pause">
+                        <Key type="Curve" time="0.0" value="-240" out="Slow"/>
+                        <Key type="Curve" time="0.4" value="0" out="Slow"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+            <!-- This frame is used for when the column is sorted to show player color -->
+            <Frame type="Image" name="FillColorImage">
+                <Anchor relative="$parent/FillImage"/>
+                <Visible val="false"/>
+                <Color val="{$parent/$parent/$parent/$parent/@PlayerColor}"/>
+            </Frame>
+
+            <Frame type="Image" name="ShadowImage">
+                <Anchor relative="$parent/FillImage"/>
+                <Visible val="false"/>
+                <Texture val="@UI/Battlenet_Glue_Multiplayer_Score_BarShadow"/>
+                <TextureType val="Nineslice"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Text val="{$parent/@value}"/>
+            <Style val="MatchHistoryDetailItem"/>
+
+            <Animation name="CountUp">
+                <Event event="OnShown" action="Reset,Play"/>
+
+                <Controller name="FadeIn" type="Fade" end="Pause">
+                    <Key type="Curve" time="0.0" value="0" in="Linear"/>
+                    <Key type="Curve" time="0.2" value="255" out="Linear"/>
+                </Controller>
+            </Animation>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="PlayerDetailTemplate">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Height val="40.000000"/>
+
+            <Frame type="Image" name="TabBG">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailHeaderBG.dds"/>
+                <TextureType val="NineSlice"/>
+            </Frame>
+
+            <Frame type="Label" name="TeamLabel">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                <Text val="@UI/Profile/MatchDetail/Team"/>
+                <Width val="100"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Frame" name="PlayerCard">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/$parent/Header/Label1" pos="Min" offset="5"/>
+                <Anchor side="Right" relative="$parent/$parent/Header/Label1" pos="Max" offset="-5"/>
+
+                <Frame type="Image" name="PlayerRace">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Height val="50"/>
+                    <Width val="40"/>
+                    <Texture val="Assets\Textures\ui_battlenet_glues_scorescreen_raceicon_terr.dds"/>
+                </Frame>
+
+                <Frame type="Label" name="PlayerLabel">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/PlayerRace" pos="Max" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Text val="@UI/Profile/MatchDetail/PlayerName"/>
+                    <Style val="MatchHistoryDetailItem"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="ProgressBar" name="ProgressBar2" template="GluePlayerProfilePanel/ProgressBarTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+                <Anchor side="Left" relative="$parent/$parent/Header/Label2" pos="Min" offset="5"/>
+                <Anchor side="Right" relative="$parent/$parent/Header/Label2" pos="Max" offset="-5"/>
+            </Frame>
+
+            <Frame type="ProgressBar" name="ProgressBar3" template="GluePlayerProfilePanel/ProgressBarTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+                <Anchor side="Left" relative="$parent/$parent/Header/Label3" pos="Min" offset="5"/>
+                <Anchor side="Right" relative="$parent/$parent/Header/Label3" pos="Max" offset="-5"/>
+            </Frame>
+
+            <Frame type="ProgressBar" name="ProgressBar4" template="GluePlayerProfilePanel/ProgressBarTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+                <Anchor side="Left" relative="$parent/$parent/Header/Label4" pos="Min" offset="5"/>
+                <Anchor side="Right" relative="$parent/$parent/Header/Label4" pos="Max" offset="-5"/>
+            </Frame>
+
+            <Frame type="ProgressBar" name="ProgressBar5" template="GluePlayerProfilePanel/ProgressBarTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+                <Anchor side="Left" relative="$parent/$parent/Header/Label5" pos="Min" offset="5"/>
+                <Anchor side="Right" relative="$parent/$parent/Header/Label5" pos="Max" offset="-5"/>
+            </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MatchDetailScoreSummary">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Player2" pos="Max" offset="0"/>
+
+        <StateGroup name="Display">
+            <DefaultState val="Show"/>
+            
+            <State name="Show">
+                <When type="Property" frame="$parent/Tab/Button0" Toggled="True"/>
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+            </State>
+            
+            <State name="Hide">
+                <When type="Property" frame="$parent/Tab/Button0" Toggled="False"/>
+                <Action type="SetProperty" frame="$this" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Frame" name="Header">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+
+            <Frame type="Image" name="TabBG">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailHeaderBG.dds"/>
+                <TextureType val="NineSlice"/>
+            </Frame>
+
+            <Frame type="Label" name="Label0">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                <Text val="@UI/Profile/MatchDetail/Team"/>
+                <Width val="100"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label1">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label0" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/PlayerName"/>
+                <Width val="150"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label2">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label1" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/Overview"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label3">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label2" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/Resources"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label4">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label3" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/Units"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label5">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label4" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/Structures"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+        </Frame>
+        
+        <Frame type="Frame" name="Player1" template="GluePlayerProfilePanel/PlayerDetailTemplate">
+            <Anchor side="Top" relative="$parent/Header" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+        </Frame>
+
+        <Frame type="Frame" name="Player2" template="GluePlayerProfilePanel/PlayerDetailTemplate">
+            <Anchor side="Top" relative="$parent/Player1" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MatchDetailUnits">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Player2" pos="Max" offset="0"/>
+
+        <StateGroup name="Display">
+            <DefaultState val="Show"/>
+            
+            <State name="Show">
+                <When type="Property" frame="$parent/Tab/Button2" Toggled="True"/>
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+            </State>
+            
+            <State name="Hide">
+                <When type="Property" frame="$parent/Tab/Button2" Toggled="False"/>
+                <Action type="SetProperty" frame="$this" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Frame" name="Header">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+
+            <Frame type="Image" name="TabBG">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailHeaderBG.dds"/>
+                <TextureType val="NineSlice"/>
+            </Frame>
+
+            <Frame type="Label" name="Label0">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                <Text val="@UI/Profile/MatchDetail/Team"/>
+                <Width val="100"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label1">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label0" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/PlayerName"/>
+                <Width val="150"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label2">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label1" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/UnitsBuilt"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label3">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label2" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/EnemyUnitsKilled"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label4">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label3" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/StructuresBuilt"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label5">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label4" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/EnemyStructuresRazed"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+        </Frame>
+        
+        <Frame type="Frame" name="Player1" template="GluePlayerProfilePanel/PlayerDetailTemplate">
+            <Anchor side="Top" relative="$parent/Header" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+        </Frame>
+
+        <Frame type="Frame" name="Player2" template="GluePlayerProfilePanel/PlayerDetailTemplate">
+            <Anchor side="Top" relative="$parent/Player1" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MatchDetailPerformance">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Player2" pos="Max" offset="0"/>
+
+        <StateGroup name="Display">
+            <DefaultState val="Show"/>
+            
+            <State name="Show">
+                <When type="Property" frame="$parent/Tab/Button1" Toggled="True"/>
+                <Action type="SetProperty" frame="$this" Visible="True"/>
+            </State>
+            
+            <State name="Hide">
+                <When type="Property" frame="$parent/Tab/Button1" Toggled="False"/>
+                <Action type="SetProperty" frame="$this" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Frame" name="Header">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+
+            <Frame type="Image" name="TabBG">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailHeaderBG.dds"/>
+                <TextureType val="NineSlice"/>
+            </Frame>
+
+            <Frame type="Label" name="Label0">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                <Text val="@UI/Profile/MatchDetail/Team"/>
+                <Width val="100"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label1">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label0" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/PlayerName"/>
+                <Width val="150"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label2">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label1" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/AverageResources"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label3">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label2" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/TimeSupplyCapped"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label4">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label3" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/WorkersTrained"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Label5">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/Label4" pos="Max" offset="20"/>
+                <Text val="@UI/Profile/MatchDetail/APM"/>
+                <Width val="200"/>
+                <Style val="MatchHistoryDetailItem"/>
+            </Frame>
+        </Frame>
+        
+        <Frame type="Frame" name="Player1" template="GluePlayerProfilePanel/PlayerDetailTemplate">
+            <Anchor side="Top" relative="$parent/Header" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+        </Frame>
+
+        <Frame type="Frame" name="Player2" template="GluePlayerProfilePanel/PlayerDetailTemplate">
+            <Anchor side="Top" relative="$parent/Player1" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="40.000000"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="ProfilePanel">
+        <StateGroup name="SelectedTabState">
+            <DefaultState val="SummaryPage"/>
+            <State name="SummaryPage">
+                <When type="AnimationState" SelectedTabState="SummaryPage"/>
+                <Action type="SetProperty" frame="$this/ProfileFrame/SummaryPage" Visible="true"/>
+                <Action type="SetProperty" frame="$this/MatchHistoryFrame" Visible="False"/>
+            </State>
+            <State name="AchievementPage">
+                <When type="AnimationState" SelectedTabState="AchievementPage"/>
+                <Action type="SetProperty" frame="$this/ProfileFrame/SummaryPage" Visible="false"/>
+                <Action type="SetProperty" frame="$this/MatchHistoryFrame" Visible="False"/>
+
+            </State>
+            <State name="Stats">
+                <When type="AnimationState" SelectedTabState="Stats"/>
+                <Action type="SetProperty" frame="$this/ProfileFrame/SummaryPage" Visible="false"/>
+                <Action type="SetProperty" frame="$this/MatchHistoryFrame" Visible="False"/>
+
+            </State>
+            <State name="MatchHistory">
+                <When type="AnimationState" SelectedTabState="MatchHistory"/>
+                <Action type="SetProperty" frame="$this/ProfileFrame/SummaryPage" Visible="false"/>
+                <Action type="SetProperty" frame="$this/MatchHistoryFrame" Visible="True"/>
+            </State>
+            <State name="Portraits">
+                <When type="AnimationState" SelectedTabState="Portraits"/>
+                <Action type="SetProperty" frame="$this/ProfileFrame/SummaryPage" Visible="false"/>
+                <Action type="SetProperty" frame="$this/MatchHistoryFrame" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="255"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBG">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\MainPanel\MainBG.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="CategoryTabView">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Width val="310"/>
+
+            <Frame type="Image" name="BG">
+                <Anchor relative="$parent"/>
+                <Texture val="Assets/Textures/WoLGlues/ProfilePanel/CategoryTabBG.dds"/>
+            </Frame>
+
+            <Frame type="Frame" name="Portrait" template="GluePlayerProfilePanel/PortraitFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$this/PortraitBG" pos="Max" offset="0"/>
+            </Frame>
+
+            <Frame type="Frame" name="TabMenu" template="GluePlayerProfilePanel/TabFrame">
+                <Anchor side="Top" relative="$parent/Portrait" pos="Max" offset="10"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <AcceptsMouse val="True"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="ProfileFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/CategoryTabView" pos="Max" offset="10"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-10"/>
+
+            <Frame type="Frame" name="SummaryPage">
+                <Anchor relative="$parent"/>
+
+                <Frame type="Label" name="PlayerName">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+                    <Text val="Local Test Player"/>
+                    <Style val="Headline"/>
+                </Frame>
+
+                <Frame type="Frame" name="Stats" template="GluePlayerProfilePanel/StatsSubPanel">
+                    <Anchor side="Top" relative="$parent/PlayerName" pos="Max" offset="10"/>
+                    <Anchor side="Left" relative="$parent/PlayerName" pos="Min" offset="0"/>
+                    <AcceptsMouse val="True"/>
+                </Frame>
+
+                <Frame type="Frame" name="MatchHistory" template="GluePlayerProfilePanel/MatchHistorySubPanel">
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/PlayerName" pos="Min" offset="0"/>
+                    <AcceptsMouse val="True"/>
+                </Frame>
+
+                <Frame type="Frame" name="Achivement" template="GluePlayerProfilePanel/AchievementSubPanel">
+                    <Anchor side="Top" relative="$parent/Stats" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent/MatchHistory" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Stats" pos="Max" offset="10"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="MatchHistoryFrame">
+            <Anchor relative="$parent/ProfileFrame"/>
+
+            <StateGroup name="HistoryState">
+                <DefaultState val="MatchList"/>
+                <State name="MatchList">
+                    <When type="AnimationState" HistoryState="MatchList"/>
+                    <Action type="SetProperty" frame="$this/MatchList" Visible="true"/>
+                    <Action type="SetProperty" frame="$this/MatchDetail" Visible="False"/>
+                </State>
+                <State name="MatchDetail">
+                    <When type="AnimationState" HistoryState="MatchDetail"/>
+                    <Action type="SetProperty" frame="$this/MatchList" Visible="False"/>
+                    <Action type="SetProperty" frame="$this/MatchDetail" Visible="true"/>
+                </State>
+            </StateGroup>
+
+            <Frame type="Frame" name="MatchList">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+
+                <StateGroup name="HistoryList">
+                    <DefaultState val="Any"/>
+                    <State name="None">
+                        <When type="AnimationState" HistoryList="None"/>
+                        <Action type="SetProperty" frame="$this/MatchHistoryList" Visible="False"/>
+                        <Action type="SetProperty" frame="$this/NoMatchLabel" Visible="True"/>
+                    </State>
+                    <State name="Any">
+                        <When type="AnimationState" HistoryList="Any"/>
+                        <Action type="SetProperty" frame="$this/MatchHistoryList" Visible="True"/>
+                        <Action type="SetProperty" frame="$this/NoMatchLabel" Visible="false"/>
+                    </State>
+                </StateGroup>
+
+                <Animation name="FadeNav">
+                  <Event event="OnShown" action="Reset"/>
+                  <Event event="OnShown" action="Play"/>
+
+                  <Controller name="FadeIn" type="Fade" end="Pause">
+                    <Key type="Curve" time="0.0" value="0" in="Linear"/>
+                    <Key type="Curve" time="0.4" value="255" out="Linear"/>
+                  </Controller>
+                </Animation>
+
+                <Frame type="Image" name="BG">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryLargeBG.dds"/>
+                </Frame>
+
+                <Frame type="Image" name="HeaderBG">
+                    <Anchor side="Top" relative="$parent/BG" pos="Min" offset="-6"/>
+                    <Anchor side="Left" relative="$parent/BG" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/BG" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent/Header" pos="Max" offset="0"/>
+                    <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryLargeHeader.dds"/>
+                    <TextureType val="NineSlice"/>
+                </Frame>
+
+                <Frame type="Frame" name="Header" template="GluePlayerProfilePanel/MatchHistoryItemExtended">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/MatchHistoryList/ContainerFrame/Item0" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/MatchHistoryList/ContainerFrame/Item0" pos="Max" offset="0"/>
+                    <Height val="40.000000"/>
+
+                    <Frame type="Image" name="BottomLine">
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="-2"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                        <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchHistoryContentItemBottomLine.dds"/>
+                    </Frame>
+
+                    <Frame type="Label" name="ModeNameLabel">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                        <Text val="@UI/Profile/MatchHistory/Mode"/>
+                        <Width val="150"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+
+                    <Frame type="Label" name="MapNameLabel">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent/ModeNameLabel" pos="Max" offset="50"/>
+                        <Text val="@UI/Profile/MatchHistory/Map"/>
+                        <Width val="200"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+
+                    <Frame type="Label" name="GameLengthLabel">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent/MapNameLabel" pos="Max" offset="50"/>
+                        <Text val="@UI/Profile/MatchHistory/GameLength"/>
+                        <Width val="200"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+
+                    <Frame type="Label" name="ResultLabel">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent/GameLengthLabel" pos="Max" offset="250"/>
+                        <Text val="@UI/Profile/MatchHistory/Result"/>
+                        <Width val="150"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="ScrollableFrame" name="MatchHistoryList" template="GluePlayerProfilePanel/MatchHistoryListLarge">
+                    <Anchor side="Top" relative="$parent/Header" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="-4"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="3"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-3"/>
+                </Frame>
+
+                <Frame type="Label" name="NoMatchLabel">
+                    <Anchor side="Top" relative="$parent/Header" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="3"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-3"/>
+                    <Text val="@UI/Profile/MatchHistoryNotFound"/>
+                    <Style val="ProfileNoMatchHistory"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Frame" name="MatchDetail">
+                <Anchor side="Top" relative="$parent/MatchList" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/MatchList" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/MatchList" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/MatchList" pos="Max" offset="0"/>
+
+                <Animation name="FadeNav">
+                  <Event event="OnShown" action="Reset"/>
+                  <Event event="OnShown" action="Play"/>
+
+                  <Controller name="FadeIn" type="Fade" end="Pause">
+                    <Key type="Curve" time="0.0" value="0" in="Linear"/>
+                    <Key type="Curve" time="0.4" value="255" out="Linear"/>
+                  </Controller>
+                </Animation>
+
+                <Frame type="Frame" name="TopSummary">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$this/GameLengthLabel" pos="Max" offset="5"/>
+
+                    <Frame type="Button" name="BackButton" template="StandardBattlenetTemplates/BattlenetStandardBackButtonTemplate">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+                        <Width val="65"/>
+                        <Height val="45"/>
+                    </Frame>
+
+                    <Frame type="Label" name="Result">
+                        <Anchor side="Top" relative="$parent/BackButton" pos="Min" offset="0"/>
+                        <Anchor side="Bottom" relative="$parent/BackButton" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent/BackButton" pos="Max" offset="20"/>
+                        <Text val="Victory!"/>
+                        <Style val="MainPanelGlueTitle"/>
+                    </Frame>
+
+                    <Frame type="Label" name="ModeNameLabel">
+                        <Anchor side="Top" relative="$parent/Result" pos="Max" offset="5"/>
+                        <Anchor side="Left" relative="$parent/Result" pos="Min" offset="0"/>
+                        <Text val="1v1"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+
+                    <Frame type="Label" name="MapNameLabel">
+                        <Anchor side="Top" relative="$parent/ModeNameLabel" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent/ModeNameLabel" pos="Max" offset="20"/>
+                        <Text val="Blistering Sands LE"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+
+                    <Frame type="Label" name="GameLengthLabel">
+                        <Anchor side="Top" relative="$parent/ModeNameLabel" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent/MapNameLabel" pos="Max" offset="20"/>
+                        <Text val="9:37"/>
+                        <Style val="ProfileAchievementNumberSubB"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Image" name="TabBG">
+                    <Anchor side="Top" relative="$parent/TopSummary" pos="Max" offset="10"/>
+                    <Anchor side="Left" relative="$parent/TopSummary" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/TopSummary" pos="Max" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Texture val="Assets/Textures/WoLGlues/ProfilePanel/MatchDetailBG.dds"/>
+                    <TextureType val="NineSlice"/>
+                </Frame>
+
+                <Frame type="Frame" name="Tab" template="GluePlayerProfilePanel/MatchDetailTab">
+                    <Anchor side="Top" relative="$parent/TopSummary" pos="Max" offset="10"/>
+                    <Anchor side="Left" relative="$parent/TopSummary" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/TopSummary" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="ScoreSummary" template="GluePlayerProfilePanel/MatchDetailScoreSummary">
+                    <Anchor side="Top" relative="$parent/Tab" pos="Max" offset="4"/>
+                    <Anchor side="Left" relative="$parent/Tab" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Tab" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Units" template="GluePlayerProfilePanel/MatchDetailUnits">
+                    <Anchor side="Top" relative="$parent/Tab" pos="Max" offset="4"/>
+                    <Anchor side="Left" relative="$parent/Tab" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Tab" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Performance" template="GluePlayerProfilePanel/MatchDetailPerformance">
+                    <Anchor side="Top" relative="$parent/Tab" pos="Max" offset="4"/>
+                    <Anchor side="Left" relative="$parent/Tab" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/Tab" pos="Max" offset="0"/>
+                </Frame>
+
+            </Frame>
+        </Frame>
+    </Frame>
+</Desc>

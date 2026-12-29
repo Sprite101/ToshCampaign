@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CWater id="Agria">
+        <State index="0">
+            <Height value="-2.950000"/>
+            <Color value="0.082353,0.349020,0.498039,0.300000"/>
+            <ColorFallOff value="1.000000"/>
+            <CausticsFallOff value="20.000000"/>
+            <Specularity value="186.000000"/>
+            <UvRate value="-0.000000,-0.001000,0.000000,0.000000"/>
+            <RefractionDistortion value="0.020000"/>
+        </State>
+    </CWater>
+</Catalog>

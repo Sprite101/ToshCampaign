@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="11656479511587239103" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12800111461494338751" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="8082064391338556521" cameraIndex="0" objectGuid="11418274015304242814"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="11427682450495943871" name="Bookmarks">
+            <CCutsceneElementBookmark guid="7505094350977021119" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="6329249600889074879" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="12793362972655662271" name="Active Light">
+            <CCutsceneElementActiveLight guid="5670736801225422015" lightGUID="0" lightID="PlanetViewMeinhoff" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="11418274015304242814" name="Planet View Meinhoff" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewMeinhoff" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8758874237496219262" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="11055450966437942910" name="Слой анимации">
+            <CCutsceneElementAnim guid="6803785595140724350" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

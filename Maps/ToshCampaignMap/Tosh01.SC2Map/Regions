@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Regions>
+    <region id="1">
+        <name value="Airlock_Enter"/>
+        <shape type="circle">
+            <center value="111.961,117.643"/>
+            <radius value="1.875"/>
+        </shape>
+    </region>
+</Regions>

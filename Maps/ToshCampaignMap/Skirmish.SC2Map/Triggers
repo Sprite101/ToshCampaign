@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TriggerData>
+    <Library Id="1">
+        <Root>
+            <Item Type="CustomScript" Library="1" Id="42756A2E" />
+            <Item Type="Trigger" Library="1" Id="A63E931C" />
+        </Root>
+        <Element Type="CustomScript" Id="42756A2E">
+            <ScriptCode>
+include "Script/ToshPersonalUI"
+include "Script/ToshPlay"
+</ScriptCode>
+        </Element>
+        <Element Type="Trigger" Id="A63E931C">
+            <Event Type="FunctionCall" Library="1" Id="AC6359CC" />
+            <Action Type="FunctionCall" Library="1" Id="A473A08E" />
+        </Element>
+        <Element Type="FunctionCall" Id="AC6359CC">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000120" />
+        </Element>
+        <Element Type="FunctionCall" Id="A473A08E">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123" />
+            <ScriptCode>
+TGSkirmish();
+</ScriptCode>
+        </Element>
+    </Library>
+</TriggerData>

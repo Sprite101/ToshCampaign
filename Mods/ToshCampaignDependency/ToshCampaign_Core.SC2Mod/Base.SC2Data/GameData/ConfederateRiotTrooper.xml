@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Catalog>
+    <CDataCollectionAbil id="ConfederateRiotTrooper">
+        <EditorCategories value="DataGroup:Unit,DataFamily:Campaign,Race:Terran,ObjectType:Unit" />
+    </CDataCollectionAbil>
+    <CUnit id="ConfederateRiotTrooper" parent="Marauder">
+        <Name value="Unit/Name/ConfederateRiotTrooper" />
+        <LifeStart value="160" />
+        <LifeMax value="160" />
+        <Sight value="9" />
+        <LifeArmor value="1" />
+        <BehaviorArray Link="CRT@Guard" />
+        <Speed value="2.75" />
+        <AbilArray index="3" removed="1" />
+        <CardLayouts index="0">
+            <LayoutButtons index="6" removed="1" />
+        </CardLayouts>
+        <WeaponArray index="0" Link="CRT@Weapon" />
+        <BehaviorArray Link="CRT@WeakSpot" />
+    </CUnit>
+    <CActorUnit id="ConfederateRiotTrooper" parent="GenericUnitStandard" unitName="ConfederateRiotTrooper">
+        <Model value="Marine" />
+        <Scale value="1.22,1.22,1.22" />
+        <PortraitModel value="MarinePortrait" />
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-terran-marine-shield.dds" />
+        </Wireframe>
+        <On Terms="Behavior.CRT@Guard.Off" Send="AnimPlay Cover Cover PlayForever 0.000000" />
+        <On Terms="Behavior.CRT@Guard.On" Send="AnimClear Cover" />
+        <UnitIcon value="Assets\Textures\btn-unit-terran-marine.dds" />
+        <DeathArray index="Normal" ModelLink="MarineDeath" />
+        <On Terms="ActorCreation" Send="SetTintColor {180,210,255 1.25}" />
+        <On Terms="Effect.CRT@Fire.Start; At Caster" Send="AnimPlay Attack Attack" />
+        <On Terms="Behavior.CRT@Windup.On" Send="AnimGroupApply Ready" />
+        <On Terms="Behavior.CRT@Windup.Off" Send="AnimGroupRemove Ready" />
+    </CActorUnit>
+    <CWeaponLegacy id="CRT@Weapon">
+        <Icon value="Assets\Textures\btn-unit-terran-marine.dds" />
+        <Range value="2" />
+        <Period value="3" />
+        <DamagePoint value="0" />
+        <Backswing value="0" />
+        <TargetFilters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <Effect value="CRT@Aim" />
+        <DisplayEffect value="CRT@Damage" />
+    </CWeaponLegacy>
+    <CEffectCreatePersistent id="CRT@Aim">
+        <WhichLocation Value="SourcePoint" />
+        <InitialEffect value="CRT@Brace" />
+        <PeriodCount value="1" />
+        <PeriodicPeriodArray value="0.5" />
+        <PeriodicEffectArray value="CRT@Fire" />
+        <PeriodicOffsetArray value="0,-1.5,0" />
+    </CEffectCreatePersistent>
+    <CEffectApplyBehavior id="CRT@Brace">
+        <WhichUnit Value="Caster" />
+        <Behavior value="CRT@Windup" />
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CRT@Windup">
+        <Duration value="0.5" />
+        <InfoFlags index="Hidden" value="1" />
+        <Modification>
+            <MoveSpeedMultiplier value="0" />
+        </Modification>
+        <RemoveValidatorArray value="CRT@Ready0" />
+        <RemoveValidatorArray value="CRT@Ready1" />
+    </CBehaviorBuff>
+    <CEffectEnumArea id="CRT@Line">
+        <LaunchLocation Value="CasterPoint" />
+        <ImpactLocation Value="TargetPoint" />
+        <SearchFilters value="Ground;Self,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable,Player,Ally,Structure" />
+        <AreaArray RectangleWidth="2.2" RectangleHeight="3" Effect="CRT@Bash" />
+    </CEffectEnumArea>
+    <CEffectDamage id="CRT@Damage" parent="DU_WEAP">
+        <Kind value="Melee" />
+        <Amount value="16" />
+    </CEffectDamage>
+    <CActorModel id="CRT@Impact" parent="ModelAnimationStyleOneShot">
+        <Model value="StalkerAttackImpact" />
+        <Scale value="0.45,0.45,0.45" />
+        <On Terms="Effect.CRT@Damage.Start; At Target" Send="Create" />
+        <HostSiteOps Ops="SOpAttachCenter" />
+    </CActorModel>
+    <CValidatorLocationArc id="CRT@Front">
+        <WhichLocation Value="TargetUnit" />
+        <Find value="1" />
+        <Arc value="120" />
+        <Value Value="SourceUnit" />
+    </CValidatorLocationArc>
+    <CBehaviorBuff id="CRT@Guard">
+        <Modification>
+            <MoveSpeedMultiplier value="0.75" />
+        </Modification>
+        <DamageResponse>
+            <Chance value="1" />
+            <Location value="Defender" />
+            <Kind index="Melee" value="0" />
+            <Kind index="Spell" value="0" />
+            <Kind index="NoProc" value="0" />
+            <Kind index="Splash" value="0" />
+            <Kind index="Ranged" value="1" />
+            <ModifyFraction value="0.2" />
+            <ValidatorArray value="CRT@Front" />
+        </DamageResponse>
+        <DisableValidatorArray value="CRT@Ready0" />
+        <DisableValidatorArray value="CRT@Ready1" />
+    </CBehaviorBuff>
+    <CEffectSet id="CRT@Bash">
+        <EffectArray value="CRT@Damage" />
+        <EffectArray value="CRT@Stun" />
+        <EffectArray value="CRT@Push" />
+    </CEffectSet>
+    <CEffectApplyBehavior id="CRT@Stun">
+        <Behavior value="CRT@Dazed" />
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CRT@Dazed">
+        <Duration value="0.875" />
+        <BehaviorCategories index="Stun" value="1" />
+        <Modification>
+            <StateFlags index="Stun" value="1" />
+        </Modification>
+    </CBehaviorBuff>
+    <CEffectCreatePersistent id="CRT@Push">
+        <WhichLocation Value="TargetUnit" />
+        <PeriodCount value="5" />
+        <PeriodicPeriodArray value="0.0625" />
+        <PeriodicEffectArray value="CRT@Force" />
+    </CEffectCreatePersistent>
+    <CEffectApplyForce id="CRT@Force">
+        <WhichLocation Value="CasterPoint" />
+        <WhichUnit Value="Target" />
+        <Amount value="0.35" />
+    </CEffectApplyForce>
+    <CActorModel id="CRT@StunStars" parent="ModelAnimationStyleContinuous">
+        <Model value="GenericStunOverheadModel" />
+        <HostSiteOps Ops="SOpAttachOverhead" />
+        <On Terms="Behavior.CRT@Dazed.On" Send="Create" />
+        <On Terms="Behavior.CRT@Dazed.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+    <CValidatorUnitCompareBehaviorCount id="CRT@Ready0">
+        <WhichUnit Value="Caster" />
+        <Compare value="Eq" />
+        <Value value="0" />
+        <Behavior value="CRT@Disabled" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="CRT@Ready1">
+        <WhichUnit Value="Caster" />
+        <Compare value="Eq" />
+        <Value value="0" />
+        <Behavior value="Snipe_Tosh@Stun" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CBehaviorBuff id="CRT@WeakSpot">
+        <InfoFlags index="Hidden" value="1" />
+        <DamageResponse>
+            <Location value="Defender" />
+            <Chance value="1" />
+            <RequireEffectArray value="ToshM1Shot" />
+            <RequireEffectArray value="SnipeDamage" />
+            <Handled value="CRT@Disable" />
+        </DamageResponse>
+    </CBehaviorBuff>
+    <CEffectApplyBehavior id="CRT@Disable">
+        <WhichUnit Value="Caster" />
+        <Behavior value="CRT@Disabled" />
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CRT@Disabled">
+        <InfoIcon value="Assets\Textures\stunswirl1_orange.dds" />
+        <Alignment value="Negative" />
+        <Duration value="3" />
+        <BehaviorCategories index="Stun" value="1" />
+        <Modification>
+            <StateFlags index="Stun" value="1" />
+        </Modification>
+    </CBehaviorBuff>
+    <CActorModel id="CRT@DisableStars" parent="ModelAnimationStyleContinuous">
+        <Model value="GenericStunOverheadModel" />
+        <HostSiteOps Ops="SOpAttachOverhead" />
+        <On Terms="Behavior.CRT@Disabled.On" Send="Create" />
+        <On Terms="Behavior.CRT@Disabled.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+    <CMoverMissile id="CRT@Bolt" parent="MissileDefault">
+        <MotionPhases index="0">
+            <Driver value="Guidance" />
+            <Speed value="12" />
+            <MaxSpeed value="12" />
+            <YawPitchRoll value="MAX" />
+        </MotionPhases>
+    </CMoverMissile>
+    <CUnit id="CRT@Bolt" parent="MISSILE_INVULNERABLE">
+        <Race value="Terr" />
+        <Mover value="CRT@Bolt" />
+        <EditorCategories value="ObjectType:Projectile,ObjectFamily:Campaign" />
+    </CUnit>
+    <CActorMissile id="CRT@Bolt" parent="GenericAttackMissile" unitName="CRT@Bolt">
+        <Model value="StalkerWeapon" />
+        <Scale value="0.86,0.86,0.86" />
+    </CActorMissile>
+    <CEffectLaunchMissile id="CRT@Fire">
+        <AmmoUnit value="CRT@Bolt" />
+        <ImpactLocation Value="TargetPoint" />
+        <ImpactEffect value="CRT@Line" />
+        <ValidatorArray value="GrabCasterNotDead" />
+        <ValidatorArray value="CRT@Ready0" />
+        <ValidatorArray value="CRT@Ready1" />
+    </CEffectLaunchMissile>
+    <CActorAction id="CRT@Shot" parent="GenericAttack" effectLaunch="CRT@Fire" effectImpact="CRT@Line">
+        <Missile value="CRT@Bolt" />
+        <LaunchAttachQuery Fallback="Weapon" />
+        <LaunchSiteOps Ops="SOpAttachWeaponSoft" />
+        <LaunchAssets Sound="Stalker_AttackLaunch" />
+        <ImpactPointSiteOps Ops="SOpTargetPointStationary SOpShadow GhostEMPOffset" />
+    </CActorAction>
+    <CActorModel id="CRT@Charge" parent="ModelAddition">
+        <Model value="TempestDisruptionBlastCasterUnitChargeUpElectric" />
+        <Scale value="0.15,0.15,0.15" />
+        <HostSiteOps Ops="SOpAttachWeaponSoft" />
+        <On Terms="Behavior.CRT@Windup.On" Send="Create" />
+        <On Terms="Behavior.CRT@Windup.Off" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorModel>
+    <CActorBeamSimple id="CRT@Arc" parent="BeamSimpleAnimationStyleOneShot">
+        <Model value="ArchonAttackBeam" />
+        <Scale value="0.22,0.22,0.22" />
+        <HostLaunch Subject="_Unit" Actor="Find" />
+        <HostLaunchSiteOps Ops="SOpAttachWeaponSoft" />
+        <HostImpactSiteOps Ops="SOpTargetUnit SOpAttachCenter" />
+        <On Terms="Effect.CRT@Damage.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="TimerSet 0.1875 Fade" />
+        <On Terms="TimerExpired; TimerName Fade" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorBeamSimple>
+    <CSound id="CRT@Zap" parent="Archon_AttackImpact">
+        <Volume value="-5,-5" />
+        <DupeMuteCount value="1" />
+        <DupeDestroyCount value="2" />
+    </CSound>
+    <CActorSound id="CRT@ZapSound" parent="SoundOneShot">
+        <Sound value="CRT@Zap" />
+        <On Terms="Effect.CRT@Damage.Start; At Target" Send="Create" />
+    </CActorSound>
+</Catalog>

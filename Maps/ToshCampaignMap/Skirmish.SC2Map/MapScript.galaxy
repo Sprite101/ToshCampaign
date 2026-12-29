@@ -1,0 +1,14 @@
+// Generated from editable GUI triggers
+include "TriggerLibs/NativeLib"
+include "Script/ToshPersonalUI"
+include "Script/ToshPlay"
+trigger tg_A63E931C;
+bool tg_A63E931C_Func(bool testConds,bool runActions) {
+    if(runActions){ TGSkirmish(); }
+    return true;
+}
+void InitMap(){
+    libNtve_InitLib();
+    tg_A63E931C=TriggerCreate("tg_A63E931C_Func");
+    TriggerAddEventMapInit(tg_A63E931C);
+}

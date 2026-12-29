@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CModel id="DOMLabDoorWideModified" parent="Doodad">
+        <Model value="Assets\Units\Terran\DOM_LabDoor_Wide\DOM_LabDoor_Wide.m3"/>
+        <Events>
+            <Anim value="Stand,Work,Start,00"/>
+            <Name value="DOMLabDoorThin_OpenStart"/>
+            <Type value="Sound"/>
+            <Payload value="DOMLabDoorThin_OpenStart"/>
+        </Events>
+        <Events>
+            <Anim value="Stand,Work,Start,00"/>
+            <Name value="DOMLabDoorThin_Open"/>
+            <Type value="Sound"/>
+            <Time value="1.594000"/>
+            <Payload value="DOMLabDoorThin_Open"/>
+        </Events>
+        <Events>
+            <Anim value="Stand,Work,End,00"/>
+            <Name value="DOMLabDoorThin_OpenStart"/>
+            <Type value="Sound"/>
+            <Payload value="DOMLabDoorThin_OpenStart"/>
+        </Events>
+        <Events>
+            <Anim value="Stand,Work,End,00"/>
+            <Name value="DOMLabDoorThin_Open"/>
+            <Type value="Sound"/>
+            <Time value="0.010000"/>
+            <Payload value="DOMLabDoorThin_Open"/>
+        </Events>
+    </CModel>
+</Catalog>

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Desc><Include path="UI/Layout/ToshMissionPreviewTemplates.SC2Layout" /><Include path="UI/Layout/ToshMissionPreview.SC2Layout" /><Include path="UI/Layout/ToshMissionUpgrades.SC2Layout" /><Include path="UI/Layout/ToshMissionBattleReportPanel.SC2Layout" /></Desc>

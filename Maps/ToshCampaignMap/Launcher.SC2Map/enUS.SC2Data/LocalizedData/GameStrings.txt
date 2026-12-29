@@ -1,0 +1,428 @@
+DocInfo/DescLong=Just for test.
+DocInfo/DescShort=2-4
+DocInfo/Name=SC2 Classic
+LoadingScreen/Title=SC2 Classic
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Player 1
+MapInfo/Player02/Name=Player 2
+MapInfo/Player03/Name=Hostile
+Param/Expression/646FAB14=Player ~A~ chose ~B~
+Param/Expression/AA66DFB3=Player ~A~ Mode: ~B~
+Param/Expression/B443BD15=Current Page num: ~A~
+Param/Expression/B5702226=(~A~%)
+Param/Expression/CF16AEFD=Wins ~A~
+Param/Expression/E2E8DA9C=Map is ~A~
+Param/Expression/F644837B=Player ~A~ Race: ~B~
+Param/Value/00B43776=50
+Param/Value/026263E6=saved
+Param/Value/05295F26=Platinum
+Param/Value/06478352=Silver
+Param/Value/0961E3AF=Subtitle
+Param/Value/12E2DFF0=Gold
+Param/Value/151AB411=1V1
+Param/Value/15ACFD40=1v1
+Param/Value/172C3FAE=Metapolis LE
+Param/Value/2320A717=Test Result
+Param/Value/233FEBFB=Bronze
+Param/Value/24C2E5F9=Unranked
+Param/Value/270C80C1=@UI/MatchmakingLeaguePanel/Placement
+Param/Value/2B55630A=  
+Param/Value/2DD35FB4=1
+Param/Value/2E0D6941=111
+Param/Value/325A42B3=-
+Param/Value/35E6836E=Custom
+Param/Value/3E62D39A=Title
+Param/Value/3EAF918D=1
+Param/Value/420F9BE8=1v1
+Param/Value/44DBC163=2
+Param/Value/4A236AF1=
+Param/Value/4D921233=123123
+Param/Value/4E83D303=test test
+Param/Value/50A751B6=Subtitle
+Param/Value/57DA5ECF=Diamond
+Param/Value/5D23AC3D=test
+Param/Value/5DAE6257=Not Available
+Param/Value/5F9BBB8F=cancelled
+Param/Value/60B92F39=Bronze
+Param/Value/60F14482=06/22/2025
+Param/Value/64260D71=Gold
+Param/Value/644F18FA=20
+Param/Value/657B1AA2=20
+Param/Value/6923A7C2=1
+Param/Value/693020D8=Description test Description test Description test Description test Description test Description test Description test Description test Description test Description test Description test.
+Param/Value/6D78007F=0
+Param/Value/75FA08A5=Achievement 1 Description Achievement 1 Description Achievement 1 Description Achievement 1 Description Achievement 1 Description
+Param/Value/7A328A86=Diamond
+Param/Value/7B182D7B=SpriteSC2
+Param/Value/7F26F695=1
+Param/Value/8C96CEAF= League
+Param/Value/93414647=Votes Available: 
+Param/Value/976BA0A2=Platinum
+Param/Value/9785E898=2
+Param/Value/9BCBAFA8=Title
+Param/Value/A284081D=88
+Param/Value/A7AD3867=test1
+Param/Value/A83B92EB=Unranked
+Param/Value/A940591F=hide
+Param/Value/ADD7D26E=UnSelected
+Param/Value/B1330AC1=Silver
+Param/Value/B2F23CFE=
+Param/Value/B53EC56B= Placement Matches Remaining
+Param/Value/B93B9C8B=Introduction
+Param/Value/BB892F1C=--
+Param/Value/BBDACF65=test1
+Param/Value/BE534FB8=test2
+Param/Value/BF6972EB=2
+Param/Value/C2584975=Voted Down: 
+Param/Value/C45DBC21=1
+Param/Value/C84290CF=Achievement 1 Title
+Param/Value/CD9F159B=Failed!
+Param/Value/CF90BBA4=Selected
+Param/Value/D3A71C4C=2
+Param/Value/D71038BB=No Record
+Param/Value/DCC49C87=0101
+Param/Value/DEAEC33F=test1
+Param/Value/DF61C577=Platinum
+Param/Value/E1B98EAB=NvN
+Param/Value/E23355F2=test1
+Param/Value/E2772F5F=test1
+Param/Value/E39540ED=2
+Param/Value/E60FE5AF=Multiplayer
+Param/Value/E993DABD=19:24
+Param/Value/EAF14982=23/06/2025
+Param/Value/EC43F3CA=11
+Param/Value/F05B7198=Campaign
+Param/Value/F1EDA967=test1
+Param/Value/F35B27CA=2
+Param/Value/F60B7585=%
+Param/Value/FA408F13=
+Param/Value/FD7A9CB6=2
+Param/Value/FDAFC5D7=@UI/MatchmakingLeaguePanel/Placement
+Param/Value/FDE36370=No bank detected
+Param/Value/FF05E954=Content
+Param/Value/FF544894=Platinum
+Param/Value/FF5C4745=test1
+UI/Achievement=Achievements
+UI/Back=Back
+UI/Community=Community & News
+UI/Community/Community=Community
+UI/Community/JoinDiscord=Join us!
+UI/Community/Latestnews=Latest News
+UI/Community/Patchnotes=Patch Notes
+UI/Database/Armaments=Armaments
+UI/Database/ArmamentsDescription=Take a look at the most deadly weapons across Koprulu Sector.
+UI/Database/Back=Back
+UI/Database/Characters=Characters
+UI/Database/Characters/Description=You will meet many old and new characters in StarCraft II: some good, some bad, some walking the fine line between hero and villain. Click here to read their bios and see motion portraits for each.
+UI/Database/Characters/Title=Cast of Characters
+UI/Database/CharactersDescription=Meet different characters in StarCraft history.
+UI/Database/Events=Events
+UI/Database/EventsDescription=Witness remarkable moments in this universe.
+UI/Database/ReadMore=Read More INFO
+UI/Database/Select=Select one to continue
+UI/Database/Worlds=Worlds
+UI/Database/Worlds/Detail/Item0=Population
+UI/Database/Worlds/Detail/Item1=Allegiance
+UI/Database/Worlds/Detail/Item10=Exports
+UI/Database/Worlds/Detail/Item2=Diameter/Gravity
+UI/Database/Worlds/Detail/Item3=Axial Tilt/Climate
+UI/Database/Worlds/Detail/Item4=Geography/Major Settlements
+UI/Database/Worlds/Detail/Item5=Moon
+UI/Database/Worlds/Detail/Item6=Dominant Terrain
+UI/Database/Worlds/Detail/Item7=Dominant Life Forms
+UI/Database/Worlds/Detail/Item8=Indigenous Life Forms
+UI/Database/Worlds/Detail/Item9=Imports
+UI/Database/Worlds/Intro=Your quest will take you to the far reaches of the Koprulu sector, from the fiery hell of New Folsom to the verdant plains of Agria, and beyond.
+UI/Database/WorldsDescription=Visit various worlds in Koprulu Sector.
+UI/HomePage/WelcomeNew=Start your journey here!
+UI/HomePageHeadlineContent=Greetings, and welcome to the StarCraft II: Wings of Liberty beta test! Feel free to play the StarCraft II beta online at any time, and be sure to give all available game modes a try.</n></n>We really want to hear your feedback, so please click the "Leave Feedback" button on the right to go to the beta forums, where you can post questions, comments, feedback, or suggestions on StarCraft II: Wings of Liberty or the new Battle.net.</n></n>If you encounter any technical difficulties with the game, please visit the technical support forum or click the "Support Website" button on the right.</n></n>Thank you for participating in this test!
+UI/MainPage/LastOnlineTime=Last Online: %DateTimeWeekday%, %DateTimeMonth% %DateTimeDay% %DateTimeYear%, %DateTimeHour%:%DateTimeMinute%
+UI/MapVeto/Description=When searching for matches, matchmaking will only include maps that were voted against if no other matches were found.
+UI/MapVeto/Head=SET MAP PREFERENCES
+UI/MapVeto/Map=Map
+UI/MapVeto/MapWinRate=Map Win Rate
+UI/MatchmakingLeaguePanel/Bronze=Bronze
+UI/MatchmakingLeaguePanel/Diamond=Diamond
+UI/MatchmakingLeaguePanel/Gold=Gold
+UI/MatchmakingLeaguePanel/GrandMaster=Grandmaster
+UI/MatchmakingLeaguePanel/Master=Master
+UI/MatchmakingLeaguePanel/Placement=Placement League
+UI/MatchmakingLeaguePanel/Platinum=Platinum
+UI/MatchmakingLeaguePanel/Silver=Silver
+UI/Month/April=April
+UI/Month/August=August
+UI/Month/December=December
+UI/Month/February=February
+UI/Month/January=January
+UI/Month/July=July
+UI/Month/June=June
+UI/Month/March=March
+UI/Month/May=May
+UI/Month/November=November
+UI/Month/October=October
+UI/Month/September=September
+UI/Multiplayer/DivisionRank=Division Rank
+UI/Profile/AchievementDisabled=Achievements is not available.
+UI/Profile/Category0TabLabel=Summary
+UI/Profile/Category1TabLabel=Achievements
+UI/Profile/Category2TabLabel=Statistics
+UI/Profile/Category3TabLabel=Match History
+UI/Profile/Category4TabLabel=Portraits
+UI/Profile/Category5TabLabel=Ladders
+UI/SearchPanel/1v1Ranked=1v1 Ranked
+UI/SearchPanel/Cancel=Cancel
+UI/SearchPanel/Countdown0=Game Starting in 0 seconds
+UI/SearchPanel/Countdown1=Game Starting in 1 seconds
+UI/SearchPanel/Countdown2=Game Starting in 2 seconds
+UI/SearchPanel/Countdown3=Game Starting in 3 seconds
+UI/SearchPanel/CreatingLobby=Creating Lobby
+UI/SearchPanel/Estimating=Estimating Time
+UI/SearchPanel/GameStarting=Game Starting
+UI/SearchPanel/PlayerFound=Player Found!
+UI/SearchPanel/SearchingForOpponent=Searching For Opponent
+UI/SearchPanel/Streaming=Steaming Game Data
+UI/SearchPanel/Waitingforplayer=Waiting For Player
+UI/Weekday/Friday=Friday
+UI/Weekday/Monday=Monday
+UI/Weekday/Saturday=Saturday
+UI/Weekday/Sunday=Sunday
+UI/Weekday/Thursday=Thursday
+UI/Weekday/Tuesday=Tuesday
+UI/Weekday/Wednesday=Wednesday
+UserData/LibertyArmaments/Marauder_UnitIntro=Heavy assault infantry.
+UserData/LibertyArmaments/Marauder_UnitName=<d stringref="Unit,Marauder,Name"/>
+UserData/LibertyArmaments/Marine_UnitIntro=<d stringref="Unit,Marine,Name"/>
+UserData/LibertyArmaments/Marine_UnitName=General purposed Infantry.
+UserData/LibertyArmaments/Medic_UnitIntro=Medic PH
+UserData/LibertyArmaments/Medic_UnitName=<d stringref="Unit,Medic,Name"/>
+UserData/LibertyArmaments/Reaper_UnitIntro=Reaper PH
+UserData/LibertyArmaments/Reaper_UnitName=<d stringref="Unit,Reaper,Name"/>
+UserData/LibertyArmaments/SCV_UnitIntro=Basic Worker Unit.
+UserData/LibertyArmaments/SCV_UnitName=<d stringref="Unit,SCV,Name"/>
+UserData/LibertyArmaments/[Default]_UnitName=<d stringref="Unit,UNITNAME,Name"/>
+UserData/LibertyArmamentsProtoss/Adept_UnitIntro=Adept PH
+UserData/LibertyArmamentsProtoss/Adept_UnitName=<d stringref="Unit,Adept,Name"/>
+UserData/LibertyArmamentsProtoss/Dark Templar_UnitIntro=Dark Templar
+UserData/LibertyArmamentsProtoss/Dark Templar_UnitName=<d stringref="Unit,DarkTemplar,Name"/>
+UserData/LibertyArmamentsProtoss/Dragoon_UnitIntro=Dragoon
+UserData/LibertyArmamentsProtoss/Dragoon_UnitName=<d stringref="Unit,Dragoon,Name"/>
+UserData/LibertyArmamentsProtoss/High Templar_UnitIntro=High Templar
+UserData/LibertyArmamentsProtoss/High Templar_UnitName=<d stringref="Unit,HighTemplar,Name"/>
+UserData/LibertyArmamentsProtoss/Probe_UnitIntro=Probe
+UserData/LibertyArmamentsProtoss/Probe_UnitName=<d stringref="Unit,Probe,Name"/>
+UserData/LibertyArmamentsProtoss/Sentry_UnitIntro=Sentry
+UserData/LibertyArmamentsProtoss/Sentry_UnitName=<d stringref="Unit,Sentry,Name"/>
+UserData/LibertyArmamentsProtoss/Stalker_UnitIntro=Stalker PH
+UserData/LibertyArmamentsProtoss/Stalker_UnitName=<d stringref="Unit,Stalker,Name"/>
+UserData/LibertyArmamentsProtoss/Zealot_UnitIntro=Zealot PH
+UserData/LibertyArmamentsProtoss/Zealot_UnitName=<d stringref="Unit,Zealot,Name"/>
+UserData/LibertyArmamentsProtoss/[Default]_UnitName=<d stringref="Unit,UNITNAME,Name"/>
+UserData/LibertyArmamentsTerran/Cyclone_UnitIntro=Cyclone PH
+UserData/LibertyArmamentsTerran/Cyclone_UnitName=<d stringref="Unit,Cyclone,Name"/>
+UserData/LibertyArmamentsTerran/Firebat_UnitIntro=Firebat PH
+UserData/LibertyArmamentsTerran/Firebat_UnitName=<d stringref="Unit,Firebat,Name"/>
+UserData/LibertyArmamentsTerran/Ghost_UnitIntro=Ghost PH
+UserData/LibertyArmamentsTerran/Ghost_UnitName=<d stringref="Unit,Ghost,Name"/>
+UserData/LibertyArmamentsTerran/HERC_UnitIntro=HERC PH
+UserData/LibertyArmamentsTerran/HERC_UnitName=<d stringref="Unit,HERC,Name"/>
+UserData/LibertyArmamentsTerran/Hellbat_UnitIntro=Hellbat PH
+UserData/LibertyArmamentsTerran/Hellbat_UnitName=<d stringref="Unit,HellionTank,Name"/>
+UserData/LibertyArmamentsTerran/Hellion_UnitIntro=Hellion PH
+UserData/LibertyArmamentsTerran/Hellion_UnitName=<d stringref="Unit,Hellion,Name"/>
+UserData/LibertyArmamentsTerran/Marauder_UnitIntro=Heavy assault infantry.
+UserData/LibertyArmamentsTerran/Marauder_UnitName=<d stringref="Unit,Marauder,Name"/>
+UserData/LibertyArmamentsTerran/Marine_UnitIntro=General purposed Infantry.
+UserData/LibertyArmamentsTerran/Marine_UnitName=<d stringref="Unit,Marine,Name"/>
+UserData/LibertyArmamentsTerran/Medic_UnitIntro=Medic PH
+UserData/LibertyArmamentsTerran/Medic_UnitName=<d stringref="Unit,Medic,Name"/>
+UserData/LibertyArmamentsTerran/Reaper_UnitIntro=Reaper PH
+UserData/LibertyArmamentsTerran/Reaper_UnitName=<d stringref="Unit,Reaper,Name"/>
+UserData/LibertyArmamentsTerran/SCV_UnitIntro=Basic Worker Unit.
+UserData/LibertyArmamentsTerran/SCV_UnitName=<d stringref="Unit,SCV,Name"/>
+UserData/LibertyArmamentsTerran/Spider Mine_UnitIntro=Spider Mine PH
+UserData/LibertyArmamentsTerran/Spider Mine_UnitName=<d stringref="Unit,SpiderMine,Name"/>
+UserData/LibertyArmamentsTerran/Vulture_UnitIntro=Vulture PH
+UserData/LibertyArmamentsTerran/Vulture_UnitName=<d stringref="Unit,Vulture,Name"/>
+UserData/LibertyArmamentsTerran/[Default]_UnitName=<d stringref="Unit,UNITNAME,Name"/>
+UserData/LibertyCharacters/Jim Raynor_Content=Jim Raynor was a Confederate marshal on Mar Sara at the time of the first zerg incursions on that world. Despite bravely fighting the alien aggressors and saving many lives, he was arrested by Confederate forces on the pretext of destroying Confederate property at Backwater Station. When he was subsequently liberated by Arcturus Mengsk's Sons of Korhal, an anti-Confederate revolutionary group, Raynor chose to fight alongside them.
+UserData/LibertyCharacters/Jim Raynor_Content_001=Placeholder
+UserData/LibertyCharacters/Jim Raynor_Intro=Jim Raynor is the leader of Raynor's Raiders, a rebel group opposed to the oppressive Terran Dominion. Years of struggling against the regime and the restless ghosts of his past have taken their toll on Raynor, and of late he seems to be losing faith in his ideals.
+UserData/LibertyCharacters/Jim Raynor_Portrait Content=Jim Raynor was a Confederate marshal on Mar Sara at the time of the first zerg incursions on that world. Despite bravely fighting the alien aggressors and saving many lives, he was arrested by Confederate forces on the pretext of destroying Confederate property at Backwater Station. When he was subsequently liberated by Arcturus Mengsk's Sons of Korhal, an anti-Confederate revolutionary group, Raynor chose to fight alongside them.
+UserData/LibertyCharacters/Jim Raynor_PortraitContent=Jim Raynor was a Confederate marshal on Mar Sara at the time of the first zerg incursions on that world. Despite bravely fighting the alien aggressors and saving many lives, he was arrested by Confederate forces on the pretext of destroying Confederate property at Backwater Station. When he was subsequently liberated by Arcturus Mengsk's Sons of Korhal, an anti-Confederate revolutionary group, Raynor chose to fight alongside them.
+UserData/LibertyCharacters/Jim Raynor_Select Intro=Jim Raynor is the leader of Raynor's Raiders, a rebel group opposed to the oppressive Terran Dominion. Years of struggling against the regime and the restless ghosts of his past have taken their toll on Raynor, and of late he seems to be losing faith in his ideals.
+UserData/LibertyCharacters/Jim Raynor_Title=Jim Raynor
+UserData/LibertyCharacters/Kerrigan_Content=No single human being has been more inseparably tied to the twisted destinies of the terran, protoss, and zerg races than Sarah Kerrigan. Potent psionic abilities, unmatched courage, sharp tactical instincts, and lethal training in both melee combat and ballistic weaponry led to Kerrigan's quick rise through the ranks of the Confederate ghost program.
+UserData/LibertyCharacters/Kerrigan_Content_001=Dark forces combined to bring her under the sway of the zerg Overmind, but the same courage and tenacity that she had shown as a ghost, and later as a rebel against the Confederacy, brought about her dominance of the alien sentient. Now she holds the reins of the Swarm and commands an innumerable army of monstrous creatures poised to sweep mankind from the Koprulu sector.<n/><n/><n/>Sarah Louise Kerrigan discovered the strength of her latent psionic gift as a young girl. An innocent flash of childish anger at her parents resulted in massive cerebral hemorrhaging and a horrific death for her mother. Her father would only repeat one thing over and over again in the ensuing years: "I saw her head come apart." This gruesome event alerted the Terran Confederacy to her powers, and she quickly became the focus of the fledgling ghost program. Because she had reached unheard-of scores on psi-evaluation tests, her abilities elicited a complete readjustment of the scoring system so that she could be properly measured. The remnants of her humanity were stripped from her, and Kerrigan was designated Ghost Number 24601.<n/><n/><n/>Following her emergence from the ghost program, she became an unstoppable assassin for the corrupt Confederate government. It was her assassination of the independent senator Angus Mengsk that brought her to the attention of his ambitious son, Arcturus. At first wishing to extract revenge from Kerrigan for his father's murder, Arcturus soon realized that she was much more useful as a weapon against the Confederacy. After rescuing her from a clandestine experimental facility, he removed her neural inhibitor and used her restored memories to build righteous anger against the government that had abused her. Kerrigan and Mengsk became allies.<n/><n/><n/>She was running a mission on Antiga Prime when she first came across one-time Confederate marshal Jim Raynor, a new recruit to the Sons of Korhal. He disapproved of her lethal dealings with the Confederacy, but the conflict between the two soon grew into mutual respect, admiration, and even... something more. Kerrigan and Raynor ran several secret missions together before Mengsk's revolutionary movement brought them to Tarsonis. Even Kerrigan's jaded sensibilities were shocked when she learned what Arcturus had planned for the Confederate capital world: the placement of psi emitters to lure the zerg to one of the most densely populated planets in the sector. It would result in the death of almost every living thing on Tarsonis. Voicing her opposition, she nonetheless set about loyally fulfilling her mission to protect the hive clusters from a mysterious new alien enemy, the protoss. Mengsk would take advantage of that loyalty, abandoning her to die on Tarsonis when the mission was complete. He couldn't run the risk of having a powerful weapon like Kerrigan running loose in the shadow of his new government, and he couldn't resist the chance to claim some vengeance long overdue. This betrayal enraged Raynor; he left the revolution, swearing revenge.<n/><n/><n/>Little did Arcturus Mengsk suspect that he had just succeeded in arming the zerg against him.<n/><n/><n/>The zerg Overmind sensed Kerrigan's formidable psionic powers and desired to adapt this new weapon for the Swarm. Bringing all of the evolutionary strength of its genetic skill to bear upon the one-time ghost, the Overmind transformed Sarah Kerrigan into an unstoppable combination of psychic ability and biological deadliness: the Queen of Blades was born.<n/><n/><n/>Not wanting to hamper Kerrigan's intellectual and strategic brilliance, the Overmind left her a degree of individual will that differed from its cerebrates. It was this freedom that allowed her ambitions to rise, and before long, the Queen of Blades conquered her cerebrate kin and took charge of the Swarm when the Overmind was slain.<n/><n/><n/>Now Kerrigan moves the zerg toward an unknown future. Ancient prophecies foretold her coming. The sense and meaning behind these prophecies are vague, but make no mistake: countless billions of lives are bound to the destiny of Sarah Kerrigan.
+UserData/LibertyCharacters/Kerrigan_Intro=Ex-Confederate ghost operative Sarah Kerrigan underwent a dramatic transformation after she was betrayed by Arcturus Mengsk and captured by the zerg. Through ruthlessness and cunning, she has emerged as the undisputed ruler of the Swarm.
+UserData/LibertyCharacters/Kerrigan_Select Intro=Ex-Confederate ghost operative Sarah Kerrigan underwent a dramatic transformation after she was betrayed by Arcturus Mengsk and captured by the zerg. Through ruthlessness and cunning, she has emerged as the undisputed ruler of the Swarm.
+UserData/LibertyCharacters/Kerrigan_Title=Sarah Kerrigan
+UserData/LibertyCharacters/Matt Horner_Content=The second son of a minor merchant on Tyrador IX, Matt Horner grew up longing for something more interesting than his boring, safe life. He found that something in the tales of a visiting trader, who spoke of an evil empire and the men and women brave enough to plot its downfall. The trader was a member of the Sons of Korhal and was actively recruiting new members. Matt proved to be a perfect target: he was young, smart, idealistic, and bored.
+UserData/LibertyCharacters/Matt Horner_Content_001=The Sons of Korhal accepted Matt as a member and encouraged him to go through military training with the Confederate fleet, where he excelled as a pilot. After graduating with honors, he deserted the Confederacy and joined the Sons of Korhal full time. By the time Mar Sara fell, Matt was first officer on the Cormorant, a merchantman that had been converted for blockade running.<n/><n/><n/>The Cormorant enjoyed a lot of success dodging Confederate patrols as it transported supplies and troops between star systems for the Sons of Korhal, earning Matt a reputation as a clever and dependable second in command. At Mar Sara the Cormorant was pulled in to assist in the evacuation of the colony after it was abandoned by the Confederacy. Matt was assigned to work with Mengsk's newest recruit, Jim Raynor, and quickly grew to admire the former marshal's bravery and loyalty.<n/><n/><n/>Matt had never approved of torture or murdering innocents; indeed, his principles were what had brought him to the Sons of Korhal in the first place. He was disgusted when he learned that Mengsk had deliberately unleashed the zerg against the population of Tarsonis. To him the revolution begun by the Sons of Korhal had only replaced the autocratic Confederacy with the tyrannical Mengsk, and there was more work to be done. He was one of the first to join Raynor when the former marshal deserted Mengsk for good.<n/><n/><n/>When Raynor's Raiders seized Mengsk's flagship, the Hyperion, in battle at the Dylarian shipyards, Matt was the logical choice to run the ship. He rose to become its acknowledged captain and take control of the Raiders' small fleet and many of the military aspects of Raynor's campaigns over the years that followed. He still firmly believes in making the universe a better place and is fiercely loyal to the Raiders in general and Raynor in particular. He is only a fair combatant but is an excellent ship pilot and a decent starship tactician.<n/><n/><n/>Keeping the ideals of a revolution against the Terran Dominion alive has been a hard road: Mengsk is a master propagandist and seemingly holds all the cards. Over the years Matt has become hardened by his experiences, but his ideals and resolve remain undimmed. Matt still believes in Raynor and in the revolution itself even though some of Raynor's doubts are spreading to his crew. Matt has done a lot to keep things going over the years, always having faith that Raynor's innate heroism will resurface and one day lead the rebels to victory.<n/><n/>	
+UserData/LibertyCharacters/Matt Horner_Intro=The second son of a minor merchant on Tyrador IX, Matt Horner grew up longing for something more interesting than his boring, safe life.
+UserData/LibertyCharacters/Matt Horner_Portrait Content=The second son of a minor merchant on Tyrador IX, Matt Horner grew up longing for something more interesting than his boring, safe life. He found that something in the tales of a visiting trader, who spoke of an evil empire and the men and women brave enough to plot its downfall. The trader was a member of the Sons of Korhal and was actively recruiting new members. Matt proved to be a perfect target: he was young, smart, idealistic, and bored.
+UserData/LibertyCharacters/Matt Horner_Select Intro=The second son of a minor merchant on Tyrador IX, Matt Horner grew up longing for something more interesting than his boring, safe life.
+UserData/LibertyCharacters/Matt Horner_Title=Matt Horner
+UserData/LibertyCharacters/[Default]_Content=Content Intro next to Portrait
+UserData/LibertyCharacters/[Default]_Content_001=Content below portrait
+UserData/LibertyCharacters/[Default]_Subtitle=Cast of Characters
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Author=Created by Blizzard Entertainment
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Description=There are three paths to the enemy. Controlling the side paths will grant access to additional resources. Controlling the center will give access to a shorter attack distance.
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Name=Blistering Sands LE
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Size=Size: 138x110
+UserData/LibertyLadderMaps/Blistering Sands_Map Author=Blizzard Entertainment
+UserData/LibertyLadderMaps/Blistering Sands_Map Description=There are three paths to the enemy. Controlling the side paths will grant access to additional resources. Controlling the center will give access to a shorter attack distance.
+UserData/LibertyLadderMaps/Blistering Sands_Map Name=Blistering Sands
+UserData/LibertyLadderMaps/Blistering Sands_Map Size=138x110
+UserData/LibertyLadderMaps/Desert Oasis LE_Map Description=This large map makes early attacks more difficult. Watch Towers observe both the long ground and shorter air paths. Islands provide a hidden way to gain additional resources
+UserData/LibertyLadderMaps/Desert Oasis LE_Map Name=Desert Oasis LE
+UserData/LibertyLadderMaps/Desert Oasis LE_Map Size=Size: 140x140
+UserData/LibertyLadderMaps/Kulas Ravine LE_Map Description=Destroy rocks to gain access to easily defended resources. Watch Towers overlook the central battlefield. Destroy rocks to open up paths on the top and bottom of the map.
+UserData/LibertyLadderMaps/Kulas Ravine LE_Map Name=Kulas Ravine LE
+UserData/LibertyLadderMaps/Kulas Ravine LE_Map Size=Size: 140x136
+UserData/LibertyLadderMaps/Lost Temple LE_Map Description=Your base is easy to defend with easily defended additional resources. Watch Towers overlook the central battlefield. Islands contain additional resources.
+UserData/LibertyLadderMaps/Lost Temple LE_Map Name=Lost Temple LE
+UserData/LibertyLadderMaps/Lost Temple LE_Map Size=Size: 132x134
+UserData/LibertyLadderMaps/Metalopolis LE_Map Description=Your base is easily defended but nearby resources are harder to protect. Watch Towers observe the main paths across the map. Additional resources are challenging to hold in the middle of the map.
+UserData/LibertyLadderMaps/Metalopolis LE_Map Name=Metalopolis LE
+UserData/LibertyLadderMaps/Metalopolis LE_Map Size=Size: 140x140
+UserData/LibertyLadderMaps/Scrap Station LE_Map Description=Guard your half of the station from enemy attack. Rocks protect the main path to the enemy, more distant paths are open. The enemy is close by air.
+UserData/LibertyLadderMaps/Scrap Station LE_Map Name=Scrap Station LE
+UserData/LibertyLadderMaps/Scrap Station LE_Map Size=Size: 160x154
+UserData/LibertyLadderMaps/Steppes of War LE_Map Description=There is a straight path to attack your enemy. Side paths offer additional resources. Rocks offer access to surprise attack routes.
+UserData/LibertyLadderMaps/Steppes of War LE_Map Name=Steppes of War LE
+UserData/LibertyLadderMaps/Steppes of War LE_Map Size=Size: 124x124
+UserData/LibertyLadderMaps/[Default]_Map Author=Created by Blizzard Entertainment
+UserData/LibertyLadderMaps/[Default]_Map Size=Size: 
+UserData/LibertyNews/News1_Content=StarCraft 2 Classic is now online for tests. Please be aware that many unintended bugs could occur during the gameplay. If you encountered any bugs or problems, please contact me via methods below
+UserData/LibertyNews/News1_Time=July 17 2025
+UserData/LibertyNews/News1_Topic=SC2 Classic is Online!
+UserData/LibertyNews/News2_Content=News2
+UserData/LibertyNews/News2_Time=News2
+UserData/LibertyNews/News2_Topic=News2
+UserData/LibertyNews/News3_Content=News3
+UserData/LibertyNews/News3_Time=News3
+UserData/LibertyNews/News3_Topic=News3
+UserData/LibertyPatchNotes/Pacth1_Content=All statistics of units in game are back to Wings of Liberty 1.0.0! Enjoy your nostalgia.<n/>Attention: F2 hotkey is still available. Whether to revert such QoL changes is still under consideration.
+UserData/LibertyPatchNotes/Pacth1_Time=17 July 2025
+UserData/LibertyPatchNotes/Pacth1_Topic=Balance Update #1
+UserData/LibertyPatchNotes/Patch2_Content=Patch2
+UserData/LibertyPatchNotes/Patch2_Time=25/02/2025
+UserData/LibertyPatchNotes/Patch2_Topic=Patch2
+UserData/LibertyPatchNotes/Patch3_Content=Patch 3
+UserData/LibertyPatchNotes/Patch3_Time=Patch 3
+UserData/LibertyPlanets/Aiur_Allegiance=<s val="Coop_DownloadPanelTitle">Allegiance:</s> <s val="PlanetInfoDescription">Swarm</s>
+UserData/LibertyPlanets/Aiur_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">Axial Tilt/Climate:</s> <s val="PlanetInfoDescription">18.50 degrees; +/- 30⁰ Centigrade, high humidity</s>
+UserData/LibertyPlanets/Aiur_Content=Aiur witnessed the ebb and flow of protoss history, from the psionic race's primitive origins to its accelerated evolution at the hands of the mysterious xel'naga. Eventually, due to growing antagonism among the protoss that led to the loss of their primal psychic link, the xel'naga left Aiur. The Departure, as this event was later known, caused protoss society to devolve into the most violent civil war ever recorded in galactic history: the Aeon of Strife. This conflict raged for generations, and during this period Aiur's greater landmasses were devastated, and many of its lesser life-forms were pushed to the brink of extinction.
+UserData/LibertyPlanets/Aiur_Content_001=Although the xel'naga were gone, evidence of their presence remained on Aiur in the form of vast subterranean caverns and monolithic khaydarin crystals, some of which are present to this day. The eventual discovery of these strange xel'naga relics played a crucial role in ending the protoss' brutal civil war. According to protoss legend, a mystic by the name of Khas had unearthed a khaydarin artifact, and through it he rediscovered the communal psionic bond that his race had lost prior to the Aeon of Strife.
+UserData/LibertyPlanets/Aiur_Content_002=Armed with this knowledge, Khas revitalized protoss society through the teaching of the Khala, a new theory that called upon the protoss to forgo their old feuds and reunite. As the protoss gradually embraced their ancient psychic link, they were flooded with the thoughts, emotions, and experiences felt by members of their entire race, thus tempering the hate that had fueled the Aeon of Strife.
+UserData/LibertyPlanets/Aiur_Content_003=In the centuries that followed, a golden age dawned on Aiur. Its war-torn continents were healed; its native species flourished; and numerous cities and temples were erected across its surface. The protoss population swelled to billions, and Aiur became the hub of an interstellar empire.
+UserData/LibertyPlanets/Aiur_Content_004=This period of stunning growth ended with the arrival of the Swarm. Intent on assimilating the protoss race, the rapidly mutating zerg eventually launched a full-scale invasion of Aiur. Led by a supreme sentience known as the Overmind, countless zerg overran the planet's brave defenders and carved swaths of destruction across Aiur's continents.
+UserData/LibertyPlanets/Aiur_Content_005=In a desperate act to save his people, the valiant former executor Tassadar made the ultimate sacrifice and set his ship, the Gantrithor, on a collision course with the Overmind. Although the resulting explosion annihilated the monstrous zerg entity, Tassadar's heroic act failed to drive the rampaging zerg from the planet. Aiur was lost: the embattled remnants of protoss society were forced to abandon their revered homeworld. These refugees found sanctuary on the distant planet of Shakuras, homeworld to the dark templar, a group of rogue protoss who had long ago been exiled from Aiur for shunning the Khala.
+UserData/LibertyPlanets/Aiur_Content_006=Aiur has since come under the control of the Swarm's new leader, the Queen of Blades. Some areas of the planet were left untouched by the invasion, but much of Aiur is now a zerg breeding ground littered with ash, broken war machines, and the remains of the dead. Scattered groups of protoss are rumored to exist on the planet, but their true numbers are unknown. The fate of Aiur's other life-forms is also a mystery, and a small number of protoss speculate that some of these species have been assimilated by the zerg and mutated into killing machines to serve the Swarm.
+UserData/LibertyPlanets/Aiur_Content_007=For all of Aiur's long and rich history, the planet is now commonly seen as a stark warning of the Swarm's destructive power. Although the protoss once considered themselves the most advanced civilization in the galaxy, Aiur's tragic fate has taught them a valuable lesson: they must be willing to adopt new tactics and allies if they hope to survive the chaotic era that has descended on the Koprulu sector.
+UserData/LibertyPlanets/Aiur_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">Diameter/Gravity:</s> <s val="PlanetInfoDescription">13,273 km; 0.98 standard</s>
+UserData/LibertyPlanets/Aiur_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">Dominant Life Forms:</s> <s val="PlanetInfoDescription">Zerg</s>
+UserData/LibertyPlanets/Aiur_Dominant Terrain=<s val="Coop_DownloadPanelTitle">Dominant Terrain:</s> <s val="PlanetInfoDescription">Jungle/wasteland</s>
+UserData/LibertyPlanets/Aiur_Exports=<s val="Coop_DownloadPanelTitle">Exports:</s> <s val="PlanetInfoDescription">None</s>
+UserData/LibertyPlanets/Aiur_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">Geography/Major Settlements:</s> <s val="PlanetInfoDescription">5 major continents, 4 oceans, 2,000 lakes, 12 mountain chains (5 volcanic); estimated 38 protoss temples (destroyed), 5 major cities (destroyed), 2,000 minor settlements (destroyed), estimated 65 primary zerg hive clusters, estimated 289 secondary zerg hive clusters, estimated 600 tertiary zerg hive clusters</s>
+UserData/LibertyPlanets/Aiur_Imports=<s val="Coop_DownloadPanelTitle">Imports:</s> <s val="PlanetInfoDescription">None</s>
+UserData/LibertyPlanets/Aiur_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">Indigenous Life Forms:</s> <s val="PlanetInfoDescription">(post--zerg invasion, it is unknown how many of these life-forms have survived) Bengalaas, kal-taar, kwah-kai, lombad, mai-lur, omhara, protoss</s>
+UserData/LibertyPlanets/Aiur_Introduction=Before the zerg Swarm invaded it, Aiur was a verdant world of pristine oceans, lush jungles, and gleaming cities. Its moderate greenhouse-gas levels and low orbital eccentricity allowed the planet to develop a climate conducive to life. Over the eons, Aiur's humid rain forests teemed with a variety of species, but by far the planet's most advanced native life-forms were the protoss.
+UserData/LibertyPlanets/Aiur_Moon=<s val="Coop_DownloadPanelTitle">Moon:</s> <s val="PlanetInfoDescription">1 -- Saalok (white, moderate sized, >3,500 km dia)</s>
+UserData/LibertyPlanets/Aiur_Planet=Aiur
+UserData/LibertyPlanets/Aiur_Population=<s val="Coop_DownloadPanelTitle">Population:</s> <s val="PlanetInfoDescription">Est. 5,000,000,000+ zerg, unknown pockets of protoss survivors</s>
+UserData/LibertyPlanets/Aiur_System=Protoss Home World
+UserData/LibertyPlanets/Korhal IV_Allegiance=<s val="Coop_DownloadPanelTitle">Allegiance:</s> <s val="PlanetInfoDescription">Terran Dominion</s>
+UserData/LibertyPlanets/Korhal IV_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">Axial Tilt/Climate:</s> <s val="PlanetInfoDescription">6.2 degrees; +/- 25⁰ Centigrade, low humidity</s>
+UserData/LibertyPlanets/Korhal IV_Content=Throne world of the Terran Dominion, Korhal IV is an irradiated testament to mankind's war-torn history in the Koprulu sector. The fourth world in the Korhal system, the planet (often referred to simply as "Korhal") was originally lush and temperate, and it was colonized by Tarsonian settlers in the early expansion years. Soon Korhal became a vital member of the thirteen Confederate core worlds, gaining recognition for its advanced science and research facilities and contributing to many key military and technological advances. However, as with all of the core worlds, Korhal IV remained a vassal to the Terran Confederacy and the corrupt Old Families of Tarsonis. Over time, tensions rose on Korhal IV, and agitators called for outright secession from the Confederacy.
+UserData/LibertyPlanets/Korhal IV_Content_001=A dynamic and respected Korhalian senator, Angus Mengsk, became the voice of this movement. His efforts culminated in a senate vote to declare war on the Confederacy if Korhal's demands for greater autonomy were not satisfied. The Confederacy responded by sending ghosts -- psionically enhanced assassins -- to kill Senator Mengsk and his family, hoping to stifle the secession by silencing its greatest and most vocal advocate. The ghosts were lethally effective, slaying every member of the Mengsk family on Korhal IV.
+UserData/LibertyPlanets/Korhal IV_Content_002=The senator's only son, Arcturus, was off planet at the time. Driven by his anger and grief over the brutal murder of his family, Arcturus Mengsk became a central figure in the resistance against the Confederacy. He led a devastatingly successful insurgent campaign that cost the Old Families of Tarsonis billions. The Confederacy chose a stringent response: a nuclear bombardment of Korhal IV that slaughtered millions and transformed the verdant planet into a radioactive wasteland of black glass.
+UserData/LibertyPlanets/Korhal IV_Content_003=Arcturus Mengsk was on the planet Umoja during the attack, making plans with the separatist factions he had been able to contact. He witnessed the destruction of his home planet from the Spy Deck in the Umojan Protectorate. His fury and determination only grew, and he renamed his resistance movement the Sons of Korhal. Public outrage over the nuclear holocaust of Korhal IV brought an endless stream of support and volunteers. Taking advantage of the military's focus on the zerg invasion, Mengsk overthrew the Terran Confederacy to become emperor of the new Terran Dominion. One of his first decrees was to begin reconstruction of Korhal IV, electing to make it the executive seat of his fledgling government.
+UserData/LibertyPlanets/Korhal IV_Content_004=Vast fortunes have been lavished on the cleanup and rebuilding of Korhal IV, although portions of the irradiated desert have been left untouched in honor of those who died. The capital city of Augustgrad -- named in honor of Arcturus's grandfather Augustus -- is crowned by Mengsk's own imperial palace.
+UserData/LibertyPlanets/Korhal IV_Content_005=Korhal IV was subject to a brief occupation during the incursion of the United Earth Directorate, but the planet was recaptured by an alliance of terran and protoss forces assisted by the zerg Queen of Blades -- all united by their enmity to the UED. Korhal IV's defenses have been massively increased since Arcturus Mengsk retook the throne, and he's turned Korhal into the most heavily fortified planet in the Koprulu sector.
+UserData/LibertyPlanets/Korhal IV_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">Diameter/Gravity:</s> <s val="PlanetInfoDescription">12,248 km; 0.98 standard</s>
+UserData/LibertyPlanets/Korhal IV_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">Dominant Life Forms:</s> <s val="PlanetInfoDescription">Terran -- Terran Dominion</s>
+UserData/LibertyPlanets/Korhal IV_Dominant Terrain=<s val="Coop_DownloadPanelTitle">Dominant Terrain:</s> <s val="PlanetInfoDescription">Terraformed urban megalopolis/irradiated desert/wasteland</s>
+UserData/LibertyPlanets/Korhal IV_Exports=<s val="Coop_DownloadPanelTitle">Exports:</s> <s val="PlanetInfoDescription">High-technology goods, military hardware, engineering parts, media, entertainment</s>
+UserData/LibertyPlanets/Korhal IV_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">Geography/Major Settlements:</s> <s val="PlanetInfoDescription">6 continents, 2 major oceans, 72 irradiated areas; 8 major conurbations, 5,592 residential districts, 1,012 industrial zones</s>
+UserData/LibertyPlanets/Korhal IV_Imports=<s val="Coop_DownloadPanelTitle">Imports:</s> <s val="PlanetInfoDescription">Minerals, vespene gas, food, live animals, luxury goods</s>
+UserData/LibertyPlanets/Korhal IV_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">Indigenous Life Forms:</s> <s val="PlanetInfoDescription">Scantid, glider hawk (introduced), bengalaas (introduced), rhynadon (introduced), urchin lizard (introduced), milot (introduced), shale dog (introduced)</s>
+UserData/LibertyPlanets/Korhal IV_Introduction=Throne world of the Terran Dominion, Korhal IV is an irradiated testament to mankind's war-torn history in the Koprulu sector. 
+UserData/LibertyPlanets/Korhal IV_Moon=<s val="Coop_DownloadPanelTitle">Moon:</s> <s val="PlanetInfoDescription">2 -- Ursa (brown, small sized, >1,100 km dia), Canis (brown, small sized, >900 km dia), within a narrow asteroid ring</s>
+UserData/LibertyPlanets/Korhal IV_Planet=Korhal IV
+UserData/LibertyPlanets/Korhal IV_Population=<s val="Coop_DownloadPanelTitle">Population:</s> <s val="PlanetInfoDescription">Est. 6,300,000,000+ terrans</s>
+UserData/LibertyPlanets/Korhal IV_System=Core World, Korhal System
+UserData/LibertyPlanets/Korhal_Allegiance=Terran Dominion
+UserData/LibertyPlanets/Korhal_Axial Tilt/Climate=6.2 degrees; +/- 25⁰ Centigrade, low humidity
+UserData/LibertyPlanets/Korhal_Content=A dynamic and respected Korhalian senator, Angus Mengsk, became the voice of this movement. His efforts culminated in a senate vote to declare war on the Confederacy if Korhal's demands for greater autonomy were not satisfied. The Confederacy responded by sending ghosts -- psionically enhanced assassins -- to kill Senator Mengsk and his family, hoping to stifle the secession by silencing its greatest and most vocal advocate. The ghosts were lethally effective, slaying every member of the Mengsk family on Korhal IV.
+UserData/LibertyPlanets/Korhal_Content_001=The senator's only son, Arcturus, was off planet at the time. Driven by his anger and grief over the brutal murder of his family, Arcturus Mengsk became a central figure in the resistance against the Confederacy. He led a devastatingly successful insurgent campaign that cost the Old Families of Tarsonis billions. The Confederacy chose a stringent response: a nuclear bombardment of Korhal IV that slaughtered millions and transformed the verdant planet into a radioactive wasteland of black glass.
+UserData/LibertyPlanets/Korhal_Content_002=Arcturus Mengsk was on the planet Umoja during the attack, making plans with the separatist factions he had been able to contact. He witnessed the destruction of his home planet from the Spy Deck in the Umojan Protectorate. His fury and determination only grew, and he renamed his resistance movement the Sons of Korhal. Public outrage over the nuclear holocaust of Korhal IV brought an endless stream of support and volunteers. Taking advantage of the military's focus on the zerg invasion, Mengsk overthrew the Terran Confederacy to become emperor of the new Terran Dominion. One of his first decrees was to begin reconstruction of Korhal IV, electing to make it the executive seat of his fledgling government.
+UserData/LibertyPlanets/Korhal_Content_003=Vast fortunes have been lavished on the cleanup and rebuilding of Korhal IV, although portions of the irradiated desert have been left untouched in honor of those who died. The capital city of Augustgrad -- named in honor of Arcturus's grandfather Augustus -- is crowned by Mengsk's own imperial palace.
+UserData/LibertyPlanets/Korhal_Content_004=Korhal IV was subject to a brief occupation during the incursion of the United Earth Directorate, but the planet was recaptured by an alliance of terran and protoss forces assisted by the zerg Queen of Blades -- all united by their enmity to the UED. Korhal IV's defenses have been massively increased since Arcturus Mengsk retook the throne, and he's turned Korhal into the most heavily fortified planet in the Koprulu sector.
+UserData/LibertyPlanets/Korhal_Diameter/Gravity=12,248 km; 0.98 standard
+UserData/LibertyPlanets/Korhal_Dominant Life Forms=Scantid, glider hawk (introduced), bengalaas (introduced), rhynadon (introduced), urchin lizard (introduced), milot (introduced), shale dog (introduced)
+UserData/LibertyPlanets/Korhal_Dominant Terrain=Terraformed urban megalopolis/irradiated desert/wasteland
+UserData/LibertyPlanets/Korhal_Exports=High-technology goods, military hardware, engineering parts, media, entertainment
+UserData/LibertyPlanets/Korhal_Geography/Major Settlements=6 continents, 2 major oceans, 72 irradiated areas; 8 major conurbations, 5,592 residential districts, 1,012 industrial zones
+UserData/LibertyPlanets/Korhal_Imports=Minerals, vespene gas, food, live animals, luxury goods
+UserData/LibertyPlanets/Korhal_Indigenous Life Forms=Scantid, glider hawk (introduced), bengalaas (introduced), rhynadon (introduced), urchin lizard (introduced), milot (introduced), shale dog (introduced)
+UserData/LibertyPlanets/Korhal_Introduction=Throne world of the Terran Dominion, Korhal IV is an irradiated testament to mankind's war-torn history in the Koprulu sector. The fourth world in the Korhal system, the planet (often referred to simply as "Korhal") was originally lush and temperate, and it was colonized by Tarsonian settlers in the early expansion years. Soon Korhal became a vital member of the thirteen Confederate core worlds, gaining recognition for its advanced science and research facilities and contributing to many key military and technological advances. However, as with all of the core worlds, Korhal IV remained a vassal to the Terran Confederacy and the corrupt Old Families of Tarsonis. Over time, tensions rose on Korhal IV, and agitators called for outright secession from the Confederacy.
+UserData/LibertyPlanets/Korhal_Moon=2 -- Ursa (brown, small sized, >1,100 km dia), Canis (brown, small sized, >900 km dia), within a narrow asteroid ring
+UserData/LibertyPlanets/Korhal_Planet=Korhal
+UserData/LibertyPlanets/Korhal_Population=Est. 6,300 million+ terrans
+UserData/LibertyPlanets/Korhal_System=Core World, Korhal System
+UserData/LibertyPlanets/Mar Sara_Allegiance=<s val="Coop_DownloadPanelTitle">Allegiance:</s> <s val="PlanetInfoDescription">Terran Dominion</s>
+UserData/LibertyPlanets/Mar Sara_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">Axial Tilt/Climate:</s> <s val="PlanetInfoDescription">13.5 degrees; +/- 34⁰ Centigrade, very low humidity</s>
+UserData/LibertyPlanets/Mar Sara_Content=Mar Sara was the eighth colony world settled by the old Terran Confederacy. Although the planet is considered a backwater, its mining industry was once seen as a key strategic asset. It was overrun by the zerg and later incinerated by the protoss. Intrepid terrans terraformed and re-colonized Mar Sara in 2502.<n/><n/>The Sara system was initially catalogued by freelance prospectors and colonized by an expedition from Tarsonis several years later. Mar Sara formed the eighth of the thirteen core colonies of the Terran Confederacy. The Sara system was unusual for having two habitable planets, but Mar Sara was always a backwater colony compared to the more prosperous Chau Sara.
+UserData/LibertyPlanets/Mar Sara_Content_001=Mar Sara was one of the first planets to be infested by the zerg when they appeared in terran space. It was also the first planet on which the Confederates fought the advancing Swarm to any significant extent, although most of the actual fighting was done by local militia forces.
+UserData/LibertyPlanets/Mar Sara_Content_002=Colonel Edmund Duke, commanding officer of the Confederate fleet in the system, subsequently arrested militia forces for fighting for their homes. These prisoners were later released by a rebel group called the Sons of Korhal. The rebels' leader was Arcturus Mengsk.
+UserData/LibertyPlanets/Mar Sara_Content_003=The Sons of Korhal helped evacuate Mar Sara after the Confederates abandoned it entirely. They also liberated secret information from a Confederacy research facility on Mar Sara called the Jacobs Installation. This information revealed that the Confederacy had known about the imminent arrival of the zerg and had been experimenting with captured specimens. It is believed the Confederacy deliberately sacrificed the planet in order to test a secret weapon that incited the zerg invasion.
+UserData/LibertyPlanets/Mar Sara_Content_004=To keep the infestation from spreading further, a protoss fleet under the command of Executor Tassadar incinerated Mar Sara from orbit, just as it had with Mar Sara's sister planet, Chau Sara.
+UserData/LibertyPlanets/Mar Sara_Content_005=After Mar Sara's incineration by the protoss, the Sara system seemed to have little left to offer the terran race. The subsequent collapse of the Confederacy left the system entirely abandoned. Nevertheless, prospectors from the Kel-Morian Combine found that minerals on Mar Sara had acquired unique properties due to the protoss bombardment. Shortly thereafter, the Kel-Morian Combine staked a claim to mining and salvage rights over the Sara system. Independent and indentured contractors soon began strip-mining both planets of their resources.
+UserData/LibertyPlanets/Mar Sara_Content_006=The Terran Dominion has recently shown a renewed interest in the Sara system and established several outposts there. The Kel-Morian Combine claims that these outposts have been established at the Combine's invitation due to security issues with piracy and mining camp revolts. There have also been reports of zerg sightings on the planet. It is believed that these organisms reinfested the desolate world some time after the protoss bombardment.
+UserData/LibertyPlanets/Mar Sara_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">Diameter/Gravity:</s> <s val="PlanetInfoDescription">9,265 km; 1.09 standard</s>
+UserData/LibertyPlanets/Mar Sara_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">Dominant Life Forms:</s> <s val="PlanetInfoDescription">Terran -- Kel-Morian Combine/Terran Dominion</s>
+UserData/LibertyPlanets/Mar Sara_Dominant Terrain=<s val="Coop_DownloadPanelTitle">Dominant Terrain:</s> <s val="PlanetInfoDescription">Wasteland/mountain/desert</s>
+UserData/LibertyPlanets/Mar Sara_Exports=<s val="Coop_DownloadPanelTitle">Exports:</s> <s val="PlanetInfoDescription">Refined minerals, unrefined ore, vespene gas, terrazine gas, scrap salvage</s>
+UserData/LibertyPlanets/Mar Sara_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">Geography/Major Settlements:</s> <s val="PlanetInfoDescription">18 small dust seas, 28 upland regions (17 volcanic); 12 major settlements (destroyed), 86 mining outposts, 12 refineries</s>
+UserData/LibertyPlanets/Mar Sara_Imports=<s val="Coop_DownloadPanelTitle">Imports:</s> <s val="PlanetInfoDescription">Mining equipment, personnel, food, water</s>
+UserData/LibertyPlanets/Mar Sara_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">Indigenous Life Forms:</s> <s val="PlanetInfoDescription">None/zerg infestation (minor)</s>
+UserData/LibertyPlanets/Mar Sara_Introduction=Overrun by the zerg and later incinerated by the protoss, the back water planet of Mar Sara was terraformed and re-colonized by intrepid terrans in 2502.
+UserData/LibertyPlanets/Mar Sara_Moon=<s val="Coop_DownloadPanelTitle">Moon:</s> <s val="PlanetInfoDescription">2 -- Pyramus, Thisby (gray, moderate sized, >2,000 km dia)</s>
+UserData/LibertyPlanets/Mar Sara_Planet=Mar Sara
+UserData/LibertyPlanets/Mar Sara_Population=<s val="Coop_DownloadPanelTitle">Population:</s> <s val="PlanetInfoDescription">80,000+ terrans; unknown zerg</s>
+UserData/LibertyPlanets/Mar Sara_System=Fringe world, Sara System
+UserData/LibertyPlanets/Tarsonis_Allegiance=Independent
+UserData/LibertyPlanets/Tarsonis_Axial Tilt/Climate=5.6 degrees; +/- 24⁰ Centigrade, low humidity
+UserData/LibertyPlanets/Tarsonis_Content=The technological bases of the colonies that were founded after the other ships had crash-landed on Moria and Umoja were always a step behind that of Tarsonis. (The fourth ship was lost with all hands when it had attempted to land.) When the colonies made contact with one another sixty years later, Tarsonis was the most advanced and prosperous among them.
+UserData/LibertyPlanets/Tarsonis_Content_001=All three colonies had spread to other worlds and developed their own self-supporting economies, and initially Tarsonis pushed for a conglomerated government. Faced with the likely pre-eminence of Tarsonis in such an arrangement, both Moria and Umoja steadfastly refused. The ruling families of Tarsonis responded by expanding their military and colonizing more aggressively, forming the Terran Confederacy and eventually clashing with the Morians in the Guild Wars. Following nearly four years of brutal warfare, the Confederates declared victory after "negotiating" peace with the Kel-Morian Combine. The outcome of these wars secured the Confederacy's position as the major power in the sector -- with Tarsonis as the central hub of its governance and economy. In theory each Confederate planet had its own senators, but in every meaningful way, the Confederacy was ruled from the bustling metropolis of Tarsonis City, the planetary capital of Tarsonis.
+UserData/LibertyPlanets/Tarsonis_Content_002=Tarsonis was a temperate planet, and the terrans had expanded quickly to establish cities and industry over much of its surface. At the height of the Confederacy's power, huge quantities of money and materials were shipped in from the colonies daily. The economic boom on the planet dwarfed that of any other terran world in the Koprulu sector, and Tarsonis's population grew exponentially. The dynastic ruling families of Tarsonis became more avaricious and corrupt as they built their personal fortunes and vied for more power. As the divide between rich and poor became ever wider, discontent and outright insurgency built up across the planets of the Confederacy. The ruling families responded with increasingly violent measures to keep the colonies in line, culminating in the nuclear decimation of Korhal IV when it attempted to secede from Confederate rule.
+UserData/LibertyPlanets/Tarsonis_Content_003=Outcry at the destruction of Korhal laid the seeds for the final overthrow of the Confederacy. Arcturus Mengsk formed the Sons of Korhal and rose from leading a terrorist organization to heading a full-blown interplanetary rebellion. When the zerg invasion began, the Confederacy was already struggling to survive; as the Swarm descended on Terran space, the Sons of Korhal seized the opportunity to deal the Confederacy a deathblow. Despite bitter fighting, Tarsonis was overrun and utterly devastated by the zerg. It is estimated that upwards of two billion people were killed. Shortly afterward, the zerg abandoned the planet for reasons unknown.
+UserData/LibertyPlanets/Tarsonis_Content_004=In the aftermath of the zerg invasion, the Sons of Korhal drew together the remnants of the Confederacy to form the Terran Dominion, ruled by Emperor Arcturus Mengsk. Refugees from Tarsonis have been absorbed into other colonies, and the planet itself has not been re-colonized. The Terran Dominion has placed Tarsonis under strict quarantine while the Dominion's salvage teams sift through the rubble for any Confederate technologies and military secrets that may have survived the assault. Despite all of this, Emperor Mengsk has made a promise to the scattered refugees of this once-vibrant world: Tarsonis shall be restored, and the Dominion shall help guide it toward a brighter future.
+UserData/LibertyPlanets/Tarsonis_Diameter/Gravity=8,894 km; 0.96 standard
+UserData/LibertyPlanets/Tarsonis_Dominant Life Forms=Terran, zerg
+UserData/LibertyPlanets/Tarsonis_Dominant Terrain=Wasteland/ruins
+UserData/LibertyPlanets/Tarsonis_Exports=Scrap salvage, recovered technology, precious metals
+UserData/LibertyPlanets/Tarsonis_Geography/Major Settlements=2 oceans, 7 inland seas/major lakes, 1 major continent; 12 major conurbations (destroyed), 1,572 residential districts (destroyed), 875 industrial zones (destroyed)
+UserData/LibertyPlanets/Tarsonis_Imports=Personnel, food, water, scanning devices, salvage equipment
+UserData/LibertyPlanets/Tarsonis_Indigenous Life Forms=(post--zerg invasion, it is unknown how many of these life-forms have survived): Urchin lizard, life bird, morcal, scantid
+UserData/LibertyPlanets/Tarsonis_Introduction=Tarsonis was the landfall planet of the giant supercarrier Nagglfar, one of four colony ships that first brought terrans to the Koprulu sector. The Nagglfar had led the flotilla and contained the ATLAS supercomputer that had controlled all four vessels on their twenty-eight-year voyage. Even though the ATLAS had suffered many critical failures, it was vital to giving the new inhabitants of Tarsonis a head start when it came to establishing themselves.
+UserData/LibertyPlanets/Tarsonis_Moon=4 -- Orson, Worthing, Treason, Ender, (various colors, all small sized, >1,250 km dia)
+UserData/LibertyPlanets/Tarsonis_Planet=Tarsonis
+UserData/LibertyPlanets/Tarsonis_Population=7,000 terrans, unknown zerg
+UserData/LibertyPlanets/Tarsonis_System=Former Confederacy Capital Planet, Tarsonis system
+UserData/LibertyPlanets/[Default]_Allegiance=<s val="Coop_DownloadPanelTitle">Allegiance:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">Axial Tilt/Climate:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">Diameter/Gravity:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">Dominant Life Forms:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Dominant Terrain=<s val="Coop_DownloadPanelTitle">Dominant Terrain:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Exports=<s val="Coop_DownloadPanelTitle">Exports:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">Geography/Major Settlements:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Imports=<s val="Coop_DownloadPanelTitle">Imports:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">Indigenous Life Forms:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Moon=<s val="Coop_DownloadPanelTitle">Moon:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Population=<s val="Coop_DownloadPanelTitle">Population:</s> <s val="PlanetInfoDescription">Content</s>
+
+UI/NavBar/SinglePlayer=单人战役
+Tosh/Continue=继续游戏
+Tosh/Title=幽魂之殇

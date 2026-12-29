@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CCursor id="Arrow_Prot">
+        <Texture value="Assets\Textures\cursor-bnet.dds"/>
+    </CCursor>
+    <!--Racial Cursors -->
+    <CCursor id="Arrow_Terr">
+        <Texture value="Assets\Textures\cursor-bnet.dds"/>
+    </CCursor>
+    <CCursor id="Arrow_Zerg">
+        <Texture value="Assets\Textures\cursor-bnet.dds"/>
+    </CCursor>
+</Catalog>

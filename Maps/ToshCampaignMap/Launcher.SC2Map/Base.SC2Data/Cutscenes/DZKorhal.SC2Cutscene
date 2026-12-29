@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="13445139411394884434" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12445867282310886226" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="8713717706560010543" cameraIndex="0" objectGuid="12774628387468146675"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="11181472817819153234" name="Bookmark">
+            <CCutsceneElementBookmark guid="9175409253031867218" start="1953" bookmarkName="Start"/>
+            <CCutsceneElementBookmark guid="9034467586226254674" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="12748934116180489042" name="Active Light">
+            <CCutsceneElementActiveLight guid="5508238469149487954" lightGUID="0" lightID="PlanetViewKorhal" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12774628387468146675" name="Planet View Korhal" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewKorhal" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="5752041212771629043" duration="64613" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="9438754371092599952" name="Слой анимации">
+            <CCutsceneElementAnim guid="8890552871509283984" duration="64613" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

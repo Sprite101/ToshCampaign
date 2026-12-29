@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <!--
+    ============================
+    Dev Constants
+    ============================
+    
+    Developer Only Constants for names, handles and settings
+    -->
+
+    <Constant name="SubTabWidth" val="321"/>
+    
+    <Frame type="Frame" name="SubtabGroupTemplate">
+        <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+        <CollapseLayout val="True"/>
+        <Visible val="False"/>
+    </Frame>
+
+    <!--
+    ============================
+    User Profile Summary Modules
+    ============================
+    
+    Existing Panel Positions and Visibility States
+    -->
+
+    
+    <!--
+    ============================
+    User Profile Achievement Listboxes
+    ============================
+    
+    Custom Panel for customization of the AchievementListboxes
+    -->
+
+    <Frame type="Frame" name="DevAchievementsListboxContainerTemplate">
+        <!-- 
+            Enable list boxes by removing the comment arrows at the start and end of the frame
+            Copy paste an entry and swap the Name for the constant
+
+            Only add required lists, as you add more and more, it can cause lag
+        -->
+
+        <Frame type="Frame" name="AchievementListbox1" template="KL_AchievementListboxTemplate/AchievementsListBoxTemplate">
+            <Handle val="Listbox01"/>
+        </Frame>
+        <Frame type="Frame" name="AchievementListbox2" template="KL_AchievementListboxTemplate/AchievementsListBoxTemplate">
+            <Handle val="Listbox02"/>
+        </Frame>
+        <Frame type="Frame" name="AchievementListbox3" template="KL_AchievementListboxTemplate/AchievementsListBoxTemplate">
+            <Handle val="Listbox03"/>
+        </Frame>
+        <Frame type="Frame" name="AchievementListbox4" template="KL_AchievementListboxTemplate/AchievementsListBoxTemplate">
+            <Handle val="Listbox04"/>
+        </Frame>
+    </Frame>
+
+    <!--
+    ============================
+    User Profile Tree View
+    ============================
+    
+    Custom Panel for customization of the TreeView
+    -->
+
+    <Frame type="ScrollableFrame" name="DevScrollableFrameTemplate">
+
+
+        <!--
+        ============================
+        Tree View Container Frame
+        ============================
+        
+        Contains all Tabs inside the TreeView
+        -->
+
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <!-- Modify Anchor to last button in the list -->
+            <Anchor side="Bottom" relative="$this/SubtabGroup1" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+            <!-- Do Not Remove or Modify Tab 0 -->
+
+            <Frame type="Button" name="TabButton0" template="KL_UserProfileTemplates/VerticalTabButtonTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+
+                <Handle val="SummaryTab"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/ScreenUserProfile/SummaryTabLabel"/>
+                </Frame>
+            </Frame>
+
+            <!-- Regular Tab -->
+
+            <Frame type="Button" name="TabButton1" template="KL_UserProfileTemplates/VerticalTabButtonTemplate">
+                
+                <Handle val="Tab1"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/ScreenUserProfile/Category1TabLabel"/>
+                </Frame>
+            </Frame>
+
+            <!-- Collapsible Tab -->
+
+            <Frame type="Button" name="TabButton2" template="KL_UserProfileTemplates/VerticalTabArrowButtonTemplate">
+
+                <Handle val="Tab2"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/ScreenUserProfile/Category2TabLabel"/>
+                </Frame>
+
+                <StateGroup name="ExpansionState">
+                    <State name="Expanded">
+                        <Action type="SetProperty" frame="$parent/SubtabGroup1" visible="True"/>
+                    </State>
+                </StateGroup>
+            </Frame>
+
+            <Frame type="Frame" name="SubtabGroup1" template="KL_DevPanels/SubtabGroupTemplate">
+                <!-- Check that anchor is the Parent Tab -->
+                <Anchor side="Top" relative="$parent/TabButton2" pos="Max" offset="0"/>
+                <!-- Modify anchor to the last tab added on the panel -->
+                <Anchor side="Bottom" relative="$this/SubTabButton1" pos="Max" offset="0"/>
+
+                <!-- Add Tabs from this point onward -->
+
+                <!--
+                ============================
+                Collapsible Sub Tab Template
+                ============================
+                
+                Creates a Tab with subtabs inside
+                -->
+
+                <Frame type="Button" name="SubTabButton0" template="KL_UserProfileTemplates/VerticalTabButtonTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/$parent/$parent/ScrollBarBackground" pos="Min" offset="-5"/>
+
+                    <Width val="#SubTabWidth"/>
+                    <Handle val="SubTab00"/>
+    
+                    <Frame type="Label" name="Label">
+                        <Text val="@UI/ScreenUserProfile/Category3TabLabel"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="SubTabButton1" template="KL_UserProfileTemplates/VerticalTabButtonTemplate">
+                    <Anchor side="Right" relative="$parent/$parent/$parent/ScrollBarBackground" pos="Min" offset="-5"/>
+                    
+                    <Width val="#SubTabWidth"/>
+                    <Handle val="SubTab01"/>
+    
+                    <Frame type="Label" name="Label">
+                        <Text val="@UI/ScreenUserProfile/Category4TabLabel"/>
+                    </Frame>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <!--
+        ============================
+        Tab States
+        ============================
+        
+        Controls the behavior of each tab
+        -->
+
+        <StateGroup name="TabToggles">
+            <DefaultState val="Summary"/>
+        
+            <State name="Summary">
+                <Action type="SetProperty" frame="$SummaryTab" Toggled="True"/>
+                <Action type="SetProperty" frame="$parent/$parent/RecentAchievementsListBox" Visible="True"/>
+                
+                <Action type="SetProperty" frame="$parent/$parent/LastMatchPanel" Visible="True"/>
+                <Action type="SetProperty" frame="$parent/$parent/MatchStoryPanel" Visible="True"/>
+
+                <!--
+                    DEVELOPERS ONLY
+
+                    Disabled Unused Frames
+
+                    <Action type="SetProperty" frame="$parent/$parent/AchievementProgressPanel" Visible="True"/>
+                    <Action type="SetProperty" frame="$parent/$parent/CampaignPanel" Visible="True"/>
+                -->
+
+                <!-- Any Parents of Subtabs should be toggled Off when pressing the Summary Button -->
+                <Action type="SetProperty" frame="$Tab2" Toggled="False"/>
+            </State>
+
+            <!--
+            ============================
+            Regular Tab States Template
+            ============================
+            
+            Regular Tabs do not require On and Off States
+
+            Modify Copy paste and modify the frames it's pointing at
+            -->
+
+            <State name="Tab01">
+                <Action type="SetProperty" frame="$Tab1" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox01" Visible="True"/>
+            </State>
+
+            <!--
+            ============================
+            Collapsible Tab States Template
+            ============================
+            
+            Each Collapsible Tab requires a pair of states 
+            one for the On State and one for an Off State
+
+            Modify Copy paste and modify the frames it's pointing at
+            -->
+
+            <State name="Tab02">
+                <Action type="SetProperty" frame="$Tab2" Toggled="True"/>
+                <Action type="SetState" frame="$Tab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$Listbox02" Visible="True"/>
+            </State>
+
+            <State name="Tab02Off">
+                <Action type="SetProperty" frame="$Tab2" Toggled="True"/>
+                <Action type="SetState" frame="$Tab2" group="ExpansionState" state="Collapsed"/>
+                <Action type="SetProperty" frame="$Listbox02" Visible="True"/>
+            </State>
+
+            <State name="Sub02Tab00">
+                <Action type="SetState" frame="$Tab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$SubTab00" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox03" Visible="True"/>
+            </State>
+
+            <State name="Sub02Tab01">
+                <Action type="SetState" frame="$Tab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$SubTab01" Toggled="True"/>
+                <Action type="SetProperty" frame="$Listbox04" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <!--
+        ============================
+        Tab Animation States
+        ============================
+        
+        Controls the behavior of each tab using animations
+        -->
+
+        <!--
+        ============================
+        Regular Tab Animation State
+        ============================
+        
+        Regular Tabs do not require On and Off states
+        Replace the Name and Frame it's pointed at
+        -->
+
+        <Animation name="Tab01Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab1"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab01"/>
+            </Controller>
+        </Animation>
+
+        <!--
+        ============================
+        Sub Tab Animation State
+        ============================
+        
+        Sub Tabs Require an On and an Off State
+        Replace the Name and Frame it's pointed at
+        -->
+
+        <Animation name="Tab02Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab2"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab02"/>
+            </Controller>
+        </Animation>
+    
+        <Animation name="Tab02ToggleOff">
+            <Event event="OnClick" action="Reset,Play" frame="$Tab2/UntoggleButton"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab02Off"/>
+            </Controller>
+        </Animation>
+    
+        <Animation name="Sub02Tab00Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$SubTab00"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Sub02Tab00"/>
+            </Controller>
+        </Animation>
+    
+        <Animation name="Sub02Tab01Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$SubTab01"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Sub02Tab01"/>
+            </Controller>
+        </Animation>
+    </Frame>
+</Desc>

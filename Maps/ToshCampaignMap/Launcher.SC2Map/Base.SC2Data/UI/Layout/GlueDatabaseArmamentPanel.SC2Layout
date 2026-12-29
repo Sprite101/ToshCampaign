@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="ArmamentRaceSelectionTemplate">
+        <Width val="383"/>
+        <Height val="236"/>
+        
+        <ClickSound val="@UI_ActionButtonSelect"/>
+
+        <Animation name="HoverEnter">
+            <Event event="OnMouseEnter" action="Reset"/>
+            <Event event="OnMouseEnter" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/BG">
+                <Key type="Curve" time="0" value="200" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/RaceIconHover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="HoverExit">
+            <Event event="OnMouseExit" action="Reset"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/BG">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.2" value="200" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHover">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/RaceIconHover">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <StateGroup name="ToggledStateGroup">
+            <DefaultState val="NotToggled"/>
+            
+            <State name="Toggled">
+                <When type="Property" toggled="true"/>
+                <Action type="SetProperty" frame="$this/BorderNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/RaceIconHover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderSelected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/RaceIconSelected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BackgroundHexShimmer" Visible="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoverEnter" enabled="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoverExit" enabled="False"/>
+            </State>
+            
+            <State name="NotToggled">
+                <When type="Property" toggled="false"/>
+                <Action type="SetProperty" frame="$this/BorderNormal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderHover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/RaceIconHover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderSelected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/RaceIconSelected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BackgroundHexShimmer" Visible="False"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoverEnter" enabled="True"/>
+                <Action type="SetAnimationProperty" frame="$this" animation="HoverExit" enabled="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent" offset="-5"/>
+            <Alpha val="200"/>
+            <Texture val="Assets\Textures\ui_hots_glue_campaign_image_wol.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderNormal">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets\Textures\ui_battlenet_glue_campaign_subselectionbutton_normal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Anchor relative="$parent"/>
+            <Alpha val="0"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets\Textures\ui_battlenet_glue_campaign_subselectionbutton_over.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderSelected">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\ui_battlenet_glue_campaign_subselectionbutton_selected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BackgroundHexShimmer">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="6"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="-6"/>
+            <Width val="363"/>
+            <LayerCount val="2"/>
+            
+            <Texture val="@UI/SC2_UI_NewPlayerXP_Hexagon_ShimmerMask" layer="0"/>
+            <AlphaLayer val="True" layer="0"/>
+            <TextureCoords top="0" bottom="1" left="1" right="2" layer="0"/>
+            
+            <Texture val="@UI/SC2_UI_NewPlayerXP_Hexagon" layer="1"/>
+            <Tiled val="True" layer="1"/>
+            <LayerColor val="35,123,255" layer="1"/>
+            <LayerAlpha val="255" layer="1"/>
+            
+            <Animation name="Shimmer">
+                <Event event="OnShown" action="Reset,Play"/>
+         
+                <Controller type="LayerUV" layer="0" side="Left" relative="True" sidelock="False" end="Loop">
+                    <Key type="Curve" time="0" value="0" out="fast"/>
+                    <Key type="Curve" time="2" value="-2" in="fast"/>
+                    <Key type="Curve" time="4" value="-2" in="fast"/>
+                </Controller>
+         
+                <Controller type="LayerUV" layer="0" side="Right" relative="True" sidelock="False" end="Loop">
+                    <Key type="Curve" time="0" value="0" out="fast"/>
+                    <Key type="Curve" time="2" value="-2" in="fast"/>
+                    <Key type="Curve" time="4" value="-2" in="fast"/>
+                </Controller>
+            </Animation>
+        </Frame> 
+
+
+<!-- 
+        <Frame type="Image" name="BackgroundHexShimmer">
+            <Anchor side="Top" relative="$parent/BG" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/BG" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/BG" pos="Min" offset="0"/>
+            <LayerCount val="2"/>
+            <Alpha val="255"/>
+ 
+            <Texture val="@UI/SC2_UI_Battlenet_Glue_Campaign_PanelBg_Mask_Shimmer" layer="0"/>
+            <AlphaLayer val="True" layer="0"/>         
+            
+            <Texture val="@UI/SC2_UI_Battlenet_Glue_Campaign_PanelBg_Mask" layer="1"/>
+            <TextureCoords top="0" left="0" bottom="1" right="1" layer="1"/>
+            
+             <Animation name="ShimmerAnimation">
+                <Event event="OnShown" action="DirectionForward" frame="$parent"/>
+                <Event event="OnShown" action="Play" frame="$parent"/>
+         
+                <Controller type="LayerUV" layer="0" side="Left" relative="False" sidelock="True" end="Loop" >
+                    <Key type="Curve" time="0" value="0.5" out="linear"/>
+                    <Key type="Curve" time="0" value="0.5" out="linear"/>
+                    <Key type="Curve" time="9" value="-1" in="linear"/>
+                </Controller>         
+            </Animation>
+        </Frame>
+!-->
+
+        <Frame type="Label" name="Race">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="15"/>
+            <Text val="Terran"/>
+            <Style val="CharacterTitle"/>
+        </Frame>
+
+        <Frame type="Image" name="RaceIconHover">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="0"/>
+            <Width val="180"/>
+            <Height val="200"/>
+            <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_terran.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="RaceIconSelected">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+            <Width val="180"/>
+            <Height val="200"/>
+            <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_terran_highlight.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="ArmamentRaceSelectionPanel">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+        <Anchor side="Left" relative="$this/Race00" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/Race02" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Race00" pos="Max" offset="10"/>
+
+        <Frame type="Button" name="Race00" template="GlueDatabaseArmamentPanel/ArmamentRaceSelectionTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+
+            <Frame type="Image" name="BG">
+                <Anchor relative="$parent" offset="-4"/>
+                <Texture val="Assets\Textures\ui_battlenet_glue_campaign_purchase_thumb_complete_standard_01.dds"/>
+            </Frame>
+
+            <Frame type="Label" name="Race">
+                <Text val="Terran"/>
+            </Frame>
+
+            <Frame type="Image" name="RaceIconHover">
+                <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_terran.dds"/>
+            </Frame>
+
+            <Frame type="Image" name="RaceIconSelected">
+                <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_terran_highlight.dds"/>
+            </Frame>
+
+        </Frame>
+
+        <Frame type="Button" name="Race01" template="GlueDatabaseArmamentPanel/ArmamentRaceSelectionTemplate">
+            <Anchor side="Top" relative="$parent/Race00" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Race00" pos="Max" offset="20"/>
+
+            <Frame type="Image" name="BG">
+                <Anchor relative="$parent" offset="-10"/>
+                <Texture val="Assets\Textures\ui_void_loading_aiurarc.dds"/>
+            </Frame>
+
+            <Frame type="Label" name="Race">
+                <Text val="Protoss"/>
+            </Frame>
+
+            <Frame type="Image" name="RaceIconHover">
+                <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_protoss.dds"/>
+            </Frame>
+
+            <Frame type="Image" name="RaceIconSelected">
+                <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_protoss_highlight.dds"/>
+            </Frame>
+
+        </Frame>
+
+        <Frame type="Button" name="Race02" template="GlueDatabaseArmamentPanel/ArmamentRaceSelectionTemplate">
+            <Anchor side="Top" relative="$parent/Race01" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Race01" pos="Max" offset="20"/>
+
+            <Frame type="Image" name="BG">
+                <Anchor relative="$parent" offset="-10"/>
+                <Texture val="Assets\Textures\ui_hots_loading_missionselect_zspace02.dds"/>
+            </Frame>
+
+            <Frame type="Label" name="Race">
+                <Text val="Zerg"/>
+            </Frame>
+
+            <Frame type="Image" name="RaceIconHover">
+                <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_zerg.dds"/>
+            </Frame>
+
+            <Frame type="Image" name="RaceIconSelected">
+                <Texture val="Assets\Textures\ui_battlenet_glue_coop_factionicon_zerg_highlight.dds"/>
+            </Frame>
+
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="ArmamentUnitDisplayTemplate">
+        <Width val="230"/>
+        <Height val="300"/>
+        <CollapseLayout val="True"/>
+
+        <Animation name="HoverEnter">
+            <Event event="OnMouseEnter" action="Reset"/>
+            <Event event="OnMouseEnter" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/TechnologyDescriptionLabel">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time="0.2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="HoverExit">
+            <Event event="OnMouseExit" action="Reset"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHover">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/TechnologyDescriptionLabel">
+                <Key type="Curve" time="0" value="255" out="Fast"/>
+                <Key type="Curve" time="0.2" value="0" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="BorderNormal">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets\Textures\sc2_ui_tradeshow_modeselectionbutton_border_normal.dds"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Anchor relative="$parent"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\sc2_ui_tradeshow_modeselectionbutton_border_hover.dds"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="TechnologyTextBackgroundImage">
+            <Anchor side="Top" relative="$parent/BorderNormal" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent/BorderNormal" pos="Min" offset="2"/>
+            <Anchor side="Right" relative="$parent/BorderNormal" pos="Max" offset="-2"/>
+            <Height val="60"/>
+            <BlendMode val="Add"/>
+            <Color val="#StandardBorder_Prot"/>
+            <Texture val="@UI/PlanetPanelTechnologyNameBackground" layer="0"/>
+            <TextureType val="Border" layer="0"/>
+        </Frame>
+
+        <Frame type="UnitModelFrame" name="TechnologyUnitModelFrame" template="StandardUnitModelTemplates/UnitModelFrameBaseTemplate">
+            <Anchor side="Top" relative="$parent" pos="5%" offset="0"/>            
+            <Anchor side="Bottom" relative="$parent" pos="95%" offset="0"/>
+            <UnitLink val="Battlecruiser"/>
+            <TurningEnabled val="false"/>
+            <RenderType val="LDR"/>
+        </Frame>
+
+        <Frame type="Label" name="TechnologyTitleLabel">
+            <Anchor side="Left" relative="$parent/TechnologyTextBackgroundImage" pos="Min" offset="10"/>
+            <Anchor side="Top" relative="$parent/TechnologyTextBackgroundImage" pos="Min" offset="10"/>
+            <Anchor side="Right" relative="$parent/TechnologyTextBackgroundImage" pos="Max" offset="-10"/>
+            <Style val="ArmamentUnitTitle"/>
+            <Text val="Battlecruiser"/>
+        </Frame>
+
+        <Frame type="Label" name="TechnologyDescriptionLabel">
+            <Anchor side="Left" relative="$parent/BorderNormal" pos="Min" offset="10"/>
+            <Anchor side="Bottom" relative="$parent/BorderNormal" pos="Max" offset="-10"/>
+            <Anchor side="Right" relative="$parent/BorderNormal" pos="Max" offset="-10"/>
+            <Alpha val="0"/>
+            <Style val="ArmamentUnitDescription"/>
+            <Text val="This is a bunch of test text."/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="ArmamentUnitSelectionPanelRow">
+        <Anchor side="Bottom" relative="$this/Item0" pos="Max" offset="10"/>
+        <Frame type="Button" name="Item0" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item1" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+            <Anchor side="Top" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Max" offset="30"/>
+        </Frame>
+
+        <Frame type="Button" name="Item2" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+            <Anchor side="Top" relative="$parent/Item1" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Item1" pos="Max" offset="30"/>
+            <Visible val="true"/>
+        </Frame>
+
+        <Frame type="Button" name="Item3" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+            <Anchor side="Top" relative="$parent/Item2" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Item2" pos="Max" offset="30"/>
+        </Frame>
+
+        <Frame type="Button" name="Item4" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+            <Anchor side="Top" relative="$parent/Item3" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Item3" pos="Max" offset="30"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="PageSelector">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Height val="50"/>
+        <Frame type="Button" name="PageButton0" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton1" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton1" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton2" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton2" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton3" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton3" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton4" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton4" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton5" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton5" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton6" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton6" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton7" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton7" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton8" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton8" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent/PageButton9" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/PageButton9" pos="Min" offset="4"/>
+        </Frame>
+
+        <Frame type="Button" name="PageButton9" template="StandardElementsTemplates/PageSelectorButtonTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="7"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-7"/>
+            <Visible val="false"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="ArmamentUnitSelectionPanel">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <AcceptsMouse val="true"/>
+
+        <Frame type="Frame" name="SelectionPanel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="1310"/>
+
+            <Frame type="Button" name="Item0" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="40"/>
+            </Frame>
+
+            <Frame type="Button" name="Item1" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/Item0" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/Item0" pos="Max" offset="20"/>
+            </Frame>
+
+            <Frame type="Button" name="Item2" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/Item1" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/Item1" pos="Max" offset="20"/>
+            </Frame>
+
+            <Frame type="Button" name="Item3" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/Item2" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/Item2" pos="Max" offset="20"/>
+            </Frame>
+
+            <Frame type="Button" name="Item4" template="GlueDatabaseArmamentPanel/ArmamentUnitDisplayTemplate">
+                <Anchor side="Top" relative="$parent/Item3" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/Item3" pos="Max" offset="20"/>
+            </Frame>
+
+            <Frame type="Button" name="LeftArrow" template="WoLButtonTemplates/ArrowButtonTemplate">
+                <Anchor side="Top" relative="$parent/Item0" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/Item0" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            </Frame>
+
+            <Frame type="Button" name="RightArrow" template="WoLButtonTemplates/ArrowButtonTemplate">
+                <Anchor side="Top" relative="$parent/Item0" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/Item0" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="PageSelector" template="GlueDatabaseArmamentPanel/PageSelector">
+            <Anchor side="Top" relative="$parent/SelectionPanel/Item0" pos="Max" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/SelectionPanel" pos="Max" offset="-20"/>
+        </Frame>
+    </Frame>
+</Desc>

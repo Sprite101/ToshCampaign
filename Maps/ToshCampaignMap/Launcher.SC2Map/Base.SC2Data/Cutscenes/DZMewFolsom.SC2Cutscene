@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="9694922629735709410" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="11785219020117703394" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6236374214451389166" cameraIndex="0" objectGuid="9406346341679077098"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="13804796858415643362" name="Bookmarks">
+            <CCutsceneElementBookmark guid="6136407693739096802" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="9211894106363198178" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="9501708041251912418" name="Active Light">
+            <CCutsceneElementActiveLight guid="5717233729056471778" lightGUID="0" lightID="PlanetViewNewFolsom" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="9406346341679077098" name="Planet View New Folsom" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewNewFolsom" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="7282755953229010666" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="9458501160346556138" name="Слой анимации">
+            <CCutsceneElementAnim guid="4785885881159620330" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

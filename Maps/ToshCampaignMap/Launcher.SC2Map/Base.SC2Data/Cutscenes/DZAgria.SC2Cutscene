@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="10124885183797092003" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12116466157516971683" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6084282094454788032" cameraIndex="0" objectGuid="12917304208684475658"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="10381062910508490403" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="8944450337735401123" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="6496093707980725923" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="11985101258464124579" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="4721021056399662755" lightGUID="0" lightID="PlanetViewAgria" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12917304208684475658" locked="1" name="Planet View Agria" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewAgria" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8831593728004842762" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12196319915699594506" name="Слой анимации">
+            <CCutsceneElementAnim guid="6272235468076344586" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

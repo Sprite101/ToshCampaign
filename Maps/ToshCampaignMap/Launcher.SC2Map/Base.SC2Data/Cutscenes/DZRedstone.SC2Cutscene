@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="9297536807740642852" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="11810218088945686052" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6580292533129242545" cameraIndex="0" objectGuid="12041064956548788470"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="10510952879467009572" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="7822763738305402404" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="5818379574450329124" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="11132805083832522276" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="9119651674795808292" lightGUID="0" lightID="PlanetViewRedstone" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12041064956548788470" locked="1" name="Planet View Redstone" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewRedstone" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8906262249543217398" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12399549536440812421" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="9212818157975765893" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

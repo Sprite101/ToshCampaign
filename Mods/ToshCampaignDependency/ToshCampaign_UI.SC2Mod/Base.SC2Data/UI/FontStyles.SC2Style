@@ -1,0 +1,9 @@
+<StyleFile>
+  <Style name="ToshTitle" template="StandardTemplate" height="46" textcolor="ffffff" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Middle" hjustify="Center" styleflags="Glow" glowcolor="00dacd" />
+  <Style name="ToshSection" template="StandardTemplate" height="32" textcolor="ebfff7" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Middle" hjustify="Left" styleflags="!Shadow|!Glow" glowcolor="00dacd" />
+  <Style name="ToshBody" template="StandardTemplate" height="23" textcolor="d3eae5" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Top" hjustify="Left" styleflags="!Shadow|!Glow" glowcolor="00dacd" />
+  <Style name="ToshMicro" template="StandardTemplate" height="20" textcolor="66e4bc" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Middle" hjustify="Center" styleflags="!Shadow|!Glow" glowcolor="00dacd" />
+  <Style name="ToshAmber" template="StandardTemplate" height="18" textcolor="ffb68e" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Middle" hjustify="Center" styleflags="!Shadow|!Glow" glowcolor="00dacd" />
+  <Style name="ToshGreen" template="StandardTemplate" height="18" textcolor="80ffce" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Middle" hjustify="Center" styleflags="!Shadow|!Glow" glowcolor="00dacd" />
+  <Style name="ToshLaunch" template="StandardTemplate" height="26" textcolor="ffe0b4" highlightcolor="ffffff" disabledcolor="798a86" vjustify="Middle" hjustify="Center" styleflags="!Shadow|!Glow" glowcolor="00dacd" />
+</StyleFile>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CLight id="SMHyperionBridge">
+        <ToDInfoArray index="0" Id="SMHyperionBridge"/>
+        <ToDInfoArray Id="SMHyperionBridge" AmbientColor="0.435294,0.345098,0.215686" OperatorHDR="3">
+            <Param index="HDRExposure" value="1.475000"/>
+            <Param index="HDRSpecMultiplier" value="0.600000"/>
+            <Param index="HDREmisMultiplier" value="1.050000"/>
+            <Param index="HDRGain" value="0.000000"/>
+            <Param index="HDRScale" value="0.000000"/>
+            <Param index="CreepSpecularExp" value="40.000000"/>
+            <Param index="CreepHDRSpecMultiplier" value="5.900000"/>
+            <Param index="AOOcclusionRadius" value="1.000000"/>
+            <Param index="AONoOcclusion" value="0.900000"/>
+            <Param index="AOOcclusionPower" value="2.000000"/>
+            <Param index="AODetailOcclusionRadius" value="0.010000"/>
+            <Param index="AODetailNoOcclusion" value="0.060000"/>
+            <Param index="AODetailOcclusionPower" value="4.000000"/>
+            <DirectionalLight index="Key">
+                <UseAmbientOcclusion value="1"/>
+                <Color value="1.000000,0.647059,0.411765"/>
+                <ColorMultiplier value="3.548000"/>
+                <SpecularColor value="1.000000,0.976471,0.909804"/>
+                <SpecColorMultiplier value="1.303000"/>
+                <Direction value="-0.078162,-0.954779,-0.286859"/>
+            </DirectionalLight>
+            <DirectionalLight index="Fill" Color="1.000000,1.000000,1.000000" ColorMultiplier="0.324000" Direction="-0.900806,-0.074218,-0.427831"/>
+            <DirectionalLight index="Back" Color="1.000000,1.000000,1.000000" ColorMultiplier="0.101000" Direction="-0.000000,0.000000,1.000000"/>
+        </ToDInfoArray>
+    </CLight>
+</Catalog>

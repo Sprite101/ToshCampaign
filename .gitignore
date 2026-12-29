@@ -1,0 +1,7 @@
+# Agent / terrain tool runtime metadata
+*.agent/
+*.terrain-work/
+
+# OS junk
+.DS_Store
+Thumbs.db

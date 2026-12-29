@@ -1,0 +1,38 @@
+// Generated from GUI Triggers
+include "TriggerLibs/NativeLib"
+void InitLibs () { libNtve_InitLib(); }
+region gv_airlock_Area;
+unit gv_airlock_Beacon;
+void InitGlobals () {}
+trigger gt_MapInit;
+trigger gt_Airlock;
+bool gt_MapInit_Func (bool testConds, bool runActions) {
+    if (!runActions) { return true; }
+    gv_airlock_Area = RegionFromId(1);
+    UnitCreate(1, "Beacon_Terran", c_unitCreateIgnoreBirth, 0, RegionGetCenter(gv_airlock_Area), 270.0);
+    gv_airlock_Beacon = UnitLastCreated();
+    return true;
+}
+void gt_MapInit_Init () {
+    gt_MapInit = TriggerCreate("gt_MapInit_Func");
+    TriggerAddEventMapInit(gt_MapInit);
+}
+bool gt_Airlock_Func (bool testConds, bool runActions) {
+    if (testConds && !(UnitGetOwner(EventUnit()) == 1)) { return false; }
+    if (!runActions) { return true; }
+    TriggerEnable(TriggerGetCurrent(), false);
+    libNtve_gf_PlayAnimation(libNtve_gf_MainActorofUnit(gv_airlock_Beacon), c_animNameDefault, "Death", c_animFlagPlayForever | c_animFlagNonLooping, c_animTimeDefault);
+    Wait(1.5, c_timeGame);
+    UnitRemove(gv_airlock_Beacon);
+    UnitIssueOrder(UnitFromId(833612343), Order(AbilityCommand("DOMLabDoorWideNEOpenedModified", 0)), c_orderQueueReplace);
+    return true;
+}
+void gt_Airlock_Init () {
+    gt_Airlock = TriggerCreate("gt_Airlock_Func");
+    TriggerAddEventUnitRegion(gt_Airlock, null, RegionFromId(1), true);
+}
+void InitTriggers () {
+    gt_MapInit_Init();
+    gt_Airlock_Init();
+}
+void InitMap () { InitLibs(); InitGlobals(); InitTriggers(); }

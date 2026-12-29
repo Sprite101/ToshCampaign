@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Frame" name="DetailInfoItemTemplate">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/Content" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Content" pos="Max" offset="10"/>
+        <AutoSizeClamps minheight="60"/>
+        <CollapseLayout val="true"/>
+
+        <Frame type="Image" name="Icon">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/icon-population.png"/>
+            <Height val="57"/>
+            <Width val="65"/>
+        </Frame>
+
+        <Frame type="Label" name="Content">
+            <Anchor side="Top" relative="$parent/Icon" pos="Mid" offset="-15"/>
+            <Anchor side="Left" relative="$parent/Icon" pos="Max" offset="10"/>
+            <AutoSizeClamps minheight="60"/>
+            <Width val="500"/>
+            <Style val="PlanetInfoDescription"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="DetailInfoFrame">
+        <Anchor side="Left" relative="$this/Item0" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/Item0" pos="Max" offset="30"/>
+        <Anchor side="Bottom" relative="$this/Item11" pos="Max" offset="30"/>
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent"/>
+            <Texture val="@UI/ChallengeCategoryFrameBorder"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item0" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item1" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item2" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item3" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item4" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item5" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item6" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item7" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item8" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item9" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item10" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item11" template="GlueDatabaseWorldsDetailPanel\DetailInfoItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Item0" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="DetailContentFrameItemTemplate">
+        <Anchor side="Bottom" relative="$this/Labels" pos="Max" offset="0"/>
+        <CollapseLayout val="true"/>
+
+        <StateGroup name="CollapseState">
+            <DefaultState val="Default"/>
+
+            <State name="Default">
+                <When type="StateGroup" frame="$this" CollapseState="Default"/>
+            </State>
+
+            <State name="Collapse">
+                <When type="StateGroup" frame="$this" CollapseState="Collapse"/>
+                <Action type="SetProperty" frame="$this" Height="0"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Label" name="Labels">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+            <Options val="NewLineIfTruncated"/>
+            <Style val="PlanetContent"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="DetailContentFrame">
+        <Width val="1200"/>
+        <Anchor side="Bottom" relative="$this/Item8" pos="Max" offset="0"/>
+
+        <Frame type="Frame" name="Item0" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item1" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item2" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item3" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item4" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item5" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+ 
+        <Frame type="Frame" name="Item6" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item7" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="Item8" template="GlueDatabaseWorldsDetailPanel/DetailContentFrameItemTemplate">
+            <Anchor side="Top" relative="$sibling-1" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <CollapseLayout val="true"/>
+        </Frame>
+    </Frame>
+</Desc>

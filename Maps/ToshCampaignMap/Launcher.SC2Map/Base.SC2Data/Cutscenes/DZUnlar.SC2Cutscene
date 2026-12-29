@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="9685683301840275253" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="9957536254727767861" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="9074130516539952826" cameraIndex="0" objectGuid="12693954872689658315"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="10593744662158067509" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="6064089525492074293" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="7276571879918225205" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="13145868947324618549" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="8021124840299644725" lightGUID="0" lightID="PlanetViewUlnar" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12693954872689658315" locked="1" name="Planet View Ulnar" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewUlnar" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="7300002310040685003" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="13257706460281932235" name="Слой анимации">
+            <CCutsceneElementAnim guid="6800557901674889447" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="196667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+<Include path="UI/Layout/KL_AchievementListboxTemplate.SC2Layout"/>
+<Include path="UI/Layout/KL_UserProfileAchievementsFrame.SC2Layout"/>
+<Include path="UI/Layout/KL_StandardTemplates.SC2Layout"/>
+<Include path="UI/Layout/GlueAchievementTemplates.SC2Layout"/>
+
+    <Constant name="SubTabWidth" val="321"/>
+    <Constant name="TabWidth" val="342"/>
+    <Constant name="VerticalModification" val="-15"/>
+
+    <Frame type="Frame" name="SubtabGroupTemplate">
+        <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+        <CollapseLayout val="True"/>
+        <Visible val="False"/>
+    </Frame>
+
+    <!--
+    ============================
+    User Profile Tree View
+    ============================
+    
+    Custom Panel for customization of the TreeView
+    -->
+
+    <Frame type="ScrollableFrame" name="SubPageTab">
+
+
+        <!--
+        ============================
+        Tree View Container Frame
+        ============================
+        
+        Contains all Tabs inside the TreeView
+        -->
+
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <!-- Modify Anchor to last button in the list -->
+            <Anchor side="Bottom" relative="$this/TabButton5" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+            <!-- Do Not Remove or Modify Tab 0 -->
+
+            <Frame type="Button" name="TabButton0" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Handle val="AchivementSummary"/>
+                <Width val="#TabWidth"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Achievement/AchivementSummaryLabel"/>
+                </Frame>
+            </Frame>
+
+            <!-- Regular Tab -->
+
+            <Frame type="Button" name="TabButton1" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Handle val="AchivementTab1"/>
+                <Width val="342"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Achievement/Category1TabLabel"/>
+                </Frame>
+            </Frame>
+
+            <!-- Collapsible Tab -->
+
+            <Frame type="Button" name="TabButton2" template="WoLButtonTemplates/StandardTabTreeViewButtonTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Handle val="AchivementTab2"/>
+                <Width val="#TabWidth"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Achievement/Category2TabLabel"/>
+                </Frame>
+
+                <StateGroup name="ExpansionState">
+                    <DefaultState val="Collapsed"/>
+                    <State name="Expanded">
+                        <Action type="SetProperty" frame="$parent/SubtabGroup1" visible="True"/>
+                    </State>
+                </StateGroup>
+            </Frame>
+
+            <Frame type="Frame" name="SubtabGroup1" template="GlueAchievementPanel/SubtabGroupTemplate">
+                <!-- Check that anchor is the Parent Tab -->
+                <Anchor side="Top" relative="$parent/TabButton2" pos="Max" offset="#VerticalModification"/>
+                <!-- Modify anchor to the last tab added on the panel -->
+                <Anchor side="Bottom" relative="$this/SubTabButton3" pos="Max" offset="0"/>
+
+                <!-- Add Tabs from this point onward -->
+
+                <!--
+                ============================
+                Collapsible Sub Tab Template
+                ============================
+                
+                Creates a Tab with subtabs inside
+                -->
+
+                <Frame type="Button" name="SubTabButton0" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Width val="#SubTabWidth"/>
+                    <Handle val="AchivementSubTab00"/>
+    
+                    <Frame type="Label" name="Label">
+                        <Text val="@UI/Achievement/Category3TabLabel"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="SubTabButton1" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>                    
+                    <Width val="#SubTabWidth"/>
+                    <Handle val="AchivementSubTab01"/>
+    
+                    <Frame type="Label" name="Label">
+                        <Text val="@UI/Achievement/Category4TabLabel"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="SubTabButton2" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>                    
+                    <Width val="#SubTabWidth"/>
+                    <Handle val="AchivementSubTab02"/>
+    
+                    <Frame type="Label" name="Label">
+                        <Text val="@UI/Achievement/Category5TabLabel"/>
+                    </Frame>
+                </Frame>
+
+                <Frame type="Button" name="SubTabButton3" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>                    
+                    <Width val="#SubTabWidth"/>
+                    <Handle val="AchivementSubTab03"/>
+    
+                    <Frame type="Label" name="Label">
+                        <Text val="@UI/Achievement/Category6TabLabel"/>
+                    </Frame>
+                </Frame>
+            </Frame>
+
+            <Frame type="Button" name="TabButton3" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                <Anchor side="Top" relative="$parent/SubtabGroup1" pos="Max" offset="#VerticalModification"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Handle val="AchivementTab3"/>
+                <Width val="#TabWidth"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Achievement/Category7TabLabel"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Button" name="TabButton4" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Handle val="AchivementTab4"/>
+                <Width val="#TabWidth"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Achievement/Category8TabLabel"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="Button" name="TabButton5" template="WoLButtonTemplates/StandardTabButtonTemplate">
+                <Anchor side="Top" relative="$sibling-1" pos="Max" offset="#VerticalModification"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Handle val="AchivementTab5"/>
+                <Width val="#TabWidth"/>
+
+                <Frame type="Label" name="Label">
+                    <Text val="@UI/Achievement/Category9TabLabel"/>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <!--
+        ============================
+        Tab States
+        ============================
+        
+        Controls the behavior of each tab
+        -->
+
+        <StateGroup name="TabToggles">
+            <DefaultState val="Summary"/>
+        
+            <State name="Summary">
+                <Action type="SetProperty" frame="$AchivementSummary" Toggled="True"/>
+                <Action type="SetProperty" frame="$parent/$parent/RecentAchievementsListBox" Visible="True"/>
+                
+                <Action type="SetProperty" frame="$parent/$parent/LastMatchPanel" Visible="True"/>
+                <Action type="SetProperty" frame="$parent/$parent/MatchStoryPanel" Visible="True"/>
+
+                <!--
+                    DEVELOPERS ONLY
+
+                    Disabled Unused Frames
+
+                    <Action type="SetProperty" frame="$parent/$parent/AchievementProgressPanel" Visible="True"/>
+                    <Action type="SetProperty" frame="$parent/$parent/CampaignPanel" Visible="True"/>
+                -->
+
+                <!-- Any Parents of Subtabs should be toggled Off when pressing the Summary Button -->
+                <Action type="SetProperty" frame="$Tab2" Toggled="False"/>
+            </State>
+
+            <!--
+            ============================
+            Regular Tab States Template
+            ============================
+            
+            Regular Tabs do not require On and Off States
+
+            Modify Copy paste and modify the frames it's pointing at
+            -->
+
+            <State name="Tab01">
+                <Action type="SetProperty" frame="$AchivementTab1" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox01" Visible="True"/>
+            </State>
+
+            <State name="Tab03">
+                <Action type="SetProperty" frame="$AchivementTab3" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox07" Visible="True"/>
+            </State>
+
+            <State name="Tab04">
+                <Action type="SetProperty" frame="$AchivementTab4" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox08" Visible="True"/>
+            </State>
+
+            <State name="Tab05">
+                <Action type="SetProperty" frame="$AchivementTab5" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox09" Visible="True"/>
+            </State>
+
+            <!--
+            ============================
+            Collapsible Tab States Template
+            ============================
+            
+            Each Collapsible Tab requires a pair of states 
+            one for the On State and one for an Off State
+
+            Modify Copy paste and modify the frames it's pointing at
+            -->
+
+            <State name="Tab02">
+                <Action type="SetProperty" frame="$AchivementTab2" Toggled="True"/>
+                <Action type="SetState" frame="$AchivementTab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$AchivementListbox02" Visible="True"/>
+            </State>
+
+            <State name="Tab02Off">
+                <Action type="SetProperty" frame="$AchivementTab2" Toggled="True"/>
+                <Action type="SetState" frame="$AchivementTab2" group="ExpansionState" state="Collapsed"/>
+                <Action type="SetProperty" frame="$AchivementListbox02" Visible="True"/>
+            </State>
+
+            <State name="Sub02Tab00">
+                <Action type="SetState" frame="$AchivementTab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$AchivementSubTab00" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox03" Visible="True"/>
+            </State>
+
+            <State name="Sub02Tab01">
+                <Action type="SetState" frame="$AchivementTab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$AchivementSubTab01" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox04" Visible="True"/>
+            </State>
+
+            <State name="Sub02Tab02">
+                <Action type="SetState" frame="$AchivementTab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$AchivementSubTab02" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox05" Visible="True"/>
+            </State>
+
+            <State name="Sub02Tab03">
+                <Action type="SetState" frame="$AchivementTab2" group="ExpansionState" state="Expanded"/>
+                <Action type="SetProperty" frame="$AchivementSubTab03" Toggled="True"/>
+                <Action type="SetProperty" frame="$AchivementListbox06" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <!--
+        ============================
+        Tab Animation States
+        ============================
+        
+        Controls the behavior of each tab using animations
+        -->
+
+        <!--
+        ============================
+        Regular Tab Animation State
+        ============================
+        
+        Regular Tabs do not require On and Off states
+        Replace the Name and Frame it's pointed at
+        -->
+
+        <Animation name="Tab01Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementTab1"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab01"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab03Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementTab3"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab03"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab04Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementTab4"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab04"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Tab05Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementTab5"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab05"/>
+            </Controller>
+        </Animation>
+
+        <!--
+        ============================
+        Sub Tab Animation State
+        ============================
+        
+        Sub Tabs Require an On and an Off State
+        Replace the Name and Frame it's pointed at
+        -->
+
+        <Animation name="Tab02Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementTab2"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab02"/>
+            </Controller>
+        </Animation>
+    
+        <Animation name="Tab02ToggleOff">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementTab2/UntoggleButton"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Tab02Off"/>
+            </Controller>
+        </Animation>
+    
+        <Animation name="Sub02Tab00Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementSubTab00"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Sub02Tab00"/>
+            </Controller>
+        </Animation>
+    
+        <Animation name="Sub02Tab01Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementSubTab01"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Sub02Tab01"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Sub02Tab02Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementSubTab02"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Sub02Tab02"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Sub02Tab03Toggle">
+            <Event event="OnClick" action="Reset,Play" frame="$AchivementSubTab03"/>
+    
+            <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                <Key type="Identifier" time="0.0" value="Sub02Tab03"/>
+            </Controller>
+        </Animation>
+    </Frame>
+
+
+    <Frame type="Frame" name="AchievementPanel">
+
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="255"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBG">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="255"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\WoLGlues\NewsPanel\NewsPanelBG.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Text val="@UI/Achievement"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="Frame" name="CategoryTabView">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent/MainPageName" pos="Min" offset="-50"/>
+            <Width val="352"/>
+
+            <Frame type="ScrollableFrame" name="SubPage" template="GlueAchievementPanel/SubPageTab">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <AcceptsMouse val="True"/>
+
+                <Animation name="SummaryToggle">
+                    <Event event="OnClick" action="Reset,Play" frame="$this/ContainerFrame/TabButton0"/>
+
+                    <Controller type="State" end="Pause" frame="$this" stateGroup="TabToggles">
+                        <Key type="Identifier" time="0.0" value="Summary"/>
+                    </Controller>
+                </Animation>
+
+                <Frame type="Image" name="ScrollBarBackground">
+                    <Anchor side="Top" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+                    <Anchor side="Bottom" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+                    <Anchor side="Left" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+                    <Anchor side="Right" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Background"/>
+                    <Visible val="{$parent/ScrollBar/@Visible}"/>
+                    <CollapseLayout val="True"/>
+                    <TextureType val="NineSlice"/>
+                    <Alpha val="255"/>
+                    <Unclipped val="true"/>
+                        
+                    <StateGroup name="AlphaState">
+                        <DefaultState val="NotVisible"/>
+                    
+                        <State name="Visible">
+                            <When type="Property" frame="$parent/ScrollBar" Visible="True"/>
+                            <Action type="SetProperty" frame="$this" Alpha="255"/>
+                        </State>
+                    
+                        <State name="NotVisible">
+                            <Action type="SetProperty" frame="$this" Alpha="100"/>
+                        </State>
+                    </StateGroup>
+                </Frame>
+        
+
+                <Frame type="ScrollBar" name="ScrollBar">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="7"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="-7"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-7"/>
+                    <Width val="12"/>
+                    <Orientation val="Vertical"/>
+                    <PreserveAnchorOffset val="True"/>
+                    <StepValue val="25"/>
+                    <Continuous val="true"/>
+                    
+                    <Frame type="Button" name="Button">
+                        <NormalImage val="NormalImage"/>
+                        <HoverImage val="HoverImage"/>`
+                        <Unclipped val="True"/>
+
+                        <Frame type="Image" name="NormalImage">
+                            <Anchor relative="$parent"/>
+                            <LayerCount val="2"/>
+                            
+                            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="0"/>
+                            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="1"/>
+                            <TextureType val="NineSlice" layer="0"/>
+                            <TextureType val="NineSlice" layer="1"/>
+                        </Frame>
+
+                        <Frame type="Image" name="HoverImage">
+                            <Anchor relative="$parent"/>
+                            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Hover"/>
+                            <TextureType val="NineSlice"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="BackgroundAnchor">
+            <Anchor side="Top" relative="$parent/CategoryTabView" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/CategoryTabView" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-60"/>
+        </Frame>
+
+        <Frame type="Frame" name="MatchStoryPanel" template="KL_UserProfileSummaryTemplates/MatchStoryPanelTemplate">
+            <Anchor side="Top" relative="$parent/BackgroundAnchor" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$this" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/BackgroundAnchor" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/AchievementShowcaseContainer" pos="Max" offset="0"/>            
+            <Visible val="False"/>
+        </Frame>
+
+       <Frame type="Frame" name="AchievementListbox1" template="GlueAchievementTemplates/AchievementsListBoxTemplate">
+            <Handle val="AchivementListbox01"/>
+        </Frame>
+
+        <Frame type="Frame" name="AchievementListbox2" template="GlueAchievementTemplates/AchievementsListBoxTemplate">
+            <Handle val="AchivementListbox02"/>
+        </Frame>
+
+        <Frame type="Frame" name="AchievementListbox3" template="GlueAchievementTemplates/AchievementsListBoxTemplate">
+            <Handle val="AchivementListbox03"/>
+        </Frame>
+
+        <Frame type="Frame" name="AchievementListbox4" template="GlueAchievementTemplates/AchievementsListBoxTemplate">
+            <Handle val="AchivementListbox04"/>
+        </Frame>
+        
+        <Frame type="Frame" name="RecentAchievementsListBox" template="KL_UserProfileAchievementsFrame/RecentAchievementsListBoxTemplate">
+            <Anchor side="Top" relative="$parent/AchievementListbox1" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/AchievementListbox1/ScrollableFrame/Scrollbar" pos="Max" offset="10"/>
+            <Width val="298"/>
+            <Height val="740"/>
+            <Visible val="True"/>
+        </Frame>       
+    </Frame>
+</Desc>

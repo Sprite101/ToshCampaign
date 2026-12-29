@@ -1,0 +1,1106 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Frame" name="SubtabGroupTemplate">
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+        <CollapseLayout val="True"/>
+        <Visible val="False"/>
+    </Frame>
+
+    <Frame type="Frame" name="GrandMasterIcon">
+        <Width val="90"/>
+        <Height val="96"/>
+
+        <StateGroup name="LadderState">
+            <DefaultState val="GrandMaster"/>
+            <State name="GrandMaster">
+                <When type="AnimationState" frame="$this" LadderState="GrandMaster"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" texture="@UI/Glues_Icons_Ladder_Grandmaster_StarBlur"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" texture="@UI/Glues_Icons_Ladder_Master_StarBlurBright"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBack" texture="@UI/Glues_Icons_Ladder_Master_StarBack"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Star" texture="@UI/Glues_Icons_Ladder_Grandmaster_Star"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBright" texture="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_stargm.dds"/>
+            </State>           
+        </StateGroup>
+
+        <Frame type="Image" name="IconBase">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="90"/>
+            <Height val="91"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_grandmaster_3.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Shimmer" template="LadderTemplates/ShimmerMasterTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="90"/>
+            <Height val="96"/>
+        </Frame>
+
+        <Frame type="Image" name="MasterStarBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="90"/>
+            <Height val="91"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBlur"/>
+            <BlendMode val="Add"/>
+
+            <Animation name="StarBlur">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                    <Key type="CurveReal" time="0" inout="Linear" value="77"/>
+                    <Key type="CurveReal" time="0.1" inout="Linear" value="77"/>
+                    <Key type="CurveReal" time="0.3" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="0.6" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="1.9" inout="Linear" value="77"/>
+                    <Key type="CurveReal" time="3.3" inout="Linear" value="77"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Image" name="MasterStarBlurBright">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="90"/>
+            <Height val="91"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBlurBright"/>
+            <BlendMode val="Add"/>
+
+            <Animation name="StarBlur">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                    <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.1" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.3" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="0.6" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="1.9" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Image" name="StarBack">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="8"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <Width val="63"/>
+            <Height val="60"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBack"/>
+        </Frame>
+
+        <Frame type="Image" name="StarWings">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="90"/>
+            <Height val="91"/>
+            <Visible val="False"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Grandmaster_StarWings"/>
+        </Frame>
+
+        <Frame type="Image" name="Star">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <Width val="54"/>
+            <Height val="54"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_Star"/>
+        </Frame>
+
+        <Frame type="Image" name="StarBright">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="12"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <Width val="54"/>
+            <Height val="54"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+            <BlendMode val="Add"/>
+
+            <Animation name="StarBlur">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                    <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.1" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.3" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="0.6" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="1.9" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Frame" name="StarInnerBurstFrame">
+            <Anchor side="Top" relative="$parent/Star" pos="Min" offset="1"/>
+            <Anchor side="Bottom" relative="$parent/Star" pos="Max" offset="-1"/>
+            <Anchor side="Left" relative="$parent/Star" pos="Min" offset="1"/>
+            <Anchor side="Right" relative="$parent/Star" pos="Max" offset="-1"/>
+            <AlphaMaskTexture val="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+
+            <Frame type="Image" name="StarInnerBurst">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+                <Width val="58"/>
+                <Height val="56"/>
+                <Texture val="@UI/Glues_Icons_Ladder_MasterStarInnerBlur"/>
+                <BlendMode val="Add"/>
+
+                <Animation name="StarBurst">
+                    <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                    <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="255"/>
+                        <Key type="CurveReal" time="0.5" inout="Linear" value="255"/>
+                        <Key type="CurveReal" time="1.3" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                    </Controller>
+                    <Controller name="Dimension_0" type="Dimension" end="Loop" dimension="Width" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="-38"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.9" inout="Linear" value="13"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="13"/>
+                    </Controller>
+                    <Controller name="Dimension_1" type="Dimension" end="Loop" dimension="Height" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="-38"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.9" inout="Linear" value="13"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="13"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="StarHexBurstFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="1"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <AlphaMaskTexture val="@UI/Glues_Icons_Ladder_MasterStarHexMask"/>
+            <Width val="78"/>
+            <Height val="86"/>
+
+            <Frame type="Image" name="HexInnerBurst">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+                <Width val="37"/>
+                <Height val="37"/>
+                <Texture val="@UI/Glues_Icons_Ladder_MasterStarCircleBlur"/>
+                <BlendMode val="Add"/>
+
+                <Animation name="StarBurst">
+                    <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                    <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.299" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.3" inout="Linear" value="128"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="25"/>
+                        <Key type="CurveReal" time="1.1" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                    </Controller>
+                    <Controller name="Dimension_0" type="Dimension" end="Loop" dimension="Width" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.3" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="34"/>
+                        <Key type="CurveReal" time="1.1" inout="Linear" value="84"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="84"/>
+                    </Controller>
+                    <Controller name="Dimension_1" type="Dimension" end="Loop" dimension="Height" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.3" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="34"/>
+                        <Key type="CurveReal" time="1.1" inout="Linear" value="84"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="84"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Master0">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="21"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_grandmaster_0.dds"/>
+            <Width val="96"/>
+            <Height val="79"/>
+        </Frame>
+
+        <Frame type="Image" name="Master2">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="56"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="52"/>
+            <Height val="32"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_grandmaster_2.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Master1">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="48"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_grandmaster_1.dds"/>
+            <Width val="89"/>
+            <Height val="44"/>
+        </Frame>
+
+        <Frame type="Image" name="StarTier0">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="63"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="32"/>
+            <Height val="31"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_tier0_stargm.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="RankBadge">
+
+        <Frame type="Frame" name="GrandmasterIcon" template="LadderResizableTemplates/League_Grandmaster">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Width val="120"/>
+            <Visible val="True"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="PlayerLabelTemplate">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Anchor side="Bottom" relative="$this/Label" pos="Max" offset="10"/>
+        <Width val="450"/>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets\Textures\WoLGlues\Scrollbar\ScrollbarBG.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-10"/>
+            <Text val="@UI/Ladder/Content"/>
+            <Options val="NewLineIfTruncated"/>
+            <Style val="LadderContent"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="LadderListItemTemplate">
+        <CollapseLayout val="true"/>    
+        <Height val="32"/>
+
+        <Frame type="Image" name="BGNormal">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\LadderPanel\LadderListItemNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BGHover">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\LadderPanel\LadderListItemHover.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="RankName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="25"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="@UI/Ladder/Rank"/>
+            <Visible val="false"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Image" name="RankIndicator">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/RankName" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/RankName" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Height val="32"/>
+            <Width val="32"/>
+            <Texture val="Assets\Textures\sc2_ui_userprofile_ladderlist_icon_uparrow.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="PlayerName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/RankIndicator" pos="Max" offset="30"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="[Slayers]Boxer"/>
+            <Width val="300"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="LossNum">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-10"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="42"/>
+            <Width val="100"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="WinNum">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/LossNum" pos="Min" offset="-30"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="87"/>
+            <Width val="100"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="MMR">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/WinNum" pos="Min" offset="-30"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="2215"/>
+            <Width val="100"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+    </Frame>
+
+
+    <Frame type="Frame" name="PlayerLadderCardTemplate">
+        <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        <Height val="60"/>
+        <Width val="450"/>
+
+        <CollapseLayout val="True"/>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets\Textures\WoLGlues\Scrollbar\ScrollbarBG.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="ModeName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="1v1"/>
+            <Width val="50"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Image" name="RaceIcon">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/ModeName" pos="Max" offset="15"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Height val="50"/>
+            <Width val="50"/>
+            <Texture val="Assets\Textures\ui_battlenet_glues_scorescreen_raceicon_terr.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="RankName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/RaceIcon" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="Grandmaster"/>
+            <Width val="200"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Label" name="RankNumber">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/RankName" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="17"/>
+            <Width val="50"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Image" name="RankIndicator">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/RankNumber" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Height val="32"/>
+            <Width val="32"/>
+            <Texture val="Assets\Textures\sc2_ui_userprofile_ladderlist_icon_uparrow.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="HeaderTemplate">
+        <Height val="50"/>
+        <Width val="450"/>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <TextureType val="NineSlice"/>
+            <Texture val="Assets\Textures\WoLGlues\Scrollbar\ScrollbarBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Anchor relative="$parent" offset="10"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="200"/>
+            <Texture val="Assets\Textures\WoLGlues\Scrollbar\ScrollbarHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="SelectedImage">
+            <Anchor relative="$parent" offset="10"/>
+            <Visible val="false"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="200"/>
+            <Texture val="Assets\Textures\WoLGlues\Scrollbar\ScrollbarHover.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="TopicName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Text val="@UI/Ladder/MyLeague"/>
+            <Width val="250"/>
+            <Style val="ProfileAchievementNumberSubB"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <StateGroup name="ToggledStateGroup">
+            <DefaultState val="NotToggled"/>
+            
+            <State name="Toggled">
+                <When type="Property" toggled="true"/>
+                <Action type="SetProperty" HoverSound=""/>
+            </State>
+            
+            <State name="NotToggled">
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="Arrow">
+            <Anchor side="Top" relative="$parent/HitTestFrame" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/HitTestFrame" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/HitTestFrame" pos="Max" offset="-40"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_PageArrow"/>
+            <Rotation val="180"/>
+            <DesaturateOnDisable val="false"/>
+            <RenderPriority val="650"/>
+
+            <StateGroup name="ExpansionState">
+                <State name="Collapsed">
+                    <When type="StateGroup" frame="$parent" ExpansionState="Collapsed"/>
+
+                    <Action type="SetProperty" frame="$this" rotation="180"/>
+                </State>
+
+                <State name="Expanded">
+                    <When type="StateGroup" frame="$parent" ExpansionState="Expanded"/>
+
+                    <Action type="SetProperty" frame="$this" rotation="270"/>
+                </State>
+            </StateGroup>
+        </Frame>
+
+        <Frame type="Button" name="UntoggleButton">
+            <Anchor relative="$parent/HitTestFrame"/>
+            <Visible val="False"/>
+            <Alpha val="0"/>
+
+            <HitTestFrame val="HitTestFrame"/>
+
+            <Frame type="Frame" name="HitTestFrame">
+                <Anchor relative="$parent"/>
+            </Frame>
+
+            <Animation name="UntoggleHover">
+                <Event event="MouseEnter" action="DirectionForward,Play" frame="$this"/>
+                <Event event="MouseEnter" action="DirectionReverse,Play" frame="$this"/>
+
+                <Controller type="Property" end="Pause" frame="$parent" property="Hovering">
+                    <Key type="Property" time="0.0" value="False"/>
+                    <Key type="Property" time="0.001" value="True"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <StateGroup name="ClickSoundState">
+            <DefaultState val="DoNotPlay"/>
+            
+            <State name="Play">
+                <When type="Property" Toggled="False"/>
+                <Action type="SetProperty" ClickSound="@UI_FileSelectionSelect"/>
+            </State>
+            
+            <State name="DoNotPlay">
+                <Action type="SetProperty" ClickSound=""/>
+            </State>
+        </StateGroup>
+        
+        <StateGroup name="HoverSoundState">
+            <DefaultState val="DoNotPlay"/>
+            
+            <State name="Play">
+                <When type="Property" Toggled="False"/>
+                <When type="Property" Hovering="False"/>
+                <Action type="SetProperty" HoverSound="@UI_HoverTick"/>
+            </State>
+            
+            <State name="DoNotPlay">
+                <Action type="SetProperty" HoverSound=""/>
+            </State>
+        </StateGroup>
+
+        <StateGroup name="ExpansionState">
+            <DefaultState val="Collapsed"/>
+            
+            <State name="Expanded">
+                <Action type="SetProperty" frame="Arrow" rotation="270"/>
+            </State>
+            
+            <State name="Collapsed">
+                <Action type="SetProperty" frame="Arrow" Rotation="180"/>
+            </State>
+
+        </StateGroup>
+
+        <Animation name="Toggleon">
+            <Event event="OnClick" action="Reset,Play" frame="$this"/>
+            <Event event="Default" action="Reset,Play" frame="$this"/>
+        
+            <Controller type="State" end="Pause" frame="$this" stateGroup="ExpansionState">
+                <Key type="Identifier" time="0.0" value="Expanded"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/SelectedImage">
+                <Key type="Bool" time="0.0" value="True"/>
+            </Controller>
+
+            <Controller type="Style" end="Pause" style1="ProfileAchievementNumberSubB" style2="LadderHeaderSelected" frame="$this/TopicName">
+                <Key type="Curve" time="0" value="1"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="ToggleOff">
+            <Event event="OnClick" action="Reset,Play" frame="$this/UntoggleButton"/>
+
+            <Controller type="State" end="Pause" frame="$this" stateGroup="ExpansionState">
+                <Key type="Identifier" time="0.0" value="Collapsed"/>
+                
+            </Controller>
+
+            <Controller type="Property" end="Pause" frame="$this" property="Toggled">
+                <Key type="Property" time="0.0" value="False"/>
+            </Controller>
+
+            <Controller type="Visibility" end="Pause" frame="$this/SelectedImage">
+                <Key type="Bool" time="0.0" value="False"/>
+            </Controller>
+
+
+            <Controller type="Style" end="Pause" style1="ProfileAchievementNumberSubB" style2="LadderHeaderSelected" frame="$this/TopicName">
+                <Key type="Curve" time="0" value="0"/>
+            </Controller>
+        </Animation>
+
+        <StateGroup name="Reset">
+            <DefaultState val="Untoggleable"/>
+
+            <State name="Untoggleable">
+                <When type="StateGroup" frame="$this" ExpansionState="Collapsed"/>
+                <Action type="SetProperty" frame="$this/UntoggleButton" Visible="False"/>
+                <Action type="SetProperty" frame="$this" AcceptsMouse="True"/>
+            </State>
+                
+            <State name="Toggleable">
+                <When type="StateGroup" frame="$this" ExpansionState="Expanded"/>
+                <Action type="SetProperty" frame="$this/UntoggleButton" Visible="True"/>
+                <Action type="SetProperty" frame="$this" AcceptsMouse="False"/>
+            </State>
+        </StateGroup>        
+    </Frame>
+
+    <Frame type="ScrollableFrame" name="LeftPanelTab">
+
+        <Frame type="Frame" name="ContainerFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <!-- Modify Anchor to last button in the list -->
+            <Anchor side="Bottom" relative="$this/SubtabGroup1" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+            <!-- Collapsible Tab -->
+
+            <Frame type="Button" name="TabButton0" template="GlueLadderPanel/HeaderTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+                <Frame type="Label" name="TopicName">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Text val="@UI/Ladder/AboutLadder"/>
+                    <Width val="250"/>
+                    <Style val="ProfileAchievementNumberSubB"/>
+                </Frame>
+
+                <StateGroup name="ExpansionState">
+                    <DefaultState val="Collapsed"/>
+
+                    <State name="Collapsed">
+                        <Action type="SetProperty" frame="$parent/SubtabGroup0" visible="False"/>
+                    </State>
+
+                    <State name="Expanded">
+                        <Action type="SetProperty" frame="$parent/SubtabGroup0" visible="True"/>
+                    </State>
+                </StateGroup>
+            </Frame>
+
+            <Frame type="Frame" name="SubtabGroup0" template="GlueLadderPanel/SubtabGroupTemplate">
+                <Anchor side="Top" relative="$parent/TabButton0" pos="Max" offset="10"/>
+                <Anchor side="Bottom" relative="$this/SubTabButton0" pos="Max" offset="0"/>
+
+                <Frame type="Frame" name="SubTabButton0" template="GlueLadderPanel/PlayerLabelTemplate">                
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+            </Frame>
+
+
+            <Frame type="Button" name="TabButton1" template="GlueLadderPanel/HeaderTemplate">
+                <Anchor side="Top" relative="$parent/SubtabGroup0" pos="Max" offset="10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+                <StateGroup name="ExpansionState">
+                    <DefaultState val="Collapsed"/>
+
+                    <State name="Collapsed">
+                        <Action type="SetProperty" frame="$parent/SubtabGroup1" visible="False"/>
+                    </State>
+
+                    <State name="Expanded">
+                        <Action type="SetProperty" frame="$parent/SubtabGroup1" visible="True"/>
+                    </State>
+                </StateGroup>
+            </Frame>
+
+            <Frame type="Frame" name="SubtabGroup1" template="GlueLadderPanel/SubtabGroupTemplate">
+                <!-- Check that anchor is the Parent Tab -->
+                <Anchor side="Top" relative="$parent/TabButton1" pos="Max" offset="10"/>
+                <!-- Modify anchor to the last tab added on the panel -->
+                <Anchor side="Bottom" relative="$this/SubTabButton4" pos="Max" offset="0"/>
+
+                <Frame type="Frame" name="SubTabButton1" template="GlueLadderPanel/PlayerLadderCardTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="SubTabButton2" template="GlueLadderPanel/PlayerLadderCardTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="10"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>                    
+                </Frame>
+
+                <Frame type="Frame" name="SubTabButton3" template="GlueLadderPanel/PlayerLadderCardTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="10"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>                    
+                </Frame>
+
+                <Frame type="Frame" name="SubTabButton4" template="GlueLadderPanel/PlayerLadderCardTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="10"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>                    
+                </Frame>
+            </Frame>        
+
+            <StateGroup name="TabToggles">
+                <DefaultState val="Default"/>
+            
+                <State name="Default">
+                    <Action type="SendEvent" frame="$this/TabButton0" event="Default"/>
+                    <Action type="SetProperty" frame="$this/TabButton1" Toggled="False"/>
+                    <Action type="SetState" frame="$this/TabButton1" group="ExpansionState" state="Collapsed"/>
+                </State>
+
+                <State name="Tab00">
+                    <Action type="SetProperty" frame="$this/TabButton0" Toggled="True"/>
+                    <Action type="SetState" frame="$this/TabButton0" group="ExpansionState" state="Expanded"/>
+                </State>
+
+                <State name="Tab00Off">
+                    <Action type="SetProperty" frame="$this/TabButton1" Toggled="True"/>
+                    <Action type="SetState" frame="$this/TabButton1" group="ExpansionState" state="Collapsed"/>
+                </State>
+            </StateGroup>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="LadderPanel">        
+
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="255"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBG">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\MainPanel\MainBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMask">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MainBGMask.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Text val="@UI/Ladder/Title"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="Frame" name="LeftPanel">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="20"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-30"/>
+            <Anchor side="Left" relative="$parent/MainPageName" pos="Min" offset="15"/>
+            <Width val="470"/>
+
+            <Frame type="ScrollableFrame" name="SubPage" template="GlueLadderPanel/LeftPanelTab">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <AcceptsMouse val="True"/>
+
+                <Frame type="Image" name="ScrollBarBackground">
+                    <Anchor side="Top" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+                    <Anchor side="Bottom" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+                    <Anchor side="Left" relative="$parent/ScrollBar" pos="Min" offset="-4"/>
+                    <Anchor side="Right" relative="$parent/ScrollBar" pos="Max" offset="4"/>
+                    <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Background"/>
+                    <Visible val="{$parent/ScrollBar/@Visible}"/>
+                    <CollapseLayout val="True"/>
+                    <TextureType val="NineSlice"/>
+                    <Alpha val="255"/>
+                    <Unclipped val="true"/>
+                        
+                    <StateGroup name="AlphaState">
+                        <DefaultState val="NotVisible"/>
+                    
+                        <State name="Visible">
+                            <When type="Property" frame="$parent/ScrollBar" Visible="True"/>
+                            <Action type="SetProperty" frame="$this" Alpha="255"/>
+                        </State>
+                    
+                        <State name="NotVisible">
+                            <Action type="SetProperty" frame="$this" Alpha="100"/>
+                        </State>
+                    </StateGroup>
+                </Frame>
+        
+
+                <Frame type="ScrollBar" name="ScrollBar">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="7"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="-7"/>
+                    <Anchor side="Left" relative="$parent/ContainerFrame" pos="Max" offset="4"/>
+                    <Width val="12"/>
+                    <Orientation val="Vertical"/>
+                    <PreserveAnchorOffset val="True"/>
+                    <StepValue val="25"/>
+                    <Continuous val="true"/>
+                    
+                    <Frame type="Button" name="Button">
+                        <NormalImage val="NormalImage"/>
+                        <HoverImage val="HoverImage"/>`
+                        <Unclipped val="True"/>
+
+                        <Frame type="Image" name="NormalImage">
+                            <Anchor relative="$parent"/>
+                            <LayerCount val="2"/>
+                            
+                            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="0"/>
+                            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Normal" layer="1"/>
+                            <TextureType val="NineSlice" layer="0"/>
+                            <TextureType val="NineSlice" layer="1"/>
+                        </Frame>
+
+                        <Frame type="Image" name="HoverImage">
+                            <Anchor relative="$parent"/>
+                            <Texture val="@UI/SC2_UI_UserProfile_ScrollBar_Hover"/>
+                            <TextureType val="NineSlice"/>
+                        </Frame>
+                    </Frame>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="RightPanel">
+            <Anchor side="Top" relative="$parent/LeftPanel" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/LeftPanel" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/LeftPanel" pos="Max" offset="10"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-10"/>
+
+            <Frame type="Frame" name="Header">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Height val="90"/>
+                
+                <Frame type="Frame" name="GrandmasterIcon" template="GlueLadderPanel/GrandMasterIcon">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                    <Visible val="True"/>
+                </Frame>
+
+                <Frame type="Label" name="LeagueName">
+                    <Anchor side="Top" relative="$parent/GrandmasterIcon" pos="Min" offset="15"/>
+                    <Anchor side="Left" relative="$parent/GrandmasterIcon" pos="Max" offset="10"/>
+                    <Text val="@UI/Ladder/GMBoard"/>
+                    <Style val="LadderGMLeague"/>
+                </Frame>
+            
+                <Frame type="Label" name="Top16">
+                    <Anchor side="Top" relative="$parent/LeagueName" pos="Max" offset="5"/>
+                    <Anchor side="Left" relative="$parent/GrandmasterIcon" pos="Max" offset="10"/>
+                    <Text val="@UI/Ladder/GMBoardSub"/>
+                    <Color val="#ff66b9ff"/>
+                    <Style val="LadderDivision"/>
+                </Frame>
+        
+                <Frame type="Button" name="Info" template="StandardTemplates/StandardHelpButtonTemplate">
+                    <Anchor side="Top" relative="$parent/Top16" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent/Top16" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Top16" pos="Max" offset="10"/>
+                    <Width val="24"/>
+                    <Height val="24"/>
+                    <Tooltip val="@UI/Ladder/GMBoardDescription"/>
+                    <TooltipAnchorPosition val="BottomRight"/>
+                </Frame>
+
+            </Frame>
+
+            <Frame type="Frame" name="GrandMasterList">
+                <Anchor side="Top" relative="$parent/Header" pos="Max" offset="10"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+
+                <Frame type="Frame" name="Item0" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+
+                    <Frame type="Label" name="RankName">
+                        <Visible val="True"/>
+                    </Frame>
+
+                    <Frame type="Image" name="RankIndicator">
+                        <Visible val="false"/>
+                    </Frame>
+
+                    <Frame type="Label" name="PlayerName">
+                        <Text val="@UI/Ladder/GMBoardPlayer"/>
+                    </Frame>
+
+                    <Frame type="Label" name="LossNum">
+                        <Text val="@UI/Ladder/GMBoardLosses"/>
+                    </Frame>
+
+                    <Frame type="Label" name="WinNum">
+                        <Text val="@UI/Ladder/GMBoardWins"/>
+                    </Frame>
+
+                    <Frame type="Label" name="MMR">                    
+                        <Text val="@UI/Ladder/GMBoardMMR"/>
+                    </Frame>
+
+                </Frame>
+
+                <Frame type="Frame" name="Item1" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item2" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item3" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item4" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item5" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item6" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item7" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item8" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item9" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item10" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item11" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item12" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item13" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item14" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item15" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+                <Frame type="Frame" name="Item16" template="GlueLadderPanel/LadderListItemTemplate">
+                    <Anchor side="Top" relative="$sibling-1" pos="Max" offset="3"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                </Frame>
+
+            </Frame>
+
+            <Frame type="Frame" name="DisabledFrame">
+                <Anchor side="Top" relative="$parent/GrandMasterList/Item0" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/GrandMasterList" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/GrandMasterList" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/GrandMasterList/Item16" pos="Max" offset="0"/>                
+
+                <Frame type="Image" name="BackgroundFrame">
+                    <Anchor relative="$parent"/>
+                    <LayerColor val="000000"/>
+                    <Alpha val="220"/>
+            
+                    <Animation name="DialogAnimation">
+                        <Event event="OnShown" action="DirectionForward" frame="$parent"/>
+                        <Event event="OnShown" action="Play" frame="$parent"/>
+                        <Event event="DialogDismissed" action="DirectionReverse" frame="$parent"/>
+                        <Event event="DialogDismissed" action="Play" frame="$parent"/>
+
+                        <Controller type="Blur" end="Pause">
+                            <Key type="Curve" time="0" value="0.0" out="Auto"/>
+                            <Key type="Curve" time="0.2" value="1.0" in="Auto"/>
+                        </Controller>
+                    </Animation>
+                </Frame>
+
+                <Frame type="Label" name="Info">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="13"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="13"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="-13"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="-13"/>
+                    <Text val="@UI/Ladder/GMBoardDisabled"/>
+                    <Style val="ProfileNoMatchHistory"/>
+                </Frame>
+            </Frame>
+
+        </Frame>
+    </Frame>
+</Desc>

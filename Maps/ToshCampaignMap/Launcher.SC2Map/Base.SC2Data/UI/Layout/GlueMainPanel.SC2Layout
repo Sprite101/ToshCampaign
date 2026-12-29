@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Include path="UI/Layout/WoLButtonTemplates.SC2Layout"/>
+    <Include path="UI/Layout/MultiPlayerLeagueIconTemplates.SC2Layout"/>
+    <Include path="UI/Layout/MultiPlayerMapVetoTemplates.SC2Layout"/>
+
+    <Frame type="Frame" name="PlayMultiplayerPanel">
+
+        <StateGroup name="RaceToggle">
+            <DefaultState val="Terran"/>
+            
+            <State name="Terran">
+                <When type="AnimationState" RaceToggle="Terran"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerTerran" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerProtoss" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerZerg" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerRandom" Visible="False"/>
+            </State>
+        
+            <State name="Protoss">
+                <When type="AnimationState" RaceToggle="Protoss"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerTerran" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerProtoss" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerZerg" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerRandom" Visible="False"/>
+            </State>
+
+            <State name="Zerg">
+                <When type="AnimationState" RaceToggle="Zerg"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerTerran" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerProtoss" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerZerg" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerRandom" Visible="False"/>
+            </State>
+
+            <State name="Random">
+                <When type="AnimationState" RaceToggle="Random"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerTerran" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerProtoss" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerZerg" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MainBGMultiplayerRandom" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="150"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMask">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MainBGMask.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Text val="@UI/PlayGame/Title"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMultiplayerTerran">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="150"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainBGTerranAlternative.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMultiplayerProtoss">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="150"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainBGProtossAlternative.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMultiplayerZerg">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="150"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainBGZergAlternative.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MainBGMultiplayerRandom">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="150"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainBGRandom.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="MultiplayerSelectionPanel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+
+            <Frame type="Frame" name="ModeSelectionFrame">
+                <Height val="120"/>
+                <Width val="440"/>
+                <Anchor side="Top" relative="$parent/$parent/MainPageName" pos="Max" offset="80"/>
+                <Anchor side="Left" relative="$parent/$parent/MainPageName" pos="Min" offset="20"/>
+
+                    <Frame type="Image" name="ModeDivider">
+                        <Width val="440"/>
+                        <Height val="64"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainDivider01.dds"/>
+                    </Frame>
+
+                    <Frame type="Label" name="ModeDividerIndicator">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="100"/>
+                        <Text val="@UI/PlayGame/SelectMode"/>
+                        <Style val="PanelGlue"/>
+                    </Frame>
+
+                    <Frame type="Button" name="Mode01" template="WoLButtonTemplates/ModeSelectionButtonTemplate">
+                        <Anchor side="Top" relative="$parent/ModeDividerIndicator" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent/ModeDivider" pos="Min" offset="30"/>
+                        <Frame type="Label" name="Label">
+                            <Text val="1v1"/>
+                        </Frame>
+                    </Frame>
+
+                    <Frame type="Button" name="Mode02" template="WoLButtonTemplates/ModeSelectionButtonTemplate">
+                        <Anchor side="Top" relative="$parent/Mode01" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent/Mode01" pos="Max" offset="5"/>
+                        <Frame type="Label" name="Label">
+                            <Text val="2v2"/>
+                        </Frame>
+                    </Frame>
+            </Frame>
+
+            <Frame type="Frame" name="RaceSelectionFrame">
+                <Width val="800"/>
+                <Height val="160"/>
+                <Anchor side="Top" relative="$parent/ModeSelectionFrame" pos="Max" offset="10"/>
+                <Anchor side="Left" relative="$parent/ModeSelectionFrame" pos="Min" offset="0"/>
+
+                    <Frame type="Image" name="ModeDivider">
+                        <Width val="800"/>
+                        <Height val="64"/>
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                        <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainDivider02.dds"/>
+                    </Frame>
+
+                    <Frame type="Label" name="ModeDividerIndicator">
+                        <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+                        <Anchor side="Left" relative="$parent" pos="Min" offset="100"/>
+                        <Text val="@UI/PlayGame/SelectRace"/>
+                        <Style val="PanelGlue"/>
+                    </Frame>
+
+                    <Frame type="Button" name="Race01" template="WoLButtonTemplates/RaceSelectionButtonTemplate">
+                        <Anchor side="Top" relative="$parent/ModeDividerIndicator" pos="Max" offset="0"/>
+                        <Anchor side="Left" relative="$parent/ModeDivider" pos="Min" offset="30"/>
+
+                        <Frame type="Image" name="RaceIconNormal">
+                            <Width val="68"/>
+                            <Height val="62"/>
+                            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-19"/>
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/TerranIconNormal.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconHover">
+                            <Width val="68"/>
+                            <Height val="62"/>
+                            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-19"/>
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/TerranIconHover.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconPressed">
+                            <Width val="68"/>
+                            <Height val="62"/>
+                            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-19"/>
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/TerranIconPressed.dds"/>
+                        </Frame>
+
+                        <Frame type="Label" name="Label">
+                            <Text val="@UI/PlayGame/Terran"/>
+                        </Frame>
+                    </Frame>
+
+                    <Frame type="Button" name="Race02" template="WoLButtonTemplates/RaceSelectionButtonTemplate">
+                        <Anchor side="Top" relative="$parent/Race01" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent/Race01" pos="Max" offset="5"/>
+                        <Frame type="Label" name="Label">
+                            <Text val="@UI/PlayGame/Protoss"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconNormal">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ProtossIconNormal.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconHover">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ProtossIconHover.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconPressed">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ProtossIconPressed.dds"/>
+                        </Frame>
+                    </Frame>
+
+                    <Frame type="Button" name="Race03" template="WoLButtonTemplates/RaceSelectionButtonTemplate">
+                        <Anchor side="Top" relative="$parent/Race02" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent/Race02" pos="Max" offset="5"/>
+                        <Frame type="Label" name="Label">
+                            <Text val="@UI/PlayGame/Zerg"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconNormal">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ZergIconNormal.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconHover">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ZergIconHover.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconPressed">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/ZergIconPressed.dds"/>
+                        </Frame>
+                    </Frame>
+
+                    <Frame type="Button" name="Race04" template="WoLButtonTemplates/RaceSelectionButtonTemplate">
+                        <Anchor side="Top" relative="$parent/Race03" pos="Min" offset="0"/>
+                        <Anchor side="Left" relative="$parent/Race03" pos="Max" offset="5"/>
+                        <Frame type="Label" name="Label">
+                            <Text val="@UI/PlayGame/Random"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconNormal">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/RandomIconNormal.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconHover">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/RandomIconHover.dds"/>
+                        </Frame>
+
+                        <Frame type="Image" name="RaceIconPressed">
+                            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/RandomIconPressed.dds"/>
+                        </Frame>
+                    </Frame>
+            </Frame>
+            
+
+
+        </Frame>
+
+        <Frame type="Frame" name="LeagueFrame">
+            <Width val="1000"/>
+            <Height val="230"/>
+            <Anchor side="Top" relative="$parent/MultiplayerSelectionPanel/RaceSelectionFrame" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+
+            <Frame type="Frame" name="LeagueIconDisplay" template="MultiPlayerLeagueIconTemplates/MasterLeague">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+            </Frame>
+
+            <Frame type="Frame" name="LeagueStatsDisplay" template="MultiPlayerLeagueIconTemplates/LeagueStats">
+                <Anchor side="Top" relative="$parent/LeagueIconDisplay" pos="Min" offset="50"/>
+                <Anchor side="Left" relative="$parent/LeagueIconDisplay" pos="Max" offset="20"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="PlayButton" template="WoLButtonTemplates/StandardButtonAlternateTemplate">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="80"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/PlayGame/FindMatch"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="MapVetoButton" template="WoLButtonTemplates/StandardButtonTemplate">
+            <Anchor side="Top" relative="$parent/PlayButton" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/PlayButton" pos="Max" offset="60"/>
+            <Frame type="Label" name="Label">
+                <Text val="@UI/PlayGame/MapPreferences"/>
+            </Frame>
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Frame" name="ToshCampaignPanel">
+        <Visible val="false"/>
+        <Frame type="Image" name="CampaignArt">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MainPanel/MultiPlayerPlayPage/MainBGTerran.dds"/>
+            <Alpha val="230"/>
+        </Frame>
+        <Frame type="Label" name="CampaignTitle">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="28"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="48"/>
+            <Style val="MainPanelGlueTitle"/>
+            <Text val="@Tosh/Title"/>
+        </Frame>
+        <Frame type="Button" name="ContinueCampaign" template="WoLButtonTemplates/StandardButtonAlternateTemplate">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-38"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="48"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@Tosh/Continue"/>
+            </Frame>
+        </Frame>
+    </Frame>
+</Desc>

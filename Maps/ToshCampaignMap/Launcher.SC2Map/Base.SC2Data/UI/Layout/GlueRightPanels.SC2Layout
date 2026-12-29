@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="AvatarFrame">
+        <Width val="320"/>
+        <Height val="200"/>
+        <AcceptsMouse val="true"/>
+
+        <StateGroup name="ReadyState">
+            <DefaultState val="NotReady"/>
+        
+            <State name="Ready">
+                <When type="AnimationState" frame="$this" ReadyState="Ready"/>
+                <Action type="SetProperty" frame="$this/ReadyIcon" Visible="True"/>
+            </State>
+        
+            <State name="NotReady">
+                <When type="AnimationState" frame="$this" ReadyState="NotReady"/>
+                <Action type="SetProperty" frame="$this/ReadyIcon" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="BorderNormal">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/RightPanel/AvatarBorderNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/RightPanel/AvatarBorderHover.dds"/>
+            <Alpha val="0"/>
+
+            <Animation name="HoveredAnim">
+                <Event event="OnMouseEnter" action="DirectionForward" frame="$parent"/>
+                <Event event="OnMouseEnter" action="Play" frame="$parent"/>
+                <Event event="OnMouseExit" action="DirectionReverse" frame="$parent"/>
+                <Event event="OnMouseExit" action="Play" frame="$parent"/>
+
+                <Controller type="Fade" end="Pause" frame="$this">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="0.1" value="255" in="Fast"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Frame" name="Portrait">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Width val="140"/>
+            <Height val="140"/>
+
+            <Frame type="Image" name="PortraitImage">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="80"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+
+                <Width val="195"/>
+                <Height val="293"/>
+                <Texture val="Assets\Textures\marineportrait_static.dds"/>        
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="AvatarDarkenImage">
+            <Anchor relative="$parent/Portrait" offset="15"/>
+            <LayerCount val="2"/>
+            <Alpha val="0"/>
+            <!--<Texture val="@UI/Storm_UI_PortraitBorder_DefaultMask_Medium" layer="0"/>-->
+            <AlphaLayer val="True" layer="0"/>
+            <WrapUV val="False" layer="0"/>         
+            <Color val="000000" layer="1"/>            
+        </Frame>
+
+        <Frame type="Image" name="ReadyIcon">
+            <Anchor side="Top" relative="$parent/Portrait" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/Portrait" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/Portrait" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/Portrait" pos="Mid" offset="0"/>
+            <Texture val="@UI/Glues_Icons_PartyReady_Small"/>
+            <DesaturateOnDisable val="False"/>
+            <Width val="96"/>
+            <Height val="96"/>
+            <Animation name="OnShown">
+                <Event event="OnShown" action="DirectionForward"/>
+                <Event event="OnShown" action="Play"/>
+                <Event event="OnHidden" action="DirectionReverse"/>
+                <Event event="OnHidden" action="Play"/>
+
+                <Controller type="Fade" end="Pause" >
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="0.6" value="255" in="Slow"/>
+                </Controller>
+                <Controller type="Dimension" dimension="Width" relative="False" percentage="True" end="Pause" >
+                    <Key type="Curve" time="0" value="50" in="linear" out="Fast"/>
+                    <Key type="Curve" time=".2" value="120" in="Slow" out="Slow"/>
+                    <Key type="Curve" time=".3" value="100" in="Fast" />
+                </Controller>
+                <Controller type="Dimension" dimension="Height" relative="False" percentage="True" end="Pause" >
+                    <Key type="Curve" time="0" value="50" in="linear" out="Fast"/>
+                    <Key type="Curve" time=".2" value="120" in="Slow" out="Slow"/>
+                    <Key type="Curve" time=".3" value="100" in="Fast" />
+                </Controller>
+            </Animation>
+            
+            <Animation name="DarkenAvatar">
+                <Event event="OnShown" action="DirectionForward"/>
+                <Event event="OnShown" action="Play"/>
+                <Event event="OnHidden" action="DirectionReverse"/>
+                <Event event="OnHidden" action="Play"/>
+
+                <Controller type="Fade" end="Pause" frame="$parent/AvatarDarkenImage">
+                    <Key type="Curve" time="0" value="0" out="Fast"/>
+                    <Key type="Curve" time="0.4" value="180" in="Slow"/>
+                </Controller>
+            </Animation>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="PartyPanelTemplate">
+        <Width val="550"/>
+        <Height val="200"/>
+
+        <Frame type="Button" name="MainPlayerAvatarFrame" template="GlueRightPanels/AvatarFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="PlayerNumIndicator">
+
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="SinglePlayerFrame">
+            <Anchor side="Top" relative="$parent/MainPlayerAvatarFrame" pos="Min" offset="35"/>
+            <Anchor side="Left" relative="$parent/MainPlayerAvatarFrame" pos="Max" offset="-60"/>
+            <Width val="500"/>
+            <Height val="200"/>
+
+            <Frame type="Label" name="PlayerName">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Text val="UserName"/>
+                <Style val="PartyPanelPlayerName"/>
+            </Frame>
+
+            <Frame type="Image" name="AchievementIcon">
+                <Anchor side="Top" relative="$parent/PlayerName" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Width val="32"/>
+                <Height val="32"/>
+                <Texture val="Assets\Textures\WoLGlues\NavigationPanel\AchievementButtonPressed.dds"/>
+            </Frame>
+
+            <Frame type="Label" name="AchievementStats">
+                <Anchor side="Top" relative="$parent/AchievementIcon" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/AchievementIcon" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/AchievementIcon" pos="Max" offset="5"/>
+                <Text val="355"/>
+                <Style val="PartyPanelPlayerName"/>
+            </Frame>
+        </Frame>
+    </Frame>
+
+</Desc>

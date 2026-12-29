@@ -1,0 +1,739 @@
+// Campaign navigation. Load once per map. Only the story room writes Armory and Brief.
+bool tgLeaving=false;
+bool tgPlayed=false;
+bool tgWon=false;
+int tgTeam=0;
+int tgLevel=1;
+int tgEnemy=0;
+int tgPanel=0;
+int tgMode=0;
+int tgPage=0;
+int[20] tgCtl;
+int tgBack;
+bank tgBank;
+string tgMission="ToshCampaignMap/Tosh01";
+string tgStory="ToshCampaignMap/ToshStory";
+string tgMenu="ToshCampaignMap/Launcher";
+string tgFight="ToshCampaignMap/Skirmish";
+int TGInt(string key,int maxValue,int fallback){
+    int v;
+    if(tgBank==null){return fallback;}
+    if(!BankKeyExists(tgBank,"Campaign",key) || !BankValueIsType(tgBank,"Campaign",key,c_bankTypeInt)){return fallback;}
+    v=BankValueGetAsInt(tgBank,"Campaign",key);
+    if(v<0 || v>maxValue){return fallback;}
+    return v;
+}
+void TGLoad(){
+    tgBank=BankLoad("ToshCampaignUI",1);
+    if(tgBank==null){UIDisplayMessage(PlayerGroupSingle(1),c_messageAreaError,StringToText("无法读取战役存档"));return;}
+    BankWait(tgBank);
+    tgPlayed=TGInt("Visited01",1,0)==1;
+    tgWon=TGInt("Victory01",1,0)==1;
+    tgLevel=TGInt("SkirmishLevel",2,1);
+    tgEnemy=TGInt("SkirmishEnemy",2,0);
+    tgTeam=TGInt("Squad",2,0);
+}
+void TGSave(){
+    if(tgBank==null){return;}
+    if(tgPlayed){BankValueSetFromInt(tgBank,"Campaign","Visited01",1);}
+    if(tgWon){BankValueSetFromInt(tgBank,"Campaign","Victory01",1);}
+    BankValueSetFromInt(tgBank,"Campaign","Squad",tgTeam);
+    BankValueSetFromInt(tgBank,"Campaign","SkirmishLevel",tgLevel);
+    BankValueSetFromInt(tgBank,"Campaign","SkirmishEnemy",tgEnemy);
+    BankSave(tgBank);
+    BankWait(tgBank);
+}
+void TGGo(string path,int result){
+    if(tgLeaving){return;}
+    tgLeaving=true;
+    TGSave();
+    GameSetNextMap(path);
+    GameOver(1,result,false,false);
+}
+string TGTeamName(){
+    if(tgTeam==1){return "突击组    /    两名陆战队员";}
+    if(tgTeam==2){return "机动组    /    一名收割者";}
+    return "单人潜入    /    无随行单位";
+}
+string TGStatus(){
+    if(tgWon){return "已完成";}
+    if(tgPlayed){return "已进入";}
+    return "未开始";
+}
+void TGImage(int d,string asset,int x,int y,int w,int h){
+    int c=DialogControlCreate(d,c_triggerControlTypeImage);
+    playergroup pg=PlayerGroupSingle(1);
+    DialogControlSetSize(c,pg,w,h);
+    DialogControlSetPosition(c,pg,c_anchorTopLeft,x,y);
+    DialogControlSetPropertyAsString(c,c_triggerControlPropertyImage,pg,"Assets\\Textures\\"+asset);
+    if(w==1920){DialogControlSetFullDialog(c,pg,true);}
+    DialogControlSetVisible(c,pg,true);
+}
+void TGBackdrop(string texture){
+    playergroup pg=PlayerGroupSingle(1);
+    int d=DialogCreate(1920,1200,c_anchorCenter,0,0,true);
+    UISetMode(pg,c_uiModeFullscreen,0.0);
+    UISetWorldVisible(pg,false);
+    DialogSetFullscreen(d,true);
+    DialogSetImageVisible(d,false);
+    DialogSetRenderPriority(d,0);
+    TGImage(d,texture,0,0,1920,1200);
+    DialogSetVisible(d,pg,true);
+}
+void TGText(int k,string s){
+    DialogControlSetPropertyAsText(tgCtl[k],c_triggerControlPropertyText,PlayerGroupSingle(1),StringToText(s));
+}
+void TGAdd(int i,int x,int y,int w,int h,bool btn,trigger callback){
+    int kind=c_triggerControlTypeLabel;
+    playergroup pg=PlayerGroupSingle(1);
+    if(btn){kind=c_triggerControlTypeButton;}
+    tgCtl[i]=DialogControlCreate(tgPanel,kind);
+    DialogControlSetSize(tgCtl[i],pg,w,h);
+    DialogControlSetPosition(tgCtl[i],pg,c_anchorTopLeft,x,y);
+    if(btn){TriggerAddEventDialogControl(callback,1,tgCtl[i],c_triggerControlEventTypeClick);}
+    DialogControlSetVisible(tgCtl[i],pg,true);
+}
+int TGHit(int count){
+    int k=0;
+    while(k<count && tgCtl[k]!=EventDialogControl()){k+=1;}
+    return k;
+}
+
+bool tcHubMode=false;
+bool tcLoaded=false;
+// Personal loadout. One local test player, three match-local independent sets.
+int btWindow;
+playergroup btView;
+trigger btClicks;
+int[70] btItem;
+string[192] btNames;
+string[192] btTips;
+int[24] btCount;
+int[72] btPicks;
+int btBase = 0;
+int btPage = 0;
+int btPart = 0;
+int btHover = 0;
+int btSlot = 0;
+bool btStarted = false;
+unit btActor;
+
+void BTData(int pos, string title, string detail) {
+    btNames[pos] = title;
+    btTips[pos] = detail;
+    btCount[pos/8] += 1;
+}
+void BTCatalog() {
+    BTData(0,"AGR-14 步枪","伤害 6     /     射程 6     /     间隔 0.86 秒     ·     持续火力");
+    BTData(1,"狙击步枪","射程 9     /     间隔 1.6 秒     ·     6.75 至 7.65 格内伤害翻倍");
+    BTData(2,"霰弹枪","射程 6     /     每次 8 颗弹丸     ·     3 格以内全额伤害");
+    BTData(8,"红 · 猎人","击杀后恢复生命，低生命时强化攻击。");
+    BTData(9,"蓝 · 魅影","最大能量 +50，每秒回复额外 0.5 点。");
+    BTData(10,"金 · 巧手","冷却时间缩短 15%，加快装置操作。");
+    BTData(16,"金 · 纳米自修复","脱战后自动恢复生命。");
+    BTData(17,"红 · 刺客战斗服","提高移动速度，攻击会解除隐形。");
+    BTData(18,"蓝 · 灵能电容","能量上限 +50，技能消耗降低 15%。");
+    BTData(19,"蓝 · 潜行服","强化隐形，开启时解除控制。");
+    BTData(20,"红 · CMC-300","抵抗爆炸与火焰，无法隐形。");
+    BTData(21,"金 · 工程外骨骼","双倍无人机，装置冷却缩短 20%。");
+    BTData(24,"红 · 目镜植入物","视野 +3，武器射程 +1。");
+    BTData(25,"金 · 智能目镜","自动标记最多五个威胁。");
+    BTData(26,"蓝 · 灵能透镜","周期性强化技能范围与伤害。");
+    BTData(32,"治疗无人机","持续治疗受伤的友方单位。");
+    BTData(33,"防御无人机","拦截来袭的敌方飞弹。");
+    BTData(34,"攻击无人机","机炮协同攻击托什的目标。");
+    BTData(35,"入侵装置","短暂接管无人机械，控制结束后自毁。");
+    BTData(36,"爆发式外骨骼","冲向目标地点并击退沿途敌人。");
+    BTData(37,"肾上腺素","短时间提高攻击速度和移动速度。");
+    BTData(40,"无人机群","在目标区域部署自动寻敌的无人机，持续 30 秒。");
+    BTData(41,"聚变打击","通过激光示踪引导聚变打击，适合攻坚。");
+    BTData(42,"维生力场","展开持续 15 秒的防护力场，最多吸收 800 点伤害。");
+    BTData(48,"制式弹药","基础配置，无额外效果。");
+    BTData(49,"燃烧弹","点燃轻甲目标并持续造成伤害。");
+    BTData(50,"钨芯穿甲弹","对重甲伤害 +25%，攻击间隔 +10%。");
+    BTData(51,"爆破弹","对附近敌人造成溅射伤害。");
+    BTData(52,"电磁干扰弹","强化对机械目标的伤害。");
+    BTData(53,"重型弹","射程 +1.5，攻击间隔 +25%。");
+    BTData(54,"减装弹","射程 -1，伤害和攻击间隔降低。");
+    BTData(56,"制式枪管","标准射程和瞄准时间。");
+    BTData(57,"重型加长枪管","射程 +0.5。");
+    BTData(58,"轻型枪管","射程 -0.5，射击更快。");
+    BTData(64,"制式瞄具","标准瞄具。");
+    BTData(65,"毫米波扫描仪","探测隐形目标，降低移动速度。");
+    BTData(66,"弱点分析仪","连续攻击标记目标，提升后续伤害。");
+    BTData(72,"无改装","保留基础武器技能。");
+    BTData(73,"反弹弹药","弹药向附近敌人弹射。");
+    BTData(74,"下挂空爆弹","发射一枚区域杀伤弹。");
+    BTData(75,"超载弹链","提高射速，射击时无法移动。");
+    BTData(80,"制式弹药","基础狙击弹。");
+    BTData(81,"燃烧弹","对生物目标造成持续伤害。");
+    BTData(82,"钨芯穿甲弹","强化对重甲单位的伤害。");
+    BTData(83,"爆破弹","命中后造成范围伤害。");
+    BTData(84,"电磁干扰弹","强化对机械单位的伤害。");
+    BTData(85,"相位标记弹","使目标受到额外伤害。");
+    BTData(86,"穿刺弹","穿透小型目标，攻击后排。");
+    BTData(88,"制式枪管","标准枪管。");
+    BTData(89,"重型加长枪管","增加射程，延长瞄准。");
+    BTData(90,"轻型枪管","缩短射程，加快瞄准。");
+    BTData(96,"制式瞄具","标准瞄具。");
+    BTData(97,"毫米波扫描仪","侦测隐形单位。");
+    BTData(98,"激光测距器","缩短瞄准时间。");
+    BTData(104,"无改装","无额外效果。");
+    BTData(105,"智能目标追踪","对指定区域快速射击五次。");
+    BTData(106,"轻量化操作系统","快速瞄准，降低单次伤害。");
+    BTData(107,"精调弹药","扩大双倍伤害距离区间。");
+    BTData(108,"电弧","充能后定身近距离敌人。");
+    BTData(112,"制式弹药","标准八颗弹丸。");
+    BTData(113,"龙息弹","点燃生物目标，缩短有效射程。");
+    BTData(114,"箭形弹","提高重甲伤害，减少阻滞。");
+    BTData(115,"破片弹","溅射附近轻甲目标。");
+    BTData(116,"电磁干扰弹","强化对机械目标的伤害。");
+    BTData(117,"小型弹丸","增加弹丸数量，降低单颗伤害。");
+    BTData(118,"霰弹块","减少弹丸数量，提高单颗伤害。");
+    BTData(120,"制式枪口","标准散布。");
+    BTData(121,"收束器","集中火力，延长有效射程。");
+    BTData(122,"鸭嘴收束器","扩大扇形范围。");
+    BTData(128,"制式瞄具","标准瞄具。");
+    BTData(129,"毫米波扫描仪","探测隐形单位。");
+    BTData(130,"斜侧方位准镜","缩短瞄准时间。");
+    BTData(136,"无改装","无额外效果。");
+    BTData(137,"双发扳机","连续开火两次，延长整轮射击间隔。");
+    BTData(138,"强化型循环","降低攻击间隔，缩短射程。");
+    BTData(139,"反冲动能回收器","射击后短暂加速，最多三层。");
+    BTData(144,"无强化","保留基础装置。");
+    BTData(145,"临时护盾","周期性生成护盾。");
+    BTData(146,"双重治疗","同时治疗两个目标。");
+    BTData(152,"无强化","保留基础装置。");
+    BTData(153,"拦截超频","短时提高拦截频率。");
+    BTData(154,"能量回收","拦截时回复能量。");
+    BTData(160,"无强化","保留基础装置。");
+    BTData(161,"导弹改装","将机炮替换为导弹。");
+    BTData(162,"连续射击","持续射击提升攻击速度。");
+    BTData(168,"无强化","保留基础装置。");
+    BTData(169,"自毁爆破","自毁对附近敌人造成伤害。");
+    BTData(170,"延时接管","延长控制时间。");
+    BTData(176,"无强化","保留基础装置。");
+    BTData(177,"快速冷却","缩短冲刺冷却。");
+    BTData(178,"额外充能","额外储存一次冲刺。");
+    BTData(184,"无强化","保留基础装置。");
+    BTData(185,"强化注射","提升速度加成。");
+    BTData(186,"净化免疫","清除并免疫负面效果。");
+}
+int BTPick(int slot) {
+    return btPicks[btBase + slot];
+}
+string BTName(int slot) {
+    return btNames[slot*8 + BTPick(slot)];
+}
+string BTBoost() {
+    int suit = BTPick(2);
+    if (BTPick(1)==0 && (suit==1 || suit==4) && BTPick(3)==0) { return "红色超频   /   追猎"; }
+    if (BTPick(1)==1 && (suit==2 || suit==3) && BTPick(3)==2) { return "蓝色超频   /   灵能"; }
+    if (BTPick(1)==2 && (suit==0 || suit==5) && BTPick(3)==1) { return "金色超频   /   工程"; }
+    return "混合配置   /   未超频";
+}
+void BTPlace(int k, int x, int y, int w, int h) {
+    DialogControlSetSize(btItem[k],btView,w,h);
+    DialogControlSetPosition(btItem[k],btView,c_anchorTopLeft,x,y);
+    DialogControlSetVisible(btItem[k],btView,true);
+}
+void BTText(int k, string s) {
+    DialogControlSetPropertyAsText(btItem[k],c_triggerControlPropertyText,btView,StringToText(s));
+}
+void BTLine(int k, int x, int y, int w, string s) {
+    BTPlace(k,x,y,w,48);
+    BTText(k,s);
+}
+void BTButton(int k,int x,int y,int w,int h,string s,bool chosen) {
+    BTPlace(k,x,y,w,h);
+    if (chosen) {
+        BTText(k,"<c val=\"96FFDC\">"+s+"</c>");
+        DialogControlSetPropertyAsColor(btItem[k],c_triggerControlPropertyColor,btView,Color(56.0,100.0,85.0));
+    } else {
+        BTText(k,s);
+        DialogControlSetPropertyAsColor(btItem[k],c_triggerControlPropertyColor,btView,Color(90.0,96.0,100.0));
+    }
+}
+void BTReset() {
+    int i=0;
+    while(i<24) { btPicks[btBase+i]=0; i+=1; }
+    btPicks[btBase+1]=1;
+    btPicks[btBase+3]=1;
+    btPicks[btBase+4]=3;
+}
+void BTFocus() {
+    if(btPage==1) { btSlot=6+BTPick(0)*4+btPart; }
+    if(btPage==2) { btSlot=1+btPart; }
+    if(btPage==3) { btSlot=18+BTPick(4); }
+    if(btPage==4) { btSlot=5; }
+    if(btPage==0) { btSlot=0; }
+    btHover=BTPick(btSlot);
+}
+string BTSection(int p) {
+    if(p==0) {return "个人总览";}
+    if(p==1) {return "武器";}
+    if(p==2) {return "战斗服";}
+    if(p==3) {return "辅助装置";}
+    return "战场支援";
+}
+string BTArmor(int p) {
+    if(p==0) {return "神经接口";}
+    if(p==1) {return "外置装甲";}
+    return "目镜";
+}
+string BTAttachment(int p) {
+    if(p==0) {return "弹药";}
+    if(p==1 && BTPick(0)==2) {return "枪口";}
+    if(p==1) {return "枪管";}
+    if(p==2) {return "准镜";}
+    return "黑市改装";
+}
+void BTDraw() {
+    int i=0;
+    int j=0;
+    int y=115;
+    int sub=0;
+    int sel=0;
+    int w=BTPick(0);
+    int index=btSlot*8+btHover;
+    string name="";
+    string mark="";
+    while(i<62) { DialogControlSetVisible(btItem[i],btView,false); i+=1; }
+    BTLine(32,58,52,420,"<c val=\"82E6CC\">蓝队    /    托什自定义</c>");
+    i=0;
+    while(i<3) {
+        BTButton(20+i,486+i*140,40,134,52,"方案 0"+IntToString(i+1),btBase==24*i);
+        i+=1;
+    }
+    BTButton(23,975,40,208,52,"重置当前方案",false);
+    i=0;
+    while(i<5) {
+        BTButton(i,44,y,248,52,BTSection(i),btPage==i);
+        y+=56;
+        if(i==btPage && i>=1 && i<=3) {
+            sub=3;
+            sel=w;
+            if(i==2) {sel=btPart;}
+            if(i==3) {sub=6;sel=BTPick(4);}
+            j=0;
+            while(j<sub) {
+                if(i==1){name=btNames[j];}
+                if(i==2){name=BTArmor(j);}
+                if(i==3){name=btNames[32+j];}
+                BTButton(5+j,73,y,219,46,name,j==sel);
+                y+=48;
+                j+=1;
+            }
+        }
+        i+=1;
+    }
+    if(btPage==0) {
+        BTLine(33,346,126,480,"加布里埃尔 · 托什     /     幽灵特工");
+        BTPlace(60,427,220,190,190);
+        BTLine(46,345,470,410,"方案 0"+IntToString(btBase/24+1)+"    /    "+BTName(0));
+        BTLine(45,345,555,410,"装置强化    /    "+BTName(18+BTPick(4)));
+        i=0;
+        while(i<6) {
+            if(i==0){ name="主武器"; }
+            if(i>0 && i<4){ name=BTArmor(i-1); }
+            if(i>=4){ name=BTSection(i-1); }
+            BTButton(11+i,764,136+i*75,407,62,name+"  /  "+BTName(i),false);
+            i+=1;
+        }
+        BTLine(34,775,609,406,BTBoost());
+        BTLine(35,345,664,840,BTName(6+4*w)+"   /   "+BTName(7+4*w)+"   /   "+BTName(8+4*w)+"   /   "+BTName(9+4*w));
+    } else {
+        DialogControlSetVisible(btItem[60],btView,false);
+        if(btPage==1) {
+            BTLine(33,334,125,490,"主武器    /    "+BTName(0));
+            BTLine(34,334,181,820,btTips[w]);
+            i=0;
+            while(i<4) {
+                BTButton(11+i,330+i*213,236,206,56,BTAttachment(i),i==btPart);
+                BTLine(36+i,344+i*213,300,202,BTName(6+w*4+i));
+                i+=1;
+            }
+        }
+        if(btPage==2) {
+            BTLine(33,334,125,555,"战斗服    /    "+BTArmor(btPart));
+            BTLine(34,334,181,780,BTBoost()+"     ·     同色三件激活超频");
+            i=0;
+            while(i<3) {
+                BTButton(11+i,330+i*284,236,275,56,BTArmor(i),btPart==i);
+                BTLine(36+i,344+i*284,300,269,BTName(i+1));
+                i+=1;
+            }
+        }
+        if(btPage==3) {
+            BTLine(33,334,125,804,"辅助装置    /    "+BTName(4));
+            BTLine(34,334,186,814,btTips[32+BTPick(4)]);
+            BTLine(35,334,260,810,"强化模块     /     每台装置独立保留一项强化");
+        }
+        if(btPage==4) {
+            BTLine(33,334,125,805,"战场支援    /    仅可选择一项");
+            BTLine(34,334,187,803,"出击前指定本次行动的支援方式。");
+            BTLine(35,334,257,806,"当前支援    /    "+BTName(5));
+        }
+        i=0;
+        while(i<btCount[btSlot]) {
+            mark="";
+            if(BTPick(btSlot)==i){mark="  ·  已选";}
+            if(btPage>=3) {
+                BTButton(24+i,330+i*284,335,274,69,btNames[btSlot*8+i]+mark,btHover==i);
+                BTPlace(44+i,345+i*284,425,252,110);
+                BTText(44+i,btTips[btSlot*8+i]);
+            } else {
+                BTButton(24+i,330,349+i*51,318,49,btNames[btSlot*8+i]+mark,btHover==i);
+            }
+            i+=1;
+        }
+        if(btPage>=3) {
+            BTLine(42,345,567,800,"当前方案    /    "+BTName(btSlot));
+            BTButton(17,345,632,260,57,"返回总览",true);
+        } else {
+        BTLine(40,760,362,401,"<c val=\"96FFDC\">"+btNames[index]+"</c>");
+        BTPlace(61,688,350,58,58);
+        if(btPage==1) { name="btn-upgrade-terran-infantryweaponslevel0"; }
+        if(btPage==2) { name="btn-upgrade-terran-infantryarmorlevel0"; }
+        
+        DialogControlSetPropertyAsString(btItem[61],c_triggerControlPropertyImage,btView,"Assets\\Textures\\"+name+".dds");
+        BTPlace(41,690,426,466,140);
+        BTText(41,btTips[index]);
+        BTLine(42,690,575,478,"当前    /    "+BTName(btSlot));
+        BTButton(17,690,632,253,57,"返回总览",true);
+        }
+        
+    }
+    if(tcHubMode && !tcLoaded){BTLine(43,60,751,875,"存档未能载入，本次选择仅在当前对局有效。");}
+    else if(tcHubMode){BTLine(43,60,751,875,"点选自动保存   /   第一关仍使用固定幽灵配装。");}
+    else {BTLine(43,60,751,875,"界面试装    /    仅预览配装效果，确认后按 F6 返回");}
+    BTButton(18,940,730,244,64,"确认配装",true);
+    DialogSetVisible(btWindow,btView,true);
+}
+
+// Campaign staging and local, player-one preferences.
+
+int tcWindow;
+int[20] tcControl;
+bank tcProfile;
+sound tcVoice;
+bool tcAuto=false;
+bool tcSubtitles=true;
+bool tcPlaying=false;
+bool tcLeaving=false;
+void TCStore() {
+    int i=0;
+    if(!tcHubMode || !tcLoaded || tcProfile==null){return;}
+    while(i<72){
+        BankValueSetFromInt(tcProfile,"Armory","Slot"+IntToString(i),btPicks[i]);
+        i+=1;
+    }
+    BankValueSetFromInt(tcProfile,"Armory","Active",btBase);
+    BankValueSetFromFlag(tcProfile,"Brief","Auto",tcAuto);
+    BankValueSetFromFlag(tcProfile,"Brief","Subtitles",tcSubtitles);
+    BankSave(tcProfile);
+    BankWait(tcProfile);
+}
+void TCRead() {
+    int i=0;
+    int v=0;
+    tcProfile=tgBank;
+    if(tcProfile==null){return;}
+    BankWait(tcProfile);
+    if(BankKeyExists(tcProfile,"Brief","Auto") && BankValueIsType(tcProfile,"Brief","Auto",c_bankTypeFlag)){
+        tcAuto=BankValueGetAsFlag(tcProfile,"Brief","Auto");
+    }
+    if(BankKeyExists(tcProfile,"Brief","Subtitles") && BankValueIsType(tcProfile,"Brief","Subtitles",c_bankTypeFlag)){
+        tcSubtitles=BankValueGetAsFlag(tcProfile,"Brief","Subtitles");
+    }
+    if(BankKeyExists(tcProfile,"Armory","Active") && BankValueIsType(tcProfile,"Armory","Active",c_bankTypeInt)){
+        v=BankValueGetAsInt(tcProfile,"Armory","Active");
+        if(v==0 || v==24 || v==48){btBase=v;}
+    }
+    while(i<72){
+        if(BankKeyExists(tcProfile,"Armory","Slot"+IntToString(i)) && BankValueIsType(tcProfile,"Armory","Slot"+IntToString(i),c_bankTypeInt)){
+            v=BankValueGetAsInt(tcProfile,"Armory","Slot"+IntToString(i));
+            if(v>=0 && v<btCount[i%24]){btPicks[i]=v;}
+        }
+        i+=1;
+    }
+    tcLoaded=true;
+    BTFocus();
+}
+void TCLabel(int i,string s){
+    DialogControlSetPropertyAsText(tcControl[i],c_triggerControlPropertyText,btView,StringToText(s));
+}
+void TCStop(){
+    if(tcPlaying){SoundStop(tcVoice,true);tcPlaying=false;}
+}
+void TCListen(){
+    TCStop();
+    SoundPlayForPlayer(SoundLink("ToshBrief01",-1),c_maxPlayers,btView,100.0,0.0);
+    tcVoice=SoundLastPlayed();
+    tcPlaying=true;
+}
+int[12] tcArt;
+int TCArt(int d,string path,int x,int y,int w,int h,int alpha){
+    int id=DialogControlCreate(d,c_triggerControlTypeImage);
+    DialogControlSetSize(id,btView,w,h);
+    DialogControlSetPosition(id,btView,c_anchorTopLeft,x,y);
+    DialogControlSetPropertyAsString(id,c_triggerControlPropertyImage,btView,"Assets\\Textures\\"+path);
+    DialogControlSetPropertyAsInt(id,c_triggerControlPropertyAlpha,btView,alpha);
+    DialogControlSetVisible(id,btView,true);
+    return id;
+}
+void TCBar(int d,int x,int y,int w,int h,int alpha){
+    int id=TCArt(d,"white.dds",x,y,w,h,alpha);
+    DialogControlSetPropertyAsColor(id,c_triggerControlPropertyColor,btView,Color(0.0,92.0,66.0));
+}
+void TCShade(int d,int w,int h){
+    int id=TCArt(d,"white.dds",0,0,w,h,246);
+    DialogControlSetPropertyAsColor(id,c_triggerControlPropertyColor,btView,Color(1.0,4.0,5.0));
+    id=DialogControlCreateFromTemplate(d,c_triggerControlTypePanel,"ToshNova/Grid");
+    DialogControlSetSize(id,btView,w,h);
+    DialogControlSetPosition(id,btView,c_anchorTopLeft,0,0);
+    DialogControlSetVisible(id,btView,true);
+    TCBar(d,0,0,w,2,160);
+    TCBar(d,0,h-2,w,2,160);
+}
+void TCHome(){
+    TCLabel(0,"关卡简报");
+    TCLabel(1,"<c val=\"ff9956\">01</c>    死灰复燃");
+    if(tcSubtitles){
+        TCLabel(2,"<c val=\"64ffca\">任务目标</c><n/><n/>潜入前联邦设施，解除安保封锁。取得目标文件后撤离。<n/><n/><c val=\"64ffca\">行动提示</c><n/><n/>利用隐形避开巡逻队。感应地雷启动时，立即撤出侦测范围。");
+    }else{TCLabel(2,"简报字幕已关闭。");}
+    TCLabel(3,"播放简报");
+    TCLabel(4,"停止");
+    if(tcAuto){TCLabel(5,"自动播放   开");}else{TCLabel(5,"自动播放   关");}
+    if(tcSubtitles){TCLabel(6,"字幕   开");}else{TCLabel(6,"字幕   关");}
+    if(tgWon){TCLabel(8,"再次行动");}else{TCLabel(8,"开始行动");}
+    DialogSetVisible(tcWindow,btView,true);
+}
+void TGStoryPage(int page){
+    int i=0;
+    tgPage=page;
+    TCStop();
+    while(i<17){
+        DialogControlSetVisible(tcControl[i],btView,i<3 || (i>=9 && i<=12) || i==7 || (page==0 && (i<7 || i==8)) || (page==1 && i>=13 && i<=15) || (page==2 && i==16));
+        i+=1;
+    }
+    DialogControlSetVisible(tcArt[0],btView,page!=1);
+    DialogControlSetVisible(tcArt[1],btView,page==1 && tgTeam==1);
+    DialogControlSetVisible(tcArt[2],btView,page==1 && tgTeam==2);
+    DialogControlSetVisible(tcArt[3],btView,page==1 && tgTeam==0);
+    TCLabel(7,"托什自定义");
+    TCLabel(9,"关卡简报");
+    TCLabel(10,"部队自定义");
+    TCLabel(11,"档案室");
+    TCLabel(12,"返回主菜单");
+    TCLabel(17,"幽魂之殇     /     蓝队");
+    TCLabel(18,TGTeamName()+"     ·     配装方案 0"+IntToString(btBase/24+1));
+    TCLabel(19,"前联邦设施    /    战术地图");
+    if(page==0){TCHome();}
+    if(page==1){
+        TCLabel(0,"部队自定义");
+        TCLabel(1,TGTeamName());
+        TCLabel(19,"蓝队    /    随行人员");
+        if(tgTeam==0){TCLabel(2,"<c val=\"64ffca\">单人潜入</c><n/><n/>托什独自进入设施。没有队友暴露行踪，适合全程潜行。");}
+        if(tgTeam==1){TCLabel(2,"<c val=\"64ffca\">两名陆战队员</c><n/><n/>提供持续火力，掩护托什撤退。潜入时让队员在安全区域待命。");}
+        if(tgTeam==2){TCLabel(2,"<c val=\"64ffca\">一名收割者</c><n/><n/>利用喷气背包绕过高差，提前侦察巡逻路线。收割者无法随托什隐形。");}
+        TCLabel(13,"单人潜入");TCLabel(14,"突击组");TCLabel(15,"机动组");
+        if(tgTeam==0){TCLabel(13,"<c val=\"60ffbd\">已选    单人潜入</c>");}
+        if(tgTeam==1){TCLabel(14,"<c val=\"60ffbd\">已选    突击组</c>");}
+        if(tgTeam==2){TCLabel(15,"<c val=\"60ffbd\">已选    机动组</c>");}
+    }
+    if(page==2){
+        TCLabel(0,"档案室");
+        TCLabel(1,"01    死灰复燃");
+        TCLabel(2,"<c val=\"64ffca\">"+TGStatus()+"</c><n/><n/>潜入前联邦设施，夺取目标文件。<n/><n/>重玩沿用当前编制，保留已有通关记录。任务中按 F8 可返回简报。");
+        if(tgPlayed || tgWon){TCLabel(16,"重玩任务");}else{TCLabel(16,"尚未进入任务");}
+        DialogControlSetEnabled(tcControl[16],btView,tgPlayed || tgWon);
+    }
+    DialogSetVisible(tcWindow,btView,true);
+}
+
+void TCArmory(){
+    TCStop();
+    DialogSetVisible(tcWindow,btView,false);
+    BTFocus();
+    BTDraw();
+}
+bool TCHubClick(bool testConds,bool runActions){
+    int i=3;
+    if(!runActions || EventPlayer()!=1 || tcLeaving || tgLeaving){return true;}
+    while(i<17 && tcControl[i]!=EventDialogControl()){i+=1;}
+    if(i==3){TCListen();}
+    if(i==4){TCStop();}
+    if(i==5){tcAuto=!tcAuto;}
+    if(i==6){tcSubtitles=!tcSubtitles;}
+    if(i==7){TCArmory();return true;}
+    if(i>=9 && i<=11){TGStoryPage(i-9);return true;}
+    if(i==12){tcLeaving=true;TCStop();TCStore();TGGo(tgMenu,c_gameOverTie);return true;}
+    if(i>=13 && i<=15){tgTeam=i-13;TGSave();TGStoryPage(1);return true;}
+    if(i==8 || (i==16 && (tgPlayed || tgWon))){
+        tcLeaving=true;
+        TCStop();
+        TCStore();
+        TGGo(tgMission,c_gameOverTie);
+        return true;
+    }
+    if(i==5 || i==6){TCStore();TCHome();}
+    return true;
+}
+void TCControl(int k,int x,int y,int w,int h,trigger click){
+    string style="ToshNova/Amber";
+    if(k>=3 && k<=16){
+        if(k==9 || k==11 || k==12){style="ToshNova/Green";}
+        if(k==8 || k==16){style="ToshNova/Launch";}
+        tcControl[k]=DialogControlCreateFromTemplate(tcWindow,c_triggerControlTypeButton,style);
+        TriggerAddEventDialogControl(click,1,tcControl[k],c_triggerControlEventTypeClick);
+    }else{
+        tcControl[k]=DialogControlCreate(tcWindow,c_triggerControlTypeLabel);
+        style="ToshBody";
+        if(k==0){style="ToshTitle";}
+        if(k==1){style="ToshSection";}
+        if(k>=17){style="ToshMicro";}
+        DialogControlSetPropertyAsString(tcControl[k],c_triggerControlPropertyStyle,btView,style);
+    }
+    DialogControlSetSize(tcControl[k],btView,w,h);
+    DialogControlSetPosition(tcControl[k],btView,c_anchorTopLeft,x,y);
+    DialogControlSetVisible(tcControl[k],btView,true);
+}
+void TCStartHub(){
+    trigger click=TriggerCreate("TCHubClick");
+    TGLoad();
+    TCRead();
+    UISetMode(btView,c_uiModeFullscreen,0.0);
+    UISetWorldVisible(btView,false);
+    tcArt[4]=DialogCreate(1920,1200,c_anchorCenter,0,0,true);
+    DialogSetFullscreen(tcArt[4],true);
+    DialogSetImageVisible(tcArt[4],false);
+    DialogSetRenderPriority(tcArt[4],0);
+    tcArt[5]=TCArt(tcArt[4],"loading-moria.jpg",0,0,1920,1200,255);
+    DialogControlSetFullDialog(tcArt[5],btView,true);
+    DialogControlSetPropertyAsColor(tcArt[5],c_triggerControlPropertyColor,btView,Color(12.0,25.0,24.0));
+    DialogSetVisible(tcArt[4],btView,true);
+    tcWindow=DialogCreate(1490,1030,c_anchorCenter,0,0,true);
+    DialogSetImageVisible(tcWindow,false);
+    TCShade(tcWindow,1490,1030);
+    TCBar(tcWindow,48,115,1394,2,125);
+    TCBar(tcWindow,48,755,1394,2,125);
+    TCBar(tcWindow,750,158,1,550,95);
+    tcArt[0]=DialogControlCreateFromTemplate(tcWindow,c_triggerControlTypeImage,"ToshNova/Tactical");
+    DialogControlSetSize(tcArt[0],btView,476,532);
+    DialogControlSetPosition(tcArt[0],btView,c_anchorTopLeft,182,158);
+    tcArt[1]=TCArt(tcWindow,"ui_nova_armyupgrades_units_marine_base.dds",132,154,550,550,255);
+    tcArt[2]=TCArt(tcWindow,"ui_nova_armyupgrades_units_reaper_base.dds",132,154,550,550,255);
+    tcArt[3]=TCArt(tcWindow,"BTN-Unit-Terran-Tosh.dds",294,296,224,224,255);
+    TCBar(tcWindow,139,145,92,3,225);
+    TCBar(tcWindow,139,145,3,92,225);
+    TCBar(tcWindow,610,700,92,3,225);
+    TCBar(tcWindow,699,610,3,92,225);
+    TCControl(0,516,25,458,78,click);
+    TCControl(1,804,170,630,70,click);
+    TCControl(2,806,260,598,290,click);
+    TCControl(3,801,578,175,56,click);
+    TCControl(4,985,578,145,56,click);
+    TCControl(5,801,642,175,56,click);
+    TCControl(6,985,642,145,56,click);
+    TCControl(7,91,792,250,58,click);
+    TCControl(8,578,832,334,112,click);
+    TCControl(9,1149,792,250,58,click);
+    TCControl(10,91,868,250,58,click);
+    TCControl(11,1149,868,250,58,click);
+    TCControl(12,1190,38,235,55,click);
+    TCControl(13,793,589,204,58,click);
+    TCControl(14,1005,589,204,58,click);
+    TCControl(15,1217,589,204,58,click);
+    TCControl(16,578,832,334,112,click);
+    TCControl(17,65,42,420,50,click);
+    TCControl(18,405,954,690,50,click);
+    TCControl(19,130,705,575,44,click);
+    TGStoryPage(0);
+    if(tcAuto){TCListen();}
+}
+
+void BTConfirm() {
+    if(tcHubMode){DialogSetVisible(btWindow,btView,false);TCStore();TGStoryPage(0);return;}
+    DialogSetVisible(btWindow,btView,false);
+    if(btActor==null || !UnitIsAlive(btActor)) {
+        UnitCreate(1,"ToshGhost_Default",0,1,Point(64.0,64.0),270.0);
+        btActor=UnitLastCreated();
+    }
+    if(btActor!=null) {
+        CameraPan(1,UnitGetPosition(btActor),0.5,0.0,0.0,false);
+        UnitSelect(btActor,1,true);
+    }
+    UIDisplayMessage(btView,c_messageAreaSubtitle,StringToText("试装方案 "+IntToString(btBase/24+1)+"   /   "+BTName(0)+"   ·   "+BTName(2)+"   ·   "+BTName(4)+"<n/>场上为 Core 测试单位，装备仅预览。按 F6 返回军械库。"));
+}
+bool BTKey(bool testConds,bool runActions) {
+    if(runActions && EventPlayer()==1 && !tcLeaving && (!tcHubMode || tcWindow!=0)) { if(tcHubMode && !tgLeaving){TCArmory();}else{BTDraw();} }
+    return true;
+}
+bool BTClick(bool testConds,bool runActions) {
+    int k=0;
+    if(!runActions || EventPlayer()!=1 || tcLeaving) {return true;}
+    while(k<32 && btItem[k]!=EventDialogControl()){k+=1;}
+    if(k>=32){return true;}
+    if(k==18){ BTConfirm();return true; }
+    if(k<5) { btPage=k;btPart=0; }
+    else if(k>=5 && k<=10) {
+        if(btPage==1){btPicks[btBase]=k-5;btPart=0;}
+        if(btPage==2){btPart=k-5;}
+        if(btPage==3){btPicks[btBase+4]=k-5;}
+    }
+    else if(k>=11 && k<=16) {
+        if(btPage==0) {
+            btPart=0;
+            if(k==11){btPage=1;}
+            if(k>=12 && k<=14){btPage=2;btPart=k-12;}
+            if(k==15){btPage=3;}
+            if(k==16){btPage=4;}
+        } else {btPart=k-11;}
+    }
+    else if(k==17){btPage=0;btPart=0;}
+    else if(k>=20 && k<=22){btBase=(k-20)*24;}
+    else if(k==23){BTReset();}
+    else if(k>=24 && k<=30){
+        if(btPage==0 || k-24>=btCount[btSlot]){return true;}
+        btPicks[btBase+btSlot]=k-24;
+    }
+    if(tcHubMode && ((k>=20 && k<=30) || (k>=5 && k<=10 && (btPage==1 || btPage==3)))){
+        TCStore();
+    }
+    BTFocus();
+    BTDraw();
+    return true;
+}
+void ToshUIStart(bool launcher) {
+    int i=0;
+    int kind=0;
+    trigger keyEvent;
+    if(btStarted){return;}
+    btStarted=true;
+    tcHubMode=launcher;
+    BTCatalog();
+    btBase=48;BTReset();
+    btBase=24;BTReset();
+    btBase=0;BTReset();
+    btView=PlayerGroupSingle(1);
+    btWindow=DialogCreate(1230,840,c_anchorCenter,0,0,true);
+    if(tcHubMode){DialogSetImageVisible(btWindow,false);TCShade(btWindow,1230,840);}
+    btClicks=TriggerCreate("BTClick");
+    keyEvent=TriggerCreate("BTKey");
+    TriggerAddEventKeyPressed(keyEvent,1,c_keyF6,true,0,0,0);
+    while(i<62) {
+        kind=c_triggerControlTypeLabel;
+        if(i<32){kind=c_triggerControlTypeButton;}
+        if(i==60){kind=c_triggerControlTypeImage;}
+        if(i==61){kind=c_triggerControlTypeImage;}
+        if(tcHubMode && i<32){btItem[i]=DialogControlCreateFromTemplate(btWindow,kind,"ToshNova/Amber");}else{btItem[i]=DialogControlCreate(btWindow,kind);}
+        DialogControlSetSize(btItem[i],btView,220,54);
+        DialogControlSetVisible(btItem[i],btView,false);
+        if(i<32){TriggerAddEventDialogControl(btClicks,1,btItem[i],c_triggerControlEventTypeClick);}
+        i+=1;
+    }
+    DialogControlSetPropertyAsString(btItem[60],c_triggerControlPropertyImage,btView,"Assets\\Textures\\BTN-Unit-Terran-Tosh.dds");
+    BTFocus();
+    if(tcHubMode){TCStartHub();}else{BTDraw();}
+}

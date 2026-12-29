@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="13109985521096173907" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12265932745585437011" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="8345412409548857338" cameraIndex="0" objectGuid="10278108710235711575"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="12646921998580296019" name="Bookmarks">
+            <CCutsceneElementBookmark guid="7681684082051492179" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="4740143032076314963" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="13094625760267970899" name="Active Light">
+            <CCutsceneElementActiveLight guid="7244284797310445907" lightGUID="0" lightID="PlanetViewTyphon" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="10278108710235711575" name="Planet View Typhon" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewTyphon" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="5122548191387101271" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12881498394915623580" name="Слой анимации">
+            <CCutsceneElementAnim guid="8043730907254084252" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

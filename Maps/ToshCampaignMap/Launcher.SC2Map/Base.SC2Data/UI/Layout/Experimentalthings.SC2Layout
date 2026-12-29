@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+        <Frame type="CutsceneFrame" name="CutsceneFrame">
+            <Anchor side="Top" relative="$parent/Border" pos="Min" offset="4"/>
+            <Anchor side="Left" relative="$parent/Border" pos="Min" offset="4"/>
+            <Anchor side="Right" relative="$parent/Border" pos="Max" offset="-4"/>
+            <Anchor side="Bottom" relative="$parent/Border" pos="Max" offset="-4"/>
+            <RenderPriority val="999"/>
+            <RenderType val="LDR"/>
+            <File val="Cutscenes/MainMenu_Tychus.SC2Cutscene"/>
+            <Animation name="Birth">
+                <Event event="OnShown" action="Reset,Play" frame="$this"/>
+        
+                <Controller type="Cutscene" end="Stop">
+                    <Key type="Cutscene" time="0" action="Bookmark" bookmark="Birth"/>
+                    <Key type="Cutscene" time="0" action="Play"/>
+                </Controller>
+            </Animation> 
+        </Frame>
+</Desc>

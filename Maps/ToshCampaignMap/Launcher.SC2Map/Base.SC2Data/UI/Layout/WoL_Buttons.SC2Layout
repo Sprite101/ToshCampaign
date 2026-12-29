@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="HomePageButtonTemplate">
+        <Width val="132"/>
+        <Height val="83"/>
+        <CollapseLayout val="True"/>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/MouseDownImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HighlightImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HighlightIconImage" Visible="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/MouseDownImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HighlightImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HighlightIconImage" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="NormalImage">
+            <Width val="105"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\HomePageBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Width val="105"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\HomePageBGHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MouseDownImage">
+            <Width val="132"/>
+            <Height val="83"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-15"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-15"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\HomePageBGMouseDown.dds"/>
+            <Visible val="false"/>
+            <Unclipped val="true" />
+        </Frame>
+
+        <Frame type="Image" name="HighlightImage">
+            <Width val="135"/>
+            <Height val="65"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="28"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\HomePageBGBottomHighlight.dds"/>
+            <Unclipped val="true" />
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Image" name="NormalIconImage">
+            <Width val="58"/>
+            <Height val="53"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\HomePageNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HighlightIconImage">
+            <Width val="60"/>
+            <Height val="53"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\HomePageHighlight.dds"/>
+            <Visible val="false"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="HomePageButtonBetaTemplate">
+        <Width val="117"/>
+        <Height val="75"/>
+        <CollapseLayout val="True"/>
+        <ClickSound val="@UI_BnetSelect02"/>
+        
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/BorderSelected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderPressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderDisabled" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconSelected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/IconNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconHover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconPressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconDisabled" Visible="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/BorderSelected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderNormal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderHover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderPressed" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderDisabled" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconSelected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconNormal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/IconHover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/IconPressed" Visible="True"/>
+                <Action type="SetProperty" frame="$this/IconDisabled" Visible="False"/>
+            </State>
+
+            <State name="Disabled">
+                <When type="AnimationState" SelectedToggle="Disabled"/>
+                <Action type="SetProperty" frame="$this/BorderSelected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderPressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderDisabled" Visible="True"/>
+                <Action type="SetProperty" frame="$this/IconSelected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconNormal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconHover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconPressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/IconDisabled" Visible="True"/>
+                <Action type="SetProperty" frame="$this" Tooltip="Disabled during Beta."/>
+            </State>
+        </StateGroup>
+
+        <Animation name="Hovered">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/IconHover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="MousePressed">
+            <Event event="OnMouseDown" action="DirectionForward"/>
+            <Event event="OnMouseDown" action="Play"/>
+            <Event event="OnMouseUp" action="DirectionReverse"/>
+            <Event event="OnMouseUp" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderPressed">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/IconPressed">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="BorderNormal">
+            <Width val="117"/>
+            <Height val="75"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LeftNavButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Anchor relative="$parent/BorderNormal"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LeftNavButtonHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderDisabled">
+            <Anchor relative="$parent/BorderNormal"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LeftNavButtonDisabled.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderPressed">
+            <Anchor relative="$parent/BorderNormal"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LeftNavButtonPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderSelected">
+            <Anchor relative="$parent/BorderNormal"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\LeftNavButtonSelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconNormal">
+            <Width val="81"/>
+            <Height val="72"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\HomeButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconHover">
+            <Anchor relative="$parent/IconNormal"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\HomeButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconDisabled">
+            <Anchor relative="$parent/IconNormal"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\HomeButtonHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconPressed">
+            <Anchor relative="$parent/IconNormal"/>
+            <Alpha val="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\HomeButtonPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconSelected">
+            <Width val="81"/>
+            <Height val="72"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\HomeButtonSelected.dds"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="MiddlePageButtonTemplate">
+        <Width val="65"/>
+        <Height val="61"/>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/MouseDownImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HighlightImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HighlightIconImage" Visible="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/MouseDownImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HighlightImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HighlightIconImage" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="NormalImage">
+            <Width val="65"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\MiddlePageButtonBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Width val="65"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\MiddlePageButtonBGHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MouseDownImage">
+            <Width val="91"/>
+            <Height val="83"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-15"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-15"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\MiddlePageButtonBGMouseDown.dds"/>
+            <Visible val="false"/>
+            <Unclipped val="true" />
+        </Frame>
+
+        <Frame type="Image" name="HighlightImage">
+            <Width val="95"/>
+            <Height val="65"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="28"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\MiddlePageBGBottomHighlight.dds"/>
+            <Unclipped val="true" />
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Image" name="NormalIconImage">
+            <Width val="59"/>
+            <Height val="59"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\MiddlePageNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HighlightIconImage">
+            <Width val="59"/>
+            <Height val="59"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\MiddlePageHighlight.dds"/>
+            <Visible val="false"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="MiddlePageButtonBetaTemplate" template="WoL_Buttons/HomePageButtonBetaTemplate">
+        <Width val="78"/>
+        <Height val="75"/>
+
+        <Frame type="Image" name="BorderNormal">
+            <Width val="78"/>
+            <Height val="75"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\MiddleNavButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\MiddleNavButtonHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderDisabled">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\MiddleNavButtonDisabled.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderPressed">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\MiddleNavButtonPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderSelected">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\MiddleNavButtonSelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconNormal">
+            <Width val="55"/>
+            <Height val="47"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconHover">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconDisabled">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconPressed">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconSelected">
+            <Width val="55"/>
+            <Height val="47"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\ReplayButtonPressed.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="RightPageButtonTemplate">
+        <Width val="74"/>
+        <Height val="61"/>
+        <CollapseLayout val="True"/>
+
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/MouseDownImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HighlightImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HighlightIconImage" Visible="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/MouseDownImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HighlightImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HighlightIconImage" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="NormalImage">
+            <Width val="74"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\RightPageButtonBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Width val="74"/>
+            <Height val="61"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\RightPageButtonBGHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="MouseDownImage">
+            <Width val="102"/>
+            <Height val="83"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-15"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-15"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\RightPageButtonBGMouseDown.dds"/>
+            <Visible val="false"/>
+            <Unclipped val="true" />
+        </Frame>
+
+        <Frame type="Image" name="HighlightImage">
+            <Width val="117"/>
+            <Height val="65"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="28"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\RightPageBGBottomHighlight.dds"/>
+            <Unclipped val="true" />
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Image" name="NormalIconImage">
+            <Width val="59"/>
+            <Height val="59"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\QuestionNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HighlightIconImage">
+            <Width val="59"/>
+            <Height val="59"/>
+            <Anchor side="Top" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Left" relative="$parent/NormalImage" pos="Min" offset="-5"/>
+            <Anchor side="Right" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/NormalImage" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\Headers\QuestionHighlight.dds"/>
+            <Visible val="false"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="RightPageButtonBetaTemplate" template="WoL_Buttons/HomePageButtonBetaTemplate">
+        <Width val="79"/>
+        <Height val="75"/>
+
+        <Frame type="Image" name="BorderNormal">
+            <Width val="79"/>
+            <Height val="75"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\RightNavButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\RightNavButtonHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderDisabled">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\RightNavButtonDisabled.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderPressed">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\RightNavButtonPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderSelected">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\RightNavButtonSelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconNormal">
+            <Width val="47"/>
+            <Height val="47"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\TutorialButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconHover">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\TutorialButtonNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconDisabled">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\TutorialButtonHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconPressed">
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\TutorialButtonPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="IconSelected">
+            <Width val="47"/>
+            <Height val="47"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets\Textures\WoLGlues\NavigationPanel\TutorialButtonPressed.dds"/>
+        </Frame>
+    </Frame>
+
+</Desc>

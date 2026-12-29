@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Frame" name="HeadlinesTemplate">
+
+        <Frame type="Label" name="HeadlineLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Text val="@UI/Homepage/Headlines"/>
+            <Style val="Headline"/>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent/ScrollableFrame" pos="Min" offset="-15"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="150"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="ScrollableFrame" name="ScrollableFrame">
+            <Anchor side="Top" relative="$parent/HeadlineLabel" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-5"/>
+
+            <Frame type="Frame" name="ContainerFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$this/Item1" pos="Max" offset="3"/>
+
+                <Frame type="Label" name="Item1">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent/$parent/ScrollBar" pos="Min" offset="0"/>
+                    <Text val="@UI/HomePageHeadlineContent"/>
+                    <Options val="NewLineIfTruncated"/>
+                    <Style val="HeadlineContent"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="ScrollBar" name="ScrollBar">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Orientation val="Vertical"/>
+                <Width val="24.000000"/>
+                <StepValue val="50.000000"/>
+                <Continuous val="true"/>
+
+                <Frame type="Image" name="Image">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBar"/>
+                    <TextureType val="NineSlice"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Button" name="Button">
+                    <Frame type="Image" name="NormalImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButton"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+
+                    <Frame type="Image" name="HoverImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButtonHover"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+                </Frame>
+            </Frame>
+
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Frame" name="FeedbackTemplate">
+        <Width val="450"/>
+        <Anchor side="Bottom" relative="$this/FeedbackButton" pos="Max" offset="0"/>
+
+        <Frame type="Label" name="FeedbackLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Text val="@UI/Homepage/Feedback"/>
+            <Style val="Headline"/>
+        </Frame>
+
+        <Frame type="Label" name="FeedbackContent">
+            <Anchor side="Top" relative="$parent/FeedbackLabel" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Text val="@UI/Homepage/FeedbackContent"/>
+            <Options val="NewLineIfTruncated"/>
+            <Style val="HeadlineContent"/>
+        </Frame>
+
+        <Frame type="Button" name="FeedbackButton" template="WoLButtonTemplates/StandardButtonTemplate">
+            <Anchor side="Top" relative="$parent/FeedbackContent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="450"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Homepage/FeedbackButton"/>
+            </Frame>
+
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="SupportTemplate">
+        <Width val="450"/>
+        <Anchor side="Bottom" relative="$this/SupportButton" pos="Max" offset="0"/>
+
+        <Frame type="Label" name="SupportLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Text val="@UI/Homepage/Support"/>
+            <Style val="Headline"/>
+        </Frame>
+
+        <Frame type="Label" name="SupportContent">
+            <Anchor side="Top" relative="$parent/SupportLabel" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Text val="@UI/Homepage/SupportContent"/>
+            <Options val="NewLineIfTruncated"/>
+            <Style val="HeadlineContent"/>
+        </Frame>
+
+        <Frame type="Button" name="SupportButton" template="WoLButtonTemplates/StandardButtonTemplate">
+            <Anchor side="Top" relative="$parent/SupportContent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Width val="450"/>
+
+            <Frame type="Label" name="Label">
+                <Text val="@UI/Homepage/SupportButton"/>
+            </Frame>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="PatchButton" template="WoLButtonTemplates/StandardButtonTemplate">
+        <Width val="450"/>
+        <Frame type="Label" name="Label">
+            <Text val="@UI/Homepage/PatchButton"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="PlayButton" template="WoLButtonTemplates/StandardButtonAlternateTemplate">
+        <Width val="450"/>
+        <Frame type="Label" name="Label">
+            <Text val="@UI/Homepage/PlayButton"/>
+        </Frame>
+
+    </Frame>
+
+
+    <Frame type="Frame" name="HomePagePanel">
+        <Frame type="BlurFrame" name="BackgroundBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <BlurAmount val=".15"/>
+            
+            <Frame type="Image" name="LowImage">
+                <Anchor relative="$parent"/>
+                <Color val="0,0,0"/>
+                <Alpha val="255"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Center">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBG">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="255"/>
+            <Texture val="Assets\Textures\WoLGlues\HomePage\HomePageBG.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HomePageBGBanner">
+            <Width val="1640"/>
+            <Height val="820"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Alpha val="100"/>
+            <Texture val="Assets\Textures\WoLGlues\HomePage\HomePageBGBanner.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageName">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+            <Text val="@UI/Homepage/HomePageHeader"/>
+            <Style val="HomePageHeader"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageSubName1">
+            <Anchor side="Top" relative="$parent/MainPageName" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/MainPageName" pos="Min" offset="10"/>
+            <Text val="Last Online: Wednesday, February 17, 5:05PM"/>
+            <Style val="HomePageSubHeader"/>
+        </Frame>
+
+        <Frame type="Label" name="MainPageSubName2">
+            <Anchor side="Top" relative="$parent/MainPageSubName1" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/MainPageSubName1" pos="Min" offset="0"/>
+            <Text val="@UI/Homepage/HomePageHeaderSecondary"/>
+            <Style val="HomePageSubHeader"/>
+        </Frame>
+
+        <Frame type="Frame" name="Feedback" template="GlueHomePagePanel/FeedbackTemplate">
+            <Anchor side="Top" relative="$parent/MainPageSubName2" pos="Max" offset="50"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+        </Frame>
+
+        <Frame type="Frame" name="Support" template="GlueHomePagePanel/SupportTemplate">
+            <Anchor side="Top" relative="$parent/Feedback" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent/Feedback" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Frame" name="Headline" template="GlueHomePagePanel/HeadlinesTemplate">
+            <Anchor side="Top" relative="$parent/Feedback" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+            <Anchor side="Right" relative="$parent/Feedback" pos="Min" offset="-20"/>
+            <Anchor side="Bottom" relative="$parent/Support" pos="Max" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Play" template="GlueHomePagePanel/PlayButton">
+            <Anchor side="Top" relative="$parent/Headline" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent/Headline" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="PatchNote" template="GlueHomePagePanel/PatchButton">
+            <Anchor side="Top" relative="$parent/Play" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Play" pos="Max" offset="40"/>
+        </Frame>
+    </Frame>
+</Desc>

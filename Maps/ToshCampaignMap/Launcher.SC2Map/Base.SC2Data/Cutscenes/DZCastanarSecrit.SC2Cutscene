@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="11673078525016447292" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="12908780881394047292" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="9150823024580726301" cameraIndex="0" objectGuid="12821781935378448698"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="13441470604076685628" name="Bookmarks">
+            <CCutsceneElementBookmark guid="7633846488197011772" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="7505029767471077692" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="12897445943008860476" name="Active Light">
+            <CCutsceneElementActiveLight guid="6199287382237813052" lightGUID="0" lightID="PlanetViewCastanar" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12821781935378448698" name="Planet View Castanar" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewCastanar" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="6101960216696373562" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12965075143100747939" name="Слой анимации">
+            <CCutsceneElementAnim guid="7885401529526800547" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

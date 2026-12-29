@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="CharacterItemSelectionTemplate">
+        <NormalImage val="NormalImage"/>
+        <HoverImage val="HoverImage"/>
+        <Label val="Label"/>
+        <HitTestFrame val="HitTestFrame"/>
+        <ClickSound val="@UI_ActionButtonSelect"/>
+        <Style val="StandardButton"/>
+        <Width val="485"/>
+        <Height val="190"/>
+        <CollapseLayout val="True"/>
+
+        <Frame type="Frame" name="PortraitFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="16"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="16"/>
+            <Width val="110"/>
+            <Height val="165"/>
+            <Frame type="Image" name="Portrait">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Width val="110"/>
+                <Height val="167"/>
+                <Texture val="Assets\Textures\raynorcommanderportrait_static.dds"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/character-selection-normal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/Database/character-selection-hover.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="Title">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent/PortraitFrame" pos="Max" offset="10"/>
+            <Options val="NoWrapping|ScaleToPreventTruncation|TooltipIfTruncated"/>
+            <Width val="250"/>
+            <Text val="Jim Raynor"/>
+            <Style val="CharacterTitle"/>
+        </Frame>
+
+        <Frame type="Label" name="Intro">
+            <Anchor side="Top" relative="$parent/Title" pos="Max" offset="5"/>
+            <Anchor side="Left" relative="$parent/Title" pos="Min" offset="0"/>
+            <Width val="340"/>
+            <Options val="NewLineIfTruncated"/>
+            <Text val="Jim Raynor is the leader of Raynor's Raiders, a rebel group opposed to the oppressive Terran Dominion. Years of struggling against the regime and the restless ghosts of his past have taken their toll on Raynor, and of late he seems to be losing faith in his ideals."/>
+            <Style val="CharacterContent"/>
+        </Frame>
+
+        <Frame type="Frame" name="HitTestFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+        </Frame>
+    </Frame>  
+    
+    <Frame type="Frame" name="CharacterSelection">
+        <Frame type="Label" name="Title">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="40"/>
+            <Text val="@UI/Database/Characters/Title"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="Label" name="Introduction">
+            <Anchor side="Top" relative="$parent/Title" pos="Max" offset="10"/>
+            <Anchor side="Left" relative="$parent/Title" pos="Min" offset="0"/>
+            <Width val="1000"/>
+            <Text val="@UI/Database/Characters/Description"/>
+            <Style val="PlanetContent"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+
+        <Frame type="ScrollableFrame" name="CharacterSelectionScroll">
+            <AcceptsMouse val="True"/>
+            <Anchor side="Top" relative="$parent/Introduction" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent/Introduction" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+
+            <Frame type="Frame" name="ContainerFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$this/Item9" pos="Max" offset="30"/>
+
+                <Frame type="Button" name="Item0" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item1" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item0" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item0" pos="Max" offset="30"/>
+                </Frame>
+
+                <Frame type="Button" name="Item2" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item0" pos="Max" offset="20"/>
+                    <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item3" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item2" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item2" pos="Max" offset="30"/>
+                </Frame>
+
+                <Frame type="Button" name="Item4" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item2" pos="Max" offset="20"/>
+                    <Anchor side="Left" relative="$parent/Item2" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item5" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item4" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item4" pos="Max" offset="30"/>
+                </Frame>
+
+                <Frame type="Button" name="Item6" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item4" pos="Max" offset="20"/>
+                    <Anchor side="Left" relative="$parent/Item4" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item7" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item6" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item6" pos="Max" offset="30"/>
+                </Frame>
+
+                <Frame type="Button" name="Item8" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item6" pos="Max" offset="20"/>
+                    <Anchor side="Left" relative="$parent/Item6" pos="Min" offset="0"/>
+                </Frame>
+
+                <Frame type="Button" name="Item9" template="GlueDatabaseCharacterPanel/CharacterItemSelectionTemplate">
+                    <Anchor side="Top" relative="$parent/Item8" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Item8" pos="Max" offset="30"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="ScrollBar" name="ScrollBar">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Animation name="ResetPosition">
+                    <Event event="OnShown" action="Reset,Play"/>
+                    <Controller type="Property" end="Pause" property="Value">
+                        <Key type="Property" time="0.0" value="0"/>
+                    </Controller>
+                </Animation>
+
+                <Orientation val="Vertical"/>
+                <Width val="24.000000"/>
+                <StepValue val="50.000000"/>
+                <Continuous val="true"/>
+                <Visible val="true"/>
+                <Frame type="Image" name="Image">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBar"/>
+                    <TextureType val="NineSlice"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Button" name="Button">
+                    <Frame type="Image" name="NormalImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButton"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+
+                    <Frame type="Image" name="HoverImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButtonHover"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+                </Frame>
+            </Frame>        
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="CharacterDetailPanel">
+        <AcceptsMouse val="True"/>        
+
+        <Frame type="Label" name="SubTitle">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="40"/>
+            <Text val="@UI/Database/Characters/Title"/>
+            <Style val="CharacterSubTitle"/>
+        </Frame>
+
+        <Frame type="Label" name="Title">
+            <Anchor side="Top" relative="$parent/SubTitle" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/SubTitle" pos="Min" offset="0"/>
+            <Text val="Jim Raynor"/>
+            <Style val="MainPanelGlueTitle"/>
+        </Frame>
+
+        <Frame type="Frame" name="PortraitFrame">
+            <Anchor side="Top" relative="$parent/Title" pos="Max" offset="40"/>
+            <Anchor side="Left" relative="$parent/Title" pos="Min" offset="10"/>
+            <Width val="152"/>
+            <Height val="232"/> 
+            <Frame type="Portrait" name="Portrait">
+                <Anchor relative="$parent"/>
+                <RenderType val="LDR"/>
+                <AcceptsMouse val="false"/>
+                <BorderImage val="BorderImage"/>
+                <BackgroundImage val="BackgroundImage"/>
+                <UseTransition val="False"/>
+                <RenderPriority val="1"/>
+
+                <Frame type="Image" name="BorderImage">
+                    <DescFlags val="Internal"/>
+                </Frame>
+
+                <Frame type="Image" name="BackgroundImage">
+                    <Visible val="false"/>
+                    <DescFlags val="Internal"/>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <Frame type="Label" name="Introduction">
+            <Anchor side="Top" relative="$parent/PortraitFrame" pos="Min" offset="-20"/>
+            <Anchor side="Left" relative="$parent/PortraitFrame" pos="Max" offset="40"/>
+            <Width val="450"/>
+            <AutoSizeClamps minheight="232"/>
+            <Text val="The second son of a minor merchant on Tyrador IX, Matt Horner grew up longing for something more interesting than his boring, safe life. He found that something in the tales of a visiting trader, who spoke of an evil empire and the men and women brave enough to plot its downfall. The trader was a member of the Sons of Korhal and was actively recruiting new members. Matt proved to be a perfect target: he was young, smart, idealistic, and bored."/>
+            <Style val="CharacterIntro"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+
+        <Frame type="ScrollableFrame" name="ScrollableFrame">
+            <Anchor side="Top" relative="$parent/PortraitFrame" pos="Max" offset="30"/>
+            <Anchor side="Left" relative="$parent/SubTitle" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/Introduction" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-20"/>
+            <AcceptsMouse val="True"/>
+
+            <Frame type="Image" name="BG">
+                <Anchor relative="$parent"/>
+                <Alpha val="200"/>
+                <Texture val="@UI/Glues_ExtendedXP_Scaleable_Background"/>
+            </Frame>
+
+            <Frame type="Frame" name="ContainerFrame">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Bottom" relative="$this/Content" pos="Max" offset="3"/>
+
+                <Frame type="Label" name="Content">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="10"/>
+                    <Anchor side="Right" relative="$parent/$parent/ScrollBar" pos="Min" offset="-10"/>
+                    <Text val="The second son of a minor merchant on Tyrador IX, Matt Horner grew up longing for something more interesting than his boring, safe life. He found that something in the tales of a visiting trader, who spoke of an evil empire and the men and women brave enough to plot its downfall. The trader was a member of the Sons of Korhal and was actively recruiting new members. Matt proved to be a perfect target: he was young, smart, idealistic, and bored."/>
+                    <Style val="CharacterDetailContent"/>
+                    <Options val="NewLineIfTruncated"/>
+                </Frame>
+            </Frame>
+
+            <Frame type="ScrollBar" name="ScrollBar">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Orientation val="Vertical"/>
+                <Width val="24.000000"/>
+                <StepValue val="36.000000"/>
+                <Continuous val="true"/>
+
+                <Animation name="ResetPosition">
+                    <Event event="OnShown" action="Reset,Play"/>
+                    <Controller type="Property" end="Pause" property="Value">
+                        <Key type="Property" time="0.0" value="0"/>
+                    </Controller>
+                </Animation>
+
+                <Frame type="Image" name="Image">
+                    <Anchor relative="$parent"/>
+                    <Texture val="@UI/StandardScrollBar"/>
+                    <TextureType val="NineSlice"/>
+                    <Tiled val="true"/>
+                </Frame>
+
+                <Frame type="Button" name="Button">
+                    <Frame type="Image" name="NormalImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButton"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+
+                    <Frame type="Image" name="HoverImage">
+                        <Anchor relative="$parent"/>
+                        <Texture val="@UI/StandardScrollBarButtonHover"/>
+                        <TextureType val="NineSlice"/>
+                        <StateCount val="2"/>
+                        <Tiled val="true"/>
+                    </Frame>
+                </Frame>
+            </Frame>
+        </Frame>
+
+
+        
+    </Frame>
+</Desc>

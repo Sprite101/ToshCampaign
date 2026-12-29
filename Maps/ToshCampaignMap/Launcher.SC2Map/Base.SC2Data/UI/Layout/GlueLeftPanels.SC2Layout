@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Button" name="SinglePlayerButton">
+        <Width val="247"/>
+        <Height val="134"/>
+        <HighlightOnHover val="true"/>
+        <HighlightOnFocus val="true"/>
+        <ClickSound val="@UI_MissionScreen_SelectPlanet"/>
+        <AcceptsMouse val="True"/>
+        <HitTestFrame val="HitTest"/>
+
+        <Animation name="ShimmerOn">         
+            <Event event="Play" action="Reset, Play"/>
+            <Controller type="Event" end="Pause" frame="$this/SinglePlayerPanelShimmer">
+                <Key type="Event" time="0" event="Shimmer"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" end="Pause" frame="$this/SinglePlayerPanelShimmer">
+                <Key type="Property" time="0" value="TRUE"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" end="Pause" frame="$this/SinglePlayerPanelShimmer">
+                <Key type="Property" time="0.2" value="false"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Hovered">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Secondary">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".4" value="150" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".4" value="200" in="Fast"/>
+            </Controller>
+        </Animation>
+
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/Highlight" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderHighlight" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderHighlightBottom" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SendEvent" frame="$this" event="Play"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/Highlight" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHighlight" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHighlightBottom" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="Border">
+            <Width val="247"/>
+            <Height val="113"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerBorder.dds"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHover">
+            <Width val="262"/>
+            <Height val="131"/>
+            <Anchor side="Top" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Anchor side="Left" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerBorderHover.dds"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="0"/>
+            <Unclipped val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHighlight">
+            <Width val="262"/>
+            <Height val="131"/>
+            <Anchor side="Top" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Anchor side="Left" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerBorderHighlighted.dds"/>
+            <TextureType val="NineSlice"/>
+            <Visible val="false"/>
+            <Unclipped val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHighlightBottom">
+            <Width val="276"/>
+            <Height val="70"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="76"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerBorderHighlightedBottom.dds"/>
+            <Visible val="false"/>
+            <Unclipped val="true" />
+        </Frame>
+
+        <Frame type="Image" name="Normal">
+            <Width val="64"/>
+            <Height val="72"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="25"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="140"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerIcon.dds"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="Image" name="Secondary">
+            <Width val="65"/>
+            <Height val="79"/>
+            <Anchor side="Top" relative="$parent/Normal" pos="Min" offset="-2"/>
+            <Anchor side="Left" relative="$parent/Normal" pos="Min" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerIconHighlighted.dds"/>
+            <Alpha val="0"/>
+            <Unclipped val="true" />
+        </Frame>
+
+        <Frame type="Image" name="Highlight">
+            <Width val="65"/>
+            <Height val="79"/>
+            <Anchor side="Top" relative="$parent/Normal" pos="Min" offset="-2"/>
+            <Anchor side="Left" relative="$parent/Normal" pos="Min" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueSinglePlayerIconHighlighted.dds"/>
+            <Visible val="false"/>   
+            <Unclipped val="true" />
+        </Frame>
+
+
+        <Frame type="Image" name="SinglePlayerPanelShimmer">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="11"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="13"/>
+            <Width val="210"/>
+            <Height val="100"/>
+            <Alpha val="255"/>
+            <Visible val="false"/>
+            <ScaleWidthToTexture val="True"/>
+            
+            <Texture val="@UI/SC2_UI_Battlenet_Glue_Campaign_PanelBg_Mask_Shimmer"/>
+            <TextureCoords top="1" left="0" bottom="0" right="1"/>
+
+            <Animation name="ShimmerAnimation">
+                <Event event="Shimmer" action="DirectionForward" frame="$this"/>
+                <Event event="Shimmer" action="Play" frame="$this"/>
+         
+                 <Controller type="LayerUV" layer="0" side="Left" relative="False" sidelock="True" end="Stop">
+                    <Key type="Curve" time="0" value="0.5" out="linear"/>
+                    <Key type="Curve" time="0" value="0.5" out="linear"/>
+                    <Key type="Curve" time="0.2" value="-1" in="linear"/>
+                </Controller>
+            </Animation> 
+        </Frame>
+
+        <Frame type="Frame" name="HitTest">
+            <Anchor side="Top" relative="$parent/SinglePlayerPanelShimmer" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/SinglePlayerPanelShimmer" pos="Min" offset="0"/>
+            <Width val="210"/>
+            <Height val="100"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent/Border" pos="Min" offset="-15"/>
+            <Anchor side="Bottom" relative="$parent/Border" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="25"/>
+            <Width val="185"/>
+            <Style val="PanelGlue"/>
+            <Text val="@UI/NavBar/SinglePlayer"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Button" name="SinglePlayerButtonBeta">
+        <Width val="252"/>
+        <Height val="139"/>
+        <HighlightOnHover val="true"/>
+        <HighlightOnFocus val="true"/>
+        <ClickSound val="@UI_MissionScreen_SelectPlanet"/>
+        <AcceptsMouse val="True"/>
+        <HitTestFrame val="HitTest"/>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="True"/>
+            </State>
+
+            <State name="Disabled">
+                <When type="AnimationState" SelectedToggle="Disabled"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Disabled" Visible="True"/>
+                <Action type="SetProperty" frame="$this" Tooltip="Disabled during Beta."/>
+            </State>
+        </StateGroup>
+
+        <Animation name="Hovered">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Hover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="MousePressed">
+            <Event event="OnMouseDown" action="DirectionForward"/>
+            <Event event="OnMouseDown" action="Play"/>
+            <Event event="OnMouseUp" action="DirectionReverse"/>
+            <Event event="OnMouseUp" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Pressed">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/SinglePlayerNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <Alpha val="0"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/SinglePlayerHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Pressed">
+            <Anchor relative="$parent"/>
+            <Alpha val="0"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/SinglePlayerPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Selected">
+            <Anchor relative="$parent"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/SinglePlayerSelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Disabled">
+            <Anchor relative="$parent"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/SinglePlayerDisabled.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="-15"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="35"/>
+            <Width val="185"/>
+            <Style val="PanelGlue"/>
+            <Text val="@UI/NavBar/SinglePlayer"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+    </Frame>
+
+
+    <Frame type="Button" name="MultiPlayerButton">
+        <Width val="321"/>
+        <Height val="134"/>
+        <HighlightOnHover val="true"/>
+        <HighlightOnFocus val="true"/>
+        <ClickSound val="@UI_MissionScreen_SelectPlanet"/>
+        <AcceptsMouse val="True"/>
+        <HitTestFrame val="HitTest"/>
+
+       <Animation name="ShimmerOn">         
+            <Event event="Play" action="Reset, Play"/>
+            <Controller type="Event" end="Pause" frame="$this/SinglePlayerPanelShimmer">
+                <Key type="Event" time="0" event="Shimmer"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" end="Pause" frame="$this/SinglePlayerPanelShimmer">
+                <Key type="Property" time="0" value="TRUE"/>
+            </Controller>
+
+            <Controller type="Property" property="Visible" end="Pause" frame="$this/SinglePlayerPanelShimmer">
+                <Key type="Property" time="0.2" value="false"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="Hovered">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Secondary">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".4" value="150" in="Fast"/>
+            </Controller>
+
+            <Controller type="Fade" end="Pause" frame="$this/BorderHighlightSecondary">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".4" value="150" in="Fast"/>
+            </Controller>
+        </Animation>
+
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/Highlight" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderHighlight" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BorderHighlightBottom" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SendEvent" frame="$this" event="Play"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/Highlight" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHighlight" Visible="False"/>
+                <Action type="SetProperty" frame="$this/BorderHighlightBottom" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="Border">
+            <Width val="262"/>
+            <Height val="113"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerBorder.dds"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHighlight">
+            <Width val="286"/>
+            <Height val="131"/>
+            <Anchor side="Top" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Anchor side="Left" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerBorderHighlighted.dds"/>
+            <TextureType val="NineSlice"/>
+            <Visible val="false"/>
+            <Unclipped val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHighlightSecondary">
+            <Width val="286"/>
+            <Height val="131"/>
+            <Anchor side="Top" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Anchor side="Left" relative="$parent/Border" pos="Min" offset="-14"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerBorderHighlighted.dds"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="0"/>
+            <Unclipped val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="BorderHighlightBottom">
+            <Width val="291"/>
+            <Height val="71"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="76"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerBorderHighlightedBottom.dds"/>
+            <Visible val="false"/>
+            <Unclipped val="true" />
+        </Frame>
+
+        <Frame type="Image" name="Normal">
+            <Width val="86"/>
+            <Height val="83"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="22"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="180"/>
+            <Visible val="false"/>   
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerIcon.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Secondary">
+            <Width val="88"/>
+            <Height val="83"/>
+            <Anchor side="Top" relative="$parent/Normal" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Normal" pos="Min" offset="-2"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerIconHighlighted.dds"/>
+            <Alpha val="0"/>
+            <Unclipped val="true"/>
+        </Frame>
+
+        <Frame type="Image" name="Highlight">
+            <Width val="88"/>
+            <Height val="83"/>
+            <Anchor side="Top" relative="$parent/Normal" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/Normal" pos="Min" offset="-2"/>
+            <Texture val="Assets/Textures/WoLGlues/LeftPanel/GlueMultiPlayerIconHighlighted.dds"/>
+            <Unclipped val="true"/>
+            <Visible val="false"/>
+        </Frame>
+
+
+        <Frame type="Image" name="SinglePlayerPanelShimmer">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="11"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="42"/>
+            <Width val="235"/>
+            <Height val="100"/>
+            <Alpha val="255"/>
+            <Visible val="false"/>
+            <ScaleWidthToTexture val="True"/>
+            
+            <Texture val="@UI/SC2_UI_Battlenet_Glue_Campaign_PanelBg_Mask_Shimmer"/>
+            <TextureCoords top="1" left="0" bottom="0" right="1"/>
+
+            <Animation name="ShimmerAnimation">
+                <Event event="Shimmer" action="DirectionForward" frame="$this"/>
+                <Event event="Shimmer" action="Play" frame="$this"/>
+         
+                 <Controller type="LayerUV" layer="0" side="Left" relative="False" sidelock="True" end="Stop" >
+                    <Key type="Curve" time="0" value="0.5" out="linear"/>
+                    <Key type="Curve" time="0" value="0.5" out="linear"/>
+                    <Key type="Curve" time="0.2" value="-1.2" in="linear"/>
+                </Controller>
+            </Animation> 
+        </Frame>
+
+        <Frame type="Frame" name="HitTest">
+            <Anchor side="Top" relative="$parent/SinglePlayerPanelShimmer" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/SinglePlayerPanelShimmer" pos="Min" offset="0"/>
+            <Width val="225"/>
+            <Height val="100"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="35"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="55"/>
+            <Width val="185"/>
+            <Style val="PanelGlue"/>
+            <Text val="@UI/NavBar/MultiPlayer"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+
+    </Frame>
+
+    <Frame type="Button" name="MultiPlayerButtonBeta">
+        <Width val="302"/>
+        <Height val="138"/>
+        <HighlightOnHover val="true"/>
+        <HighlightOnFocus val="true"/>
+        <ClickSound val="@UI_MissionScreen_SelectPlanet"/>
+        <AcceptsMouse val="True"/>
+        <HitTestFrame val="HitTest"/>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="False"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="True"/>
+            </State>
+
+            <State name="Disabled">
+                <When type="AnimationState" SelectedToggle="Disabled"/>
+                <Action type="SetProperty" frame="$this/Selected" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Normal" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Hover" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Pressed" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Disabled" Visible="True"/>
+                <Action type="SetProperty" frame="$this" Tooltip="Disabled during Beta."/>
+            </State>
+        </StateGroup>
+
+        <Animation name="Hovered">
+            <Event event="OnMouseEnter" action="DirectionForward"/>
+            <Event event="OnMouseEnter" action="Play"/>
+            <Event event="OnMouseExit" action="DirectionReverse"/>
+            <Event event="OnMouseExit" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Hover">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="MousePressed">
+            <Event event="OnMouseDown" action="DirectionForward"/>
+            <Event event="OnMouseDown" action="Play"/>
+            <Event event="OnMouseUp" action="DirectionReverse"/>
+            <Event event="OnMouseUp" action="Play"/>
+
+            <Controller type="Fade" end="Pause" frame="$this/Pressed">
+                <Key type="Curve" time="0" value="0" out="Fast"/>
+                <Key type="Curve" time=".2" value="255" in="Fast"/>
+            </Controller>
+        </Animation>
+
+        <Frame type="Image" name="Normal">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/MultiPlayerNormal.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Hover">
+            <Anchor relative="$parent"/>
+            <Alpha val="0"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/MultiPlayerHover.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Pressed">
+            <Anchor relative="$parent"/>
+            <Alpha val="0"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/MultiPlayerPressed.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Selected">
+            <Anchor relative="$parent"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/MultiPlayerSelected.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Disabled">
+            <Anchor relative="$parent"/>
+            <Visible val="false"/>
+            <Texture val="Assets/Textures/WoLGlues/NavigationPanel/MultiPlayerDisabled.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="Label">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="-15"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="35"/>
+            <Width val="185"/>
+            <Style val="PanelGlue"/>
+            <Text val="@UI/NavBar/MultiPlayer"/>
+            <Options val="NewLineIfTruncated"/>
+        </Frame>
+    </Frame>
+
+</Desc>

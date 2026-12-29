@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DocInfo>
+    <ModType>
+        <Value>Interface</Value>
+    </ModType>
+    <Icon>
+        <Value>EditorData\Images\UI_Arcade_IconMicro.tga</Value>
+    </Icon>
+    <Dependencies>
+        <Value>bnet:Void (Campaign)/0.0/999,file:Campaigns/Void.SC2Campaign</Value>
+    <Value>file:Mods\ToshCampaignDependency\ToshCampaign_Core.SC2Mod</Value>
+        <Value>file:Mods\ToshCampaignDependency\ToshCampaign_UI.SC2Mod</Value>
+    </Dependencies>
+    <Preload>
+        <Value>GameLink:User;LibertyNews</Value>
+        <Value>GameLink:User;LibertyPatchNotes</Value>
+        <Value>AssetFile;Assets\Textures\WoLGlues\NavigationPanel\CommunityButtonNormal.dds</Value>
+        <Value>Bank;LibertyClassic</Value>
+    <Value>Bank;ToshCampaignUI;1</Value></Preload>
+</DocInfo>

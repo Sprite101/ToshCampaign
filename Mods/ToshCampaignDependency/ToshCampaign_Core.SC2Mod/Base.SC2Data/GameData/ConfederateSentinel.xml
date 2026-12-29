@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Catalog>
+    <CDataCollectionAbil id="ConfederateSentinel">
+        <EditorCategories value="DataGroup:Unit,DataFamily:Campaign,Race:Terran,ObjectType:Unit" />
+    </CDataCollectionAbil>
+    <CUnit id="ConfederateSentinel" parent="Marauder">
+        <Name value="Unit/Name/ConfederateSentinel" />
+        <LifeStart value="85" />
+        <LifeMax value="85" />
+        <Sight value="12" />
+        <LifeArmor value="0" />
+        <Speed value="2.55" />
+        <AbilArray index="3" removed="1" />
+        <CardLayouts index="0">
+            <LayoutButtons index="6" removed="1" />
+        </CardLayouts>
+        <WeaponArray index="0" Link="CSN@Weapon" />
+    </CUnit>
+    <CActorUnit id="ConfederateSentinel" parent="GenericUnitStandard" unitName="ConfederateSentinel">
+        <Model value="Ghost" />
+        <PortraitModel value="GhostPortrait" />
+        <Wireframe>
+            <Image value="Assets\Textures\Wireframe-Terran-Ghost.dds" />
+        </Wireframe>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-ghost.dds" />
+        <DeathArray index="Normal" ModelLink="GhostDeath" />
+        <On Terms="ActorCreation" Send="SetTintColor {165,193,207 1.2}" />
+        <On Terms="Effect.CSN@Line.Start; At Caster" Send="AnimPlay Attack Attack" />
+    </CActorUnit>
+    <CWeaponLegacy id="CSN@Weapon">
+        <Icon value="Assets\Textures\btn-unit-terran-ghost.dds" />
+        <Range value="10" />
+        <Period value="4" />
+        <DamagePoint value="0" />
+        <Backswing value="0" />
+        <TargetFilters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <Effect value="CSN@Select" />
+        <DisplayEffect value="CSN@Damage" />
+    </CWeaponLegacy>
+    <CEffectCreatePersistent id="CSN@Aim">
+        <WhichLocation Value="CasterPoint" />
+        <OffsetVectorStartLocation Value="CasterUnit" />
+        <OffsetVectorEndLocation Value="TargetPoint" />
+        <InitialEffect value="CSN@Brace" />
+        <ExpireEffect value="CSN@TraceEnd" />
+        <ExpireOffset value="0,-12,0" />
+        <PeriodCount value="1" />
+        <PeriodicPeriodArray value="1.5" />
+        <PeriodicEffectArray value="CSN@Line" />
+        <PeriodicOffsetArray value="0,-6,0" />
+    </CEffectCreatePersistent>
+    <CEffectApplyBehavior id="CSN@Brace">
+        <WhichUnit Value="Caster" />
+        <Behavior value="CSN@Windup" />
+    </CEffectApplyBehavior>
+    <CBehaviorBuff id="CSN@Windup">
+        <Duration value="1.5" />
+        <InfoFlags index="Hidden" value="1" />
+        <Modification>
+            <MoveSpeedMultiplier value="0" />
+        </Modification>
+    </CBehaviorBuff>
+    <CEffectEnumArea id="CSN@Line">
+        <ValidatorArray value="GrabCasterNotDead" />
+        <LaunchLocation Value="CasterPoint" />
+        <ImpactLocation Value="TargetPoint" />
+        <SearchFilters value="Ground;Self,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <AreaArray RectangleWidth="0.55" RectangleHeight="12" Effect="CSN@Damage" />
+    </CEffectEnumArea>
+    <CEffectDamage id="CSN@Damage" parent="DU_WEAP">
+        <Kind value="Ranged" />
+        <Amount value="40" />
+    </CEffectDamage>
+    <CActorModel id="CSN@Impact" parent="ModelAnimationStyleOneShot">
+        <Model value="GhostSnipeAttackImpact" />
+        <Scale value="0.5,0.5,0.5" />
+        <On Terms="Effect.CSN@Damage.Start; At Target" Send="Create" />
+        <HostSiteOps Ops="SOpAttachCenter" />
+    </CActorModel>
+    <CActorBeamSimple id="CSN@Guide" parent="BeamSimpleAnimationStyleContinuous">
+        <Model value="ChannelSnipeTrackingBeam" />
+        <HostLaunch Subject="_Unit" Actor="Find" />
+        <HostLaunchSiteOps Ops="SOpAttachCenter" />
+        <HostImpactSiteOps Ops="SOpTargetPointStationary" />
+        <On Terms="Effect.CSN@Aim.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="SetTintColor {255,10,10 10}" />
+        <On Terms="Behavior.CSN@Windup.Off" Send="Destroy" />
+        <On Terms="Effect.CSN@Aim.Stop; At Caster" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorBeamSimple>
+    <CActorSound id="CSN@Shot" parent="SoundOneShot">
+        <Sound value="Ghost_SnipeLaunch" />
+        <On Terms="Effect.CSN@Line.Start; At Caster" Send="Create" />
+    </CActorSound>
+    <CValidatorUnitCompareSpeed id="CSN@Moving">
+        <WhichUnit Value="Target" />
+        <Compare value="GT" />
+        <Value value="0.1" />
+    </CValidatorUnitCompareSpeed>
+    <CEffectSwitch id="CSN@Select">
+        <CaseArray Validator="CSN@Moving" Effect="CSN@Lead" />
+        <CaseDefault value="CSN@Aim" />
+    </CEffectSwitch>
+    <CEffectCreatePersistent id="CSN@Lead">
+        <WhichLocation Value="TargetPoint" />
+        <OffsetVectorStartLocation Value="TargetUnit" />
+        <OffsetVectorEndLocation Value="TargetPoint" />
+        <OffsetFacingFallback Value="TargetUnit" />
+        <InitialOffset value="0,-3.5,0" />
+        <InitialEffect value="CSN@Aim" />
+    </CEffectCreatePersistent>
+    <CActorBeamSimple id="CSN@Trace" parent="BeamSimpleAnimationStyleContinuous">
+        <Model value="ChannelSnipeTrackingBeam" />
+        <HostLaunch Subject="_Unit" Actor="Find" />
+        <HostLaunchSiteOps Ops="SOpAttachCenter" />
+        <HostImpactSiteOps Ops="SOpTargetPointStationary" />
+        <On Terms="Effect.CSN@TraceEnd.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="SetTintColor {180,220,255 12}" />
+        <On Terms="ActorCreation" Send="SetScale 2.5" />
+        <On Terms="ActorCreation" Send="TimerSet 0.125 Finish" />
+        <On Terms="TimerExpired; TimerName Finish" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorBeamSimple>
+    <CEffectSet id="CSN@TraceEnd">
+        <ValidatorArray value="GrabCasterNotDead" />
+    </CEffectSet>
+</Catalog>

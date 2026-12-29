@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CActorPortrait id="HornerPortrait"/>
+    <CActorPortrait id="RaynorPortrait">
+        <Model value="RaynorMarinePortrait"/>
+    </CActorPortrait>
+</Catalog>

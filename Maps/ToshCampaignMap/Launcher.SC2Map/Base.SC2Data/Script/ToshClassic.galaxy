@@ -1,0 +1,20 @@
+int toshContinueButton;
+trigger toshContinueTrigger;
+bool ToshContinueClick(bool testConds,bool runActions){
+    if(runActions){
+        TriggerEnable(toshContinueTrigger,false);
+        GameSetNextMap("ToshCampaignMap/ToshStory");
+        GameOver(1,c_gameOverTie,false,false);
+    }
+    return true;
+}
+void ToshBindClassic(int mainPanel,int singleButton){
+    int campaign;
+    DialogControlHookup(mainPanel,c_triggerControlTypePanel,"MainPanelCampaign");
+    campaign=DialogControlLastCreated();
+    DialogControlHookup(campaign,c_triggerControlTypeButton,"ContinueCampaign");
+    toshContinueButton=DialogControlLastCreated();
+    toshContinueTrigger=TriggerCreate("ToshContinueClick");
+    TriggerAddEventDialogControl(toshContinueTrigger,1,toshContinueButton,c_triggerControlEventTypeClick);
+    DialogControlSetEnabled(singleButton,PlayerGroupAll(),true);
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="10657469014915455665" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="13271740982933887665" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="9189397812028194631" cameraIndex="0" objectGuid="12131970201981033754"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="11124839788333800113" name="Bookmarks">
+            <CCutsceneElementBookmark guid="5400042291396385457" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="4894051687448484529" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="12043691768651487921" name="Active Light">
+            <CCutsceneElementActiveLight guid="8798559160062220977" lightGUID="0" lightID="PlanetViewBelShir" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12131970201981033754" name="Planet View Bel&apos;Shir" position="-0.001064,0.004021,0.000000" modelLink="PlanetViewBelShir" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="6083411112424119578" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="12015341748037623066" name="Слой анимации">
+            <CCutsceneElementAnim guid="7732927911299390746" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

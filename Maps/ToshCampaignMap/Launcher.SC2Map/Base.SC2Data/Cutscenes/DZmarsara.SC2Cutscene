@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="12861062140578239911" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="11328263994254562727" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="6477183056605882115" cameraIndex="0" objectGuid="12091615664530560931"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="12070024375490057639" name="Bookmarks">
+            <CCutsceneElementBookmark guid="5311040290304562599" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="7468398592104076711" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="11665390146169763896" name="Active Light">
+            <CCutsceneElementActiveLight guid="6982296564119795768" lightGUID="0" lightID="PlanetViewMarSara" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="12091615664530560931" name="Planet View Mar Sara" position="-0.002075,-0.002014,0.000000" modelLink="PlanetViewMarSara" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8831519054874580899" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="10379388956965820190" name="Слой анимации">
+            <CCutsceneElementAnim guid="6021760149701482270" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Include path="UI/Layout/WoL_Glues.SC2Layout"/>
+    <Include path="UI/Layout/SWF_Mimic.SC2Layout"/>
+    <Include path="UI/Layout/WoL_Buttons.SC2Layout"/>
+    <Include path="UI/Layout/GlueLeftPanels.SC2Layout"/>
+    <Include path="UI/Layout/GlueSearchPanelBlue.SC2Layout"/>
+    <Include path="UI/Layout/GlueSearchPanelOrange.SC2Layout"/>
+    <Include path="UI/Layout/GlueMainPanel.SC2Layout"/>
+    <Include path="UI/Layout/WoLButtonTemplates.SC2Layout"/>
+    <Include path="UI/Layout/MultiPlayerLeagueIconTemplates.SC2Layout"/>
+    <Include path="UI/Layout/MultiPlayerMapVetoTemplates.SC2Layout"/>
+    <Include path="UI/Layout/GlueHomePagePanel.SC2Layout"/>
+    <Include path="UI/Layout/GlueCommunityPanel.SC2Layout"/>
+    <Include path="UI/Layout/GluePlayerProfilePanel.SC2Layout"/>
+    <Include path="UI/Layout/GlueDatabasePanel.SC2Layout"/>
+    <Include path="UI/Layout/Experimentalthings.SC2Layout"/>
+    <Include path="UI/Layout/GlueAchievementPanel.SC2Layout"/>
+    <Include path="UI/Layout/MatchDetailTemplates.SC2Layout"/>
+    <Include path="UI/Layout/GlueDatabaseWorldsDetailPanel.SC2Layout"/>
+    <Include path="UI/Layout/GlueDatabaseCharacterPanel.SC2Layout"/>
+    <Include path="UI/Layout/GlueDatabaseArmamentPanel.SC2Layout"/>
+    <Include path="UI/Layout/GlueLadderPanel.SC2Layout"/>
+    <Include path="UI/Layout/GlueRightPanels.SC2Layout"/>
+    <Include path="UI/Layout/KL_AchievementDialogTemplates.SC2Layout"/>
+    <Include path="UI/Layout/KL_AchievementFanfaresFrame.SC2Layout"/>
+    <Include path="UI/Layout/KL_AchievementListboxTemplate.SC2Layout"/>
+    <Include path="UI/Layout/KL_AchievementsDialog.SC2Layout"/>
+    <Include path="UI/Layout/KL_AvatarHack.SC2Layout"/>
+    <Include path="UI/Layout/KL_DevPanels.SC2Layout"/>
+    <Include path="UI/Layout/KL_StandardTemplates.SC2Layout"/>
+    <Include path="UI/Layout/KL_UserProfileAchievementsFrame.SC2Layout"/>
+    <Include path="UI/Layout/KL_UserProfileSummaryCampaignFrame.SC2Layout"/>
+    <Include path="UI/Layout/KL_UserProfileSummaryTemplates.SC2Layout"/>
+    <Include path="UI/Layout/KL_UserProfileTemplates.SC2Layout"/>
+    <Include path="UI/Layout/GlueAchievementTemplates.SC2Layout"/>
+</Desc>

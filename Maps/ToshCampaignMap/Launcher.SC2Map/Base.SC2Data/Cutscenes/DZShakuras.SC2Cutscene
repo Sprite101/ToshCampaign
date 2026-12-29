@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="12265639340749777215" locked="1" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="9901512890889955647" locked="1" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="8996459702816511220" cameraIndex="0" objectGuid="13727952824179261617"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="12018017107287632191" locked="1" name="Bookmarks">
+            <CCutsceneElementBookmark guid="7151224582827043135" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="4958926954002803007" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="9838422759069346111" locked="1" name="Active Light">
+            <CCutsceneElementActiveLight guid="5530218356683204927" lightGUID="0" lightID="PlanetViewShakuras" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="13727952824179261617" locked="1" name="Planet View Shakuras" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewShakuras" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="5143967569338073265" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="11942261742553339740" locked="1" name="Слой анимации">
+            <CCutsceneElementAnim guid="8064307840822613852" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

@@ -1,0 +1,747 @@
+void NSMissionCreate(){
+    int d=DialogCreate(500,400,c_anchorCenter,0,0,true);
+    DialogSetFullscreen(d,true);
+    DialogSetImageVisible(d,false);
+    libNCUI_gv_nU_MissionDialog=d;
+    libNCUI_gv_nU_MissionPanel=DialogControlCreateFromTemplate(d,c_triggerControlTypePanel,"ToshMissionPreview/MissionPreviewPanel");
+    libNCUI_gv_nU_MissionBriefingContainer=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypePanel, "MissionPreviewContainer");
+    libNCUI_gv_nU_MissionBriefingModuleCenter=DialogControlHookup(libNCUI_gv_nU_MissionBriefingContainer, c_triggerControlTypePanel, "ModuleCenter");
+    libNCUI_gv_nU_MissionBriefingModuleCenterMaskingContainer=DialogControlHookup(libNCUI_gv_nU_MissionBriefingModuleCenter, c_triggerControlTypePanel, "ModuleCenterMaskingContainer");
+    libNCUI_gv_nU_MissionBriefingModuleCenterAnimationContainer=DialogControlHookup(libNCUI_gv_nU_MissionBriefingModuleCenterMaskingContainer, c_triggerControlTypePanel, "MissionBriefingAnimationContainer");
+    libNCUI_gv_nU_MissionBriefingDiscoverBoxContainer=DialogControlHookup(libNCUI_gv_nU_MissionBriefingModuleCenterMaskingContainer, c_triggerControlTypePanel, "DiscoverBoxContainer");
+    libNCUI_gv_nU_MissionBriefingDiscoverBoxSatComm=DialogControlHookup(libNCUI_gv_nU_MissionBriefingDiscoverBoxContainer, c_triggerControlTypePanel, "DiscoverBoxSatComm");
+    libNCUI_gv_nU_MissionLaunchButton=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeButton, "LaunchButton");
+    libNCUI_gv_nU_MissionCloseButton=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeButton, "CloseButton");
+    libNCUI_gv_nU_MissionQuitButton=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeButton, "QuitButton");
+    libNCUI_gv_nU_MissionArchivesButton=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeButton, "ArchivesButton");
+    libNCUI_gv_nU_MissionTitleLabel=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeLabel, "MissionTitleLabel");
+    libNCUI_gv_nU_MissionObjectiveLabel=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeLabel, "MissionSubtitleLabel");
+    libNCUI_gv_nU_MissionManagementPanel=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypePanel, "ManagementPanel");
+    libNCUI_gv_nU_MissionManagementEquipmentButton=DialogControlHookup(libNCUI_gv_nU_MissionManagementPanel, c_triggerControlTypeButton, "EquipmentButton");
+    libNCUI_gv_nU_MissionManagementUpgradesButton=DialogControlHookup(libNCUI_gv_nU_MissionManagementPanel, c_triggerControlTypeButton, "UpgradesButton");
+    libNCUI_gv_nU_MissionPortraitPanel=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypePanel, "PortraitPanel");
+    libNCUI_gv_nU_MissionPortrait=DialogControlHookup(libNCUI_gv_nU_MissionPortraitPanel, c_triggerControlTypePortrait, "Portrait");
+    libNCUI_gv_nU_MissionPortraitPlayButton=DialogControlHookup(libNCUI_gv_nU_MissionPortraitPanel, c_triggerControlTypeButton, "PlayButton");
+    libNCUI_gv_nU_MissionPortraitStopButton=DialogControlHookup(libNCUI_gv_nU_MissionPortraitPanel, c_triggerControlTypeButton, "StopButton");
+    libNCUI_gv_nU_MissionPortraitTitle=DialogControlHookup(libNCUI_gv_nU_MissionPortraitPanel, c_triggerControlTypeLabel, "PortraitTitle");
+    libNCUI_gv_nU_MissionAuthentication=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypePanel, "AuthenticationScreen");
+    libNCUI_gv_nU_MissionNewsScreenContainer=DialogControlHookup(libNCUI_gv_nU_MissionBriefingModuleCenterMaskingContainer, c_triggerControlTypePanel, "NewsWindowContainer");
+    libNCUI_gv_nU_MissionNewsButton=DialogControlHookup(libNCUI_gv_nU_MissionBriefingModuleCenterMaskingContainer, c_triggerControlTypeButton, "NewsButton");
+    libNCUI_gv_nU_MissionNewsCloseButton=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeButton, "NewsCloseButton");
+    libNCUI_gv_NU_MissionAchievementPanel=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypeImage, "AchievementModule");
+    libNCUI_gv_nU_MissionDifficultyDropdown=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypePulldown, "DifficultyPulldown");
+    libNCUI_gv_nU_MissionRewardsModule=DialogControlHookup(libNCUI_gv_nU_MissionPanel, c_triggerControlTypePanel, "RewardsModule");
+    libNCUI_gv_nU_MissionRewardsContainers[1]=DialogControlHookup(libNCUI_gv_nU_MissionRewardsModule, c_triggerControlTypePanel, "RewardContainer1");
+    libNCUI_gv_nU_MissionRewardsContainers[2]=DialogControlHookup(libNCUI_gv_nU_MissionRewardsModule, c_triggerControlTypePanel, "RewardContainer2");
+    libNCUI_gv_nU_MissionRewardsIcons[1]=DialogControlHookup(libNCUI_gv_nU_MissionRewardsContainers[1], c_triggerControlTypeImage, "Icon");
+    libNCUI_gv_nU_MissionRewardsIcons[2]=DialogControlHookup(libNCUI_gv_nU_MissionRewardsContainers[2], c_triggerControlTypeImage, "Icon");
+}
+void NSUpgradesCreate(){
+    int d=DialogCreate(500,400,c_anchorCenter,0,0,true);
+    DialogSetFullscreen(d,true);
+    DialogSetImageVisible(d,false);
+    libNCUI_gv_nU_UpgradesDialog=d;
+    libNCUI_gv_nU_UpgradesPanel=DialogControlCreateFromTemplate(d,c_triggerControlTypePanel,"ToshMissionUpgrades/MissionUpgradesPanel");
+    libNCUI_gv_nU_UpgradesTutorialResetButton=DialogControlHookup(libNCUI_gv_nU_UpgradesPanel, c_triggerControlTypeButton, "ResetButton");
+    libNCUI_gv_nU_UpgradesCloseButton=DialogControlHookup(libNCUI_gv_nU_UpgradesPanel, c_triggerControlTypeButton, "CloseButton");
+    libNCUI_gv_nU_UpgradesOverviewContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesPanel, c_triggerControlTypePanel, "UpgradesOverviewContainer");
+    libNCUI_gv_nU_UpgradesSectionalContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesOverviewContainer, c_triggerControlTypePanel, "UpgradesSectionalContainer");
+    libNCUI_gv_nU_UpgradesSelectionContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesSectionalContainer, c_triggerControlTypePanel, "SelectionContainer");
+    libNCUI_gv_nU_UpgradesSelectionButtons[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(1))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(2))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(3))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(4))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(5))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[6]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(6))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[7]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(7))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[8]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(8))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[9]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(9))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[10]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(10))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[11]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(11))));
+    libNCUI_gv_nU_UpgradesSelectionButtons[12]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionContainer, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SelectionItem" + IntToString(12))));
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[1], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[2], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[3], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[4], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[5], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[6]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[6], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[7]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[7], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[8]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[8], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[9]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[9], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[10]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[10], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[11]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[11], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionUnitIcons[12]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[12], c_triggerControlTypeImage, "UnitIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[1], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[2], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[3], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[4], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[5], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[6]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[6], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[7]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[7], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[8]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[8], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[9]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[9], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[10]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[10], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[11]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[11], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionIcons[12]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[12], c_triggerControlTypeImage, "SelectionIcon");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[1], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[2], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[3], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[4], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[5], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[6]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[6], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[7]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[7], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[8]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[8], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[9]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[9], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[10]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[10], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[11]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[11], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionCounterLabels[12]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[12], c_triggerControlTypeLabel, "CounterLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[1], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[2], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[3], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[4], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[5], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[6]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[6], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[7]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[7], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[8]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[8], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[9]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[9], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[10]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[10], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[11]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[11], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUnitLabels[12]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[12], c_triggerControlTypeLabel, "UnitLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[1], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[2], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[3], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[4], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[5], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[6]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[6], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[7]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[7], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[8]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[8], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[9]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[9], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[10]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[10], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[11]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[11], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSelectionUpgradeLabels[12]=DialogControlHookup(libNCUI_gv_nU_UpgradesSelectionButtons[12], c_triggerControlTypeLabel, "UpgradeLabel");
+    libNCUI_gv_nU_UpgradesSubselectionContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesSectionalContainer, c_triggerControlTypePanel, "SubselectionContainer");
+    libNCUI_gv_nU_UpgradesSubselectionLabel=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionContainer, c_triggerControlTypeLabel, "HeaderLabel");
+    libNCUI_gv_nU_UpgradesSubselectionMovieContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionContainer, c_triggerControlTypePanel, "MovieFrameContainer");
+    libNCUI_gv_nU_UpgradesSubselectionEquipButton=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionContainer, c_triggerControlTypeButton, "EquipItemButton");
+    libNCUI_gv_nU_UpgradesSubselectionEquipButtonLabel=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionEquipButton, c_triggerControlTypeLabel, "Label");
+    libNCUI_gv_nU_UpgradesSubselectionItemInfoContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionContainer, c_triggerControlTypePanel, "SelectedItemInfoContainer");
+    libNCUI_gv_nU_UpgradesSubselectionItemTitle=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemInfoContainer, c_triggerControlTypeLabel, "SelectedItemTitle");
+    libNCUI_gv_nU_UpgradesSubselectionItemDescription=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemInfoContainer, c_triggerControlTypeLabel, "SelectedItemDescription");
+    libNCUI_gv_nU_UpgradesSubselectionItemStatusContainer=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionContainer, c_triggerControlTypePanel, "SelectedItemStatusContainer");
+    libNCUI_gv_nU_UpgradesSubselectionItemStatusLabel=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemStatusContainer, c_triggerControlTypeLabel, "SelectedItemStatusLabel");
+    libNCUI_gv_nU_UpgradesSubselectionItemStatusUnitLabel=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemStatusContainer, c_triggerControlTypeLabel, "SelectedItemStatusUnitLabel");
+    libNCUI_gv_nU_UpgradesSubselectionItemStatusUnitIcon=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemStatusContainer, c_triggerControlTypeImage, "SelectedItemStatusUnitIcon");
+    libNCUI_gv_nU_UpgradesSubselectionPanel=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionContainer, c_triggerControlTypePanel, "SubselectionItemsContainer");
+    libNCUI_gv_nU_UpgradesSubselectionItemButtons[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionPanel, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SubselectionItem" + IntToString(1))));
+    libNCUI_gv_nU_UpgradesSubselectionItemButtons[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionPanel, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SubselectionItem" + IntToString(2))));
+    libNCUI_gv_nU_UpgradesSubselectionItemButtons[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionPanel, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SubselectionItem" + IntToString(3))));
+    libNCUI_gv_nU_UpgradesSubselectionItemButtons[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionPanel, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SubselectionItem" + IntToString(4))));
+    libNCUI_gv_nU_UpgradesSubselectionItemButtons[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionPanel, c_triggerControlTypeButton, libNtve_gf_ConvertStringToUILayoutFrameName(("SubselectionItem" + IntToString(5))));
+    libNCUI_gv_nU_UpgradesSubselectionItemIcons[1]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemButtons[1], c_triggerControlTypeImage, "Icon");
+    libNCUI_gv_nU_UpgradesSubselectionItemIcons[2]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemButtons[2], c_triggerControlTypeImage, "Icon");
+    libNCUI_gv_nU_UpgradesSubselectionItemIcons[3]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemButtons[3], c_triggerControlTypeImage, "Icon");
+    libNCUI_gv_nU_UpgradesSubselectionItemIcons[4]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemButtons[4], c_triggerControlTypeImage, "Icon");
+    libNCUI_gv_nU_UpgradesSubselectionItemIcons[5]=DialogControlHookup(libNCUI_gv_nU_UpgradesSubselectionItemButtons[5], c_triggerControlTypeImage, "Icon");
+}
+void NSDisableNativeInput(){
+    if(libNCUI_gt_NU_ArchivesCloseClicked!=null){TriggerEnable(libNCUI_gt_NU_ArchivesCloseClicked,false);}
+    if(libNCUI_gt_NU_ArchivesMissionPlayClicked!=null){TriggerEnable(libNCUI_gt_NU_ArchivesMissionPlayClicked,false);}
+    if(libNCUI_gt_NU_ArchivesScenePlayClicked!=null){TriggerEnable(libNCUI_gt_NU_ArchivesScenePlayClicked,false);}
+    if(libNCUI_gt_NU_ArchivesSelectionChanged!=null){TriggerEnable(libNCUI_gt_NU_ArchivesSelectionChanged,false);}
+    if(libNCUI_gt_NU_EquipmentCloseClicked!=null){TriggerEnable(libNCUI_gt_NU_EquipmentCloseClicked,false);}
+    if(libNCUI_gt_NU_EquipmentSelectionPanelClicked!=null){TriggerEnable(libNCUI_gt_NU_EquipmentSelectionPanelClicked,false);}
+    if(libNCUI_gt_NU_EquipmentSubselectionItemClicked!=null){TriggerEnable(libNCUI_gt_NU_EquipmentSubselectionItemClicked,false);}
+    if(libNCUI_gt_NU_EquipmentTutorialResetButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_EquipmentTutorialResetButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionArchivesButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionArchivesButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionCloseButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionCloseButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionEquipmentButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionEquipmentButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionEscPressed!=null){TriggerEnable(libNCUI_gt_NU_MissionEscPressed,false);}
+    if(libNCUI_gt_NU_MissionLaunchButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionLaunchButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionNewsButtonCalloutEnd!=null){TriggerEnable(libNCUI_gt_NU_MissionNewsButtonCalloutEnd,false);}
+    if(libNCUI_gt_NU_MissionNewsButtonCalloutStart!=null){TriggerEnable(libNCUI_gt_NU_MissionNewsButtonCalloutStart,false);}
+    if(libNCUI_gt_NU_MissionNewsButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionNewsButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionNewsCanceledESC!=null){TriggerEnable(libNCUI_gt_NU_MissionNewsCanceledESC,false);}
+    if(libNCUI_gt_NU_MissionNewsCanceledMouseClick!=null){TriggerEnable(libNCUI_gt_NU_MissionNewsCanceledMouseClick,false);}
+    if(libNCUI_gt_NU_MissionNewsEnded!=null){TriggerEnable(libNCUI_gt_NU_MissionNewsEnded,false);}
+    if(libNCUI_gt_NU_MissionPlayButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionPlayButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionQuitButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionQuitButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionQuitCancelClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionQuitCancelClicked,false);}
+    if(libNCUI_gt_NU_MissionQuitOKClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionQuitOKClicked,false);}
+    if(libNCUI_gt_NU_MissionStopButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionStopButtonClicked,false);}
+    if(libNCUI_gt_NU_MissionUpgradesButtonClicked!=null){TriggerEnable(libNCUI_gt_NU_MissionUpgradesButtonClicked,false);}
+    if(libNCUI_gt_NU_UpgradesCloseClicked!=null){TriggerEnable(libNCUI_gt_NU_UpgradesCloseClicked,false);}
+    if(libNCUI_gt_NU_UpgradesEquipClicked!=null){TriggerEnable(libNCUI_gt_NU_UpgradesEquipClicked,false);}
+    if(libNCUI_gt_NU_UpgradesSelectionPanelClicked!=null){TriggerEnable(libNCUI_gt_NU_UpgradesSelectionPanelClicked,false);}
+    if(libNCUI_gt_NU_UpgradesSubselectionItemClicked!=null){TriggerEnable(libNCUI_gt_NU_UpgradesSubselectionItemClicked,false);}
+    if(libNCUI_gt_NU_UpgradesTutorialResetClicked!=null){TriggerEnable(libNCUI_gt_NU_UpgradesTutorialResetClicked,false);}
+}
+// Local story controller. No campaign progress APIs or Nova banks.
+int nsPage=0;
+bool nsBusy=false;
+bool nsStarted=false;
+int nsReport=0;
+int nsMap=0;
+int nsUnitPreview=0;
+int nsCaption=0;
+int nsVoiceId=0;
+bool nsAuto=false;
+bool nsSubs=true;
+int nsAutoButton;
+int nsSubButton;
+void NSShow(int c,bool show){DialogControlSetVisible(c,btView,show);}
+void NSText(int c,string msg){DialogControlSetPropertyAsText(c,c_triggerControlPropertyText,btView,StringToText(msg));}
+int NSRead(string name,int limit,int fallback){
+    int n;
+    if(tgBank==null || !BankKeyExists(tgBank,"NovaPreview",name) || !BankValueIsType(tgBank,"NovaPreview",name,c_bankTypeInt)){return fallback;}
+    n=BankValueGetAsInt(tgBank,"NovaPreview",name);
+    if(n<1 || n>limit){return fallback;}
+    return n;
+}
+void NSSave(){
+    int i=1;
+    if(tgBank==null){return;}
+    if(nsPage==1){tcAuto=nsAuto;tcSubtitles=nsSubs;TCStore();return;}
+    if(nsPage==2){
+        while(i<=12){
+            BankValueSetFromInt(tgBank,"NovaPreview","Unit"+IntToString(i),libNCUI_gv_nU_UpgradesSubselectionAssignedItem[i]);
+            i+=1;
+        }
+    }
+    BankValueSetFromFlag(tgBank,"Brief","Auto",nsAuto);
+    BankValueSetFromFlag(tgBank,"Brief","Subtitles",nsSubs);
+    BankSave(tgBank);
+}
+void NSUnlock(){
+    int i=1;
+    int j;
+    int row;
+    int col;
+    string a;
+    string u;
+    while(i<=UserDataInstanceCount("CampaignPerk")){
+        a=UserDataInstance("CampaignPerk",i);
+        row=libComC_gf_CC_PerkGroupMissionUIOrder(libComC_gf_CC_PerkGroupOfPerk(a));
+        col=libComC_gf_CC_PerkUISlot(a);
+        if(row>=1 && row<=4 && col>=1 && col<=6){
+            if(NSRead("Perk"+IntToString(row),6,1)==col){
+                libComC_gf_CC_PerkStateSet(a,libComC_ge_CC_PerkState_Active);
+            }else{libComC_gf_CC_PerkStateSet(a,libComC_ge_CC_PerkState_Unlocked);}
+        }
+        i+=1;
+    }
+    i=1;
+    while(i<=UserDataInstanceCount("CampaignTechItem")){
+        a=UserDataInstance("CampaignTechItem",i);
+        libNovC_gf_NC_ArmyTechItemStateSet(a,libNovC_ge_NC_ArmyTechItemState_Unlocked);
+        j=1;
+        while(j<=UserDataFieldValueCount("CampaignTechItem","UnitList")){
+            u=UserDataGetGameLink("CampaignTechItem",a,"UnitList",j);
+            if(u!=null && u!=""){libComC_gf_NC_SetArmyUnitState(u,c_armyUnitStateUnlocked);}
+            j+=1;
+        }
+        i+=1;
+    }
+}
+void NSArmySelect(int slot){
+    int i=1;
+    int sel=libNCUI_gv_nU_UpgradesSubselectionSelectedItem[slot];
+    string unitName=libNCUI_gf_NU_UpgradesArmyUnitInSlot(slot);
+    if(unitName==null || unitName==""){return;}
+    libNCUI_gv_nU_UpgradesSelectedUnitSlot=slot;
+    libNtve_gf_SetDialogItemText(libNCUI_gv_nU_UpgradesSubselectionLabel,libNCUI_gf_NU_UpgradesSubselectionHeader(slot),btView);
+    while(i<=5){
+        libNtve_gf_SetDialogItemImage(libNCUI_gv_nU_UpgradesSubselectionItemIcons[i],libNCUI_gf_NU_UpgradesSubselectionItemIcon(slot,i),btView);
+        libNtve_gf_SetDialogItemTooltip(libNCUI_gv_nU_UpgradesSubselectionItemButtons[i],libNCUI_gf_NU_UpgradesSubselectionTooltip(slot,i),btView);
+        libNtve_gf_SetDialogItemToggled(libNCUI_gv_nU_UpgradesSubselectionItemButtons[i],i==sel,btView);
+        i+=1;
+    }
+    i=1;
+    while(i<=12){
+        libNtve_gf_SetDialogItemToggled(libNCUI_gv_nU_UpgradesSelectionButtons[i],i==slot,btView);
+        i+=1;
+    }
+    libNCUI_gf_NU_UpgradesUpdateSubselectionItems();
+    libNCUI_gf_NU_UpgradesUpdateUnitSlotNewState(slot);
+    DialogControlSetPropertyAsString(nsUnitPreview,c_triggerControlPropertyImage,btView,"Assets\\Textures\\ui_nova_armyupgrades_units_"+StringCase(unitName,false)+"_base.dds");
+}
+void NSArmy(){
+    int i=1;
+    int sel;
+    if(libNCUI_gv_nU_UpgradesDialog==c_invalidDialogId){
+        libNCUI_gv_nU_UpgradesTutorialStage=libNCUI_gv_nUC_UpgradesTutorialEndStage;
+        NSUpgradesCreate();
+        nsUnitPreview=DialogControlCreateInPanel(libNCUI_gv_nU_UpgradesSubselectionMovieContainer,c_triggerControlTypeImage);
+        DialogControlSetSize(nsUnitPreview,btView,278,278);
+        DialogControlSetPosition(nsUnitPreview,btView,c_anchorCenter,0,0);
+        NSShow(nsUnitPreview,true);
+        libNCUI_gf_NU_UpgradesInitFromData();
+        NSShow(libNCUI_gv_nU_UpgradesTutorialResetButton,false);
+        while(i<=12){
+            sel=NSRead("Unit"+IntToString(i),5,0);
+            if(sel>0 && libNCUI_gf_NU_UpgradesTechItemInSlot(i,sel)!=null){
+                libNCUI_gv_nU_UpgradesSubselectionSelectedItem[i]=sel;
+                libNCUI_gf_NU_UpgradesAssignItem(i,sel,true);
+            }
+            i+=1;
+        }
+    }
+    DialogSetVisible(libNCUI_gv_nU_UpgradesDialog,btView,true);
+    NSShow(libNCUI_gv_nU_UpgradesPanel,true);
+    NSArmySelect(1);
+}
+int gearDialog;
+int[48] gear;
+bool gearWeapon=false;
+int gearRow=0;
+int gearPreview=0;
+bool gearResetPending=false;
+void GearPlace(int n,int x,int y,int w,int h){
+    DialogControlSetPosition(gear[n],btView,c_anchorTopLeft,x,y);
+    DialogControlSetSize(gear[n],btView,w,h);
+    NSShow(gear[n],true);
+}
+void GearLabel(int n,string style,int x,int y,int w,int h){
+    gear[n]=DialogControlCreate(gearDialog,c_triggerControlTypeLabel);
+    DialogControlSetPropertyAsString(gear[n],c_triggerControlPropertyStyle,btView,style);
+    GearPlace(n,x,y,w,h);
+}
+void GearButton(int n,string skin,int x,int y,int w,int h){
+    gear[n]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypeButton,"ToshNova/"+skin);
+    GearPlace(n,x,y,w,h);
+}
+int[23] rig;
+void GearLayers(){
+    int i=0;
+    while(i<23){
+        rig[i]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypePanel,"ToshOperations/TGArt"+IntToString(i));
+        DialogControlSetPosition(rig[i],btView,c_anchorTopLeft,60,120);
+        DialogControlSetSize(rig[i],btView,600,604);
+        NSShow(rig[i],i==0);
+        i+=1;
+    }
+}
+void GearSignal(int w){
+    int i=1;
+    int selected=2+w;
+    if(gearWeapon){selected=11+4*w+gearRow;}
+    else if(gearRow>0){selected=4+gearRow;}
+    while(i<23){NSShow(rig[i],i==selected || (i==1 && !gearWeapon));i+=1;}
+    NSShow(gear[40],gearWeapon && w==0);
+    NSShow(gear[41],gearWeapon && w==1);
+    NSShow(gear[42],gearWeapon && w==2);
+}
+void GearCreate(){
+    int i=0;
+    gearDialog=DialogCreate(1540,1020,c_anchorCenter,0,0,true);
+    DialogSetImageVisible(gearDialog,false);
+    gear[43]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypePanel,"ToshNova/Grid");
+    GearPlace(43,0,0,1540,1020);
+    TCBar(gearDialog,0,0,1540,2,153);
+    TCBar(gearDialog,0,1018,1540,2,153);
+    DialogSetVisible(gearDialog,btView,true);
+    TCBar(gearDialog,44,108,1452,2,138);
+    TCBar(gearDialog,44,897,1452,2,138);
+    TCBar(gearDialog,686,142,1,720,100);
+    GearLabel(0,"ToshSection",56,30,600,60);
+    while(i<3){
+        GearButton(1+i,"Green",766+i*176,32,166,56);
+        GearButton(5+i,"Green",720+i*258,138,248,65);
+        i+=1;
+    }
+    GearButton(4,"Amber",1310,32,182,56);
+    GearLabel(8,"ToshMicro",60,143,600,42);
+    gear[40]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypePanel,"NovaMissionEquipment/Paperdoll_Weapon_PlasmaRifle");
+    gear[41]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypePanel,"NovaMissionEquipment/Paperdoll_Weapon_Gun");
+    gear[42]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypePanel,"NovaMissionEquipment/Paperdoll_Weapon_Shotgun");
+    i=40;
+    while(i<43){GearPlace(i,260,120,200,604);i+=1;}
+    GearLayers();
+    GearLabel(34,"ToshAmber",80,400,170,56);
+    gear[11]=DialogControlCreateFromTemplate(gearDialog,c_triggerControlTypePanel,"ToshOperations/HoloScan");
+    GearPlace(11,60,181,600,490);
+    GearLabel(12,"ToshSection",76,728,570,55);
+    GearLabel(13,"ToshBody",76,790,570,95);
+    i=0;
+    while(i<7){
+        GearButton(14+i,"Green",720,236+i*83,365,70);
+        GearButton(21+i,"Green",1110,236+i*73,378,64);
+        i+=1;
+    }
+    GearButton(28,"Amber",720,236,365,70);
+    GearLabel(29,"ToshBody",1124,766,367,122);
+    GearButton(30,"Launch",1190,925,298,68);
+    GearButton(31,"Green",900,925,268,68);
+    GearLabel(32,"ToshBody",56,950,825,56);
+    GearLabel(33,"ToshBody",735,610,345,250);
+}
+string GearMark(string s,bool active){
+    if(active){return "<c val=\"ffb16e\">◆   "+s+"</c>";}
+    return s;
+}
+string GearCategory(int i){
+    if(gearWeapon){return BTAttachment(i);}
+    if(i==0){return "武器改装";}
+    if(i<=3){return BTArmor(i-1);}
+    if(i==4){return "辅助装置";}
+    if(i==5){return "战场支援";}
+    return "装置强化";
+}
+int GearSlot(int i){
+    if(gearWeapon){return 6+4*BTPick(0)+i;}
+    if(i==6){return 18+BTPick(4);}
+    return i;
+}
+void GearDraw(bool refresh){
+    int i=0;
+    int w=BTPick(0);
+    int slot=GearSlot(gearRow);
+    int k;
+    string line;
+    string info="";
+    if(refresh){gearPreview=BTPick(slot);}
+    if(gearWeapon){
+        NSText(gear[0],"02    /    武器改装");
+        GearPlace(8,68,140,184,54);
+        NSText(gear[8],BTName(0));
+        NSText(gear[12],btNames[slot*8+gearPreview]);
+        NSText(gear[13],btTips[slot*8+gearPreview]);
+        if(gearPreview==BTPick(slot)){NSText(gear[30],"已安装");}
+        else{NSText(gear[30],"安装配件");}
+        NSText(gear[31],"返回装备总览");
+        NSText(gear[32],"选择配件预览效果，安装后写入当前方案。");
+        NSText(gear[29],"当前安装<n/><c val=\"60ffbd\">"+BTName(slot)+"</c>");
+    }else{
+        NSText(gear[0],"01    /    托什装备总览");
+        GearPlace(8,71,140,172,66);
+        NSText(gear[8],"托什<n/>幽灵特工");
+        NSText(gear[12],BTBoost());
+        NSText(gear[13],BTName(0)+"<n/>"+btTips[w]);
+        NSText(gear[30],"确认配装");
+        NSText(gear[32],"返回简报时自动保存。首关使用固定幽灵配装。");
+        NSText(gear[29],btTips[slot*8+BTPick(slot)]);
+    }
+    if(!tcLoaded){NSText(gear[32],"无法读取存档，本次配置仅在当前对局有效。");}
+    GearSignal(w);
+
+    if(gearWeapon){
+        if(gearRow==0){
+            if(w==0){GearPlace(34,91,470,145,52);}
+            else if(w==1){GearPlace(34,91,504,145,52);}
+            else{GearPlace(34,91,463,145,52);}
+        }
+        if(gearRow==1){GearPlace(34,508,268,130,52);}
+        if(gearRow==2){
+            if(w==0){GearPlace(34,91,360,145,52);}
+            else if(w==1){GearPlace(34,91,530,145,52);}
+            else{GearPlace(34,91,453,145,52);}
+        }
+        if(gearRow==3){GearPlace(34,505,578,138,52);}
+        NSText(gear[34],BTAttachment(gearRow));
+    }else{
+        GearPlace(34,83,603,125,66);
+        NSText(gear[34],GearCategory(gearRow));
+    }
+    NSShow(gear[31],gearWeapon);
+    NSShow(gear[33],gearWeapon);
+    while(i<3){
+        NSText(gear[1+i],GearMark("方案 0"+IntToString(i+1),btBase==24*i));
+        NSText(gear[5+i],GearMark(btNames[i],w==i));
+        i+=1;
+    }
+    gearResetPending=false;
+    NSText(gear[4],"重置本方案");
+    i=0;
+    while(i<7){
+        k=GearSlot(i);
+        NSShow(gear[14+i],(!gearWeapon || i<4) && i!=gearRow);
+        if(!gearWeapon || i<4){
+            line=GearCategory(i)+"    /    "+BTName(k);
+            if(gearRow==i){GearPlace(28,720,236+i*83,365,70);NSText(gear[28],line);}
+            else{NSText(gear[14+i],line);}
+            if(!gearWeapon && gearRow==0 && i<4){info+=BTAttachment(i)+"    /    "+BTName(6+4*w+i)+"<n/><n/>";}
+        }
+        NSShow(gear[21+i],i<btCount[slot] && (gearWeapon || gearRow!=0));
+        if(i<btCount[slot]){
+            line=GearMark(btNames[slot*8+i],i==gearPreview);
+            if(i==BTPick(slot)){line+="    已装";}
+            NSText(gear[21+i],line);
+        }
+        i+=1;
+    }
+    if(!gearWeapon && gearRow==0){
+        GearPlace(33,1124,254,366,430);
+        NSText(gear[33],"<c val=\"60ffbd\">已安装配件</c><n/><n/>"+info);
+        GearPlace(29,1124,720,362,150);
+        NSText(gear[29],"选择「武器改装」更换配件。");
+    }else{
+        GearPlace(29,1124,766,367,122);
+        if(gearWeapon){
+            GearPlace(33,735,610,345,250);
+            NSText(gear[33],"<c val=\"60ffbd\">基础性能</c><n/><n/>"+btTips[w]+"<n/><n/>"+btTips[slot*8+BTPick(slot)]);
+        }
+    }
+}
+void NSEquipment(){
+    if(gearDialog==0){GearCreate();}
+    gearRow=0;
+    gearWeapon=false;
+    DialogSetVisible(gearDialog,btView,true);
+    GearDraw(true);
+}
+void NSArchive(){
+    if(nsReport==0){
+        nsReport=DialogCreate(500,400,c_anchorCenter,0,0,true);
+        DialogSetFullscreen(nsReport,true);
+        DialogSetImageVisible(nsReport,false);
+        libNCUI_gv_nU_ArchivesPanel=DialogControlCreateFromTemplate(nsReport,c_triggerControlTypePanel,"ToshMissionBattleReportPanel/Archives");
+        libNCUI_gv_nU_ArchivesTitle=DialogControlHookup(DialogControlHookup(libNCUI_gv_nU_ArchivesPanel,c_triggerControlTypePanel,"ScreenTitleFrame"),c_triggerControlTypeLabel,"ScreenTitleLabel");
+        libNCUI_gv_nU_ArchivesBackButton=DialogControlHookup(libNCUI_gv_nU_ArchivesPanel,c_triggerControlTypeButton,"CloseButton");
+        libNCUI_gv_nU_ArchivesQuitButton=DialogControlHookup(libNCUI_gv_nU_ArchivesPanel,c_triggerControlTypeButton,"QuitButton");
+        libNCUI_gv_nU_ArchivesMissionPanel=DialogControlHookup(libNCUI_gv_nU_ArchivesPanel,c_triggerControlTypePanel,"MissionSummaryContainer");
+        libNCUI_gv_nU_ArchivesMissionTitle=DialogControlHookup(libNCUI_gv_nU_ArchivesMissionPanel,c_triggerControlTypeLabel,"MissionTitleLabel");
+        libNCUI_gv_nU_ArchivesMissionBonusLabel=DialogControlHookup(libNCUI_gv_nU_ArchivesMissionPanel,c_triggerControlTypeLabel,"MissionBonusObjectivesLabel");
+        libNCUI_gv_nU_ArchivesAchievementPanel=DialogControlHookup(libNCUI_gv_nU_ArchivesMissionPanel,c_triggerControlTypePanel,"AchievementSummaryContainer");
+        libNCUI_gv_nU_ArchivesDifficultyPanel=DialogControlHookup(libNCUI_gv_nU_ArchivesMissionPanel,c_triggerControlTypePanel,"DifficultySummaryContainer");
+        libNCUI_gv_nU_ArchivesMissionPlayButton=DialogControlHookup(libNCUI_gv_nU_ArchivesMissionPanel,c_triggerControlTypeButton,"ReplayMissionButton");
+        libNCUI_gv_nU_ArchivesMissionImage=DialogControlHookup(DialogControlHookup(libNCUI_gv_nU_ArchivesMissionPanel,c_triggerControlTypePanel,"MissionImageContainer"),c_triggerControlTypeImage,"MissionImage");
+        libNtve_gf_SetDialogItemImage(libNCUI_gv_nU_ArchivesMissionImage,"Assets\\Textures\\loading-moria.jpg",btView);
+        NSText(DialogControlHookup(libNCUI_gv_nU_ArchivesPanel,c_triggerControlTypeLabel,"MissionsCompletedHeadingLabel"),"任务进度");
+        NSText(DialogControlHookup(libNCUI_gv_nU_ArchivesPanel,c_triggerControlTypeLabel,"MissionsCompletedLabel"),TGStatus());
+    }
+    DialogSetVisible(nsReport,btView,true);
+    NSShow(libNCUI_gv_nU_ArchivesPanel,true);
+    NSShow(libNCUI_gv_nU_ArchivesMissionPanel,true);
+    NSText(libNCUI_gv_nU_ArchivesBackButton,"返回");
+
+    DialogControlSendAnimationEvent(libNCUI_gv_nU_ArchivesPanel,btView,"Birth");
+    NSText(libNCUI_gv_nU_ArchivesTitle,"档案室");
+    NSText(libNCUI_gv_nU_ArchivesMissionTitle,"死灰复燃");
+    NSText(libNCUI_gv_nU_ArchivesMissionBonusLabel,TGStatus()+"    /    取得目标文件并撤离");
+    NSShow(libNCUI_gv_nU_ArchivesAchievementPanel,false);
+    NSShow(libNCUI_gv_nU_ArchivesDifficultyPanel,false);
+    NSShow(libNCUI_gv_nU_ArchivesQuitButton,false);
+    NSShow(libNCUI_gv_nU_ArchivesBackButton,true);
+    DialogControlSetEnabled(libNCUI_gv_nU_ArchivesMissionPlayButton,btView,tgPlayed || tgWon);
+    if(tgPlayed || tgWon){NSText(libNCUI_gv_nU_ArchivesMissionPlayButton,"重玩任务");}
+    else{NSText(libNCUI_gv_nU_ArchivesMissionPlayButton,"尚未进入");}
+}
+void NSOptions(){
+    if(nsAuto){NSText(nsAutoButton,"自动播放   开");}else{NSText(nsAutoButton,"自动播放   关");}
+    if(nsSubs){NSText(nsSubButton,"字幕   开");}else{NSText(nsSubButton,"字幕   关");}
+    NSShow(nsCaption,nsSubs);
+}
+trigger nsVoiceEnd;
+bool NSFinished(bool test,bool run){
+    int stamp=nsVoiceId;
+    if(run){
+        SoundWait(tcVoice,0.0,c_soundOffsetEnd);
+        if(nsVoiceId==stamp && nsPage==0){
+            tcPlaying=false;
+            NSShow(libNCUI_gv_nU_MissionPortraitPlayButton,true);
+            NSShow(libNCUI_gv_nU_MissionPortraitStopButton,false);
+        }
+    }
+    return true;
+}
+void NSVoice(bool play){
+    TCStop();
+    nsVoiceId+=1;
+    NSShow(libNCUI_gv_nU_MissionPortraitPlayButton,!play);
+    NSShow(libNCUI_gv_nU_MissionPortraitStopButton,play);
+    if(play){TCListen();TriggerExecute(nsVoiceEnd,false,false);}
+}
+void NSBrief(){
+    int p=libNCUI_gv_nU_MissionPanel;
+    DialogSetVisible(libNCUI_gv_nU_MissionDialog,btView,true);
+    NSShow(p,true);
+    NSShow(libNCUI_gv_nU_MissionManagementPanel,true);
+    NSShow(libNCUI_gv_nU_MissionPortraitPanel,true);
+    NSShow(libNCUI_gv_nU_MissionArchivesButton,true);
+    NSShow(libNCUI_gv_nU_MissionManagementEquipmentButton,true);
+    NSShow(libNCUI_gv_nU_MissionManagementUpgradesButton,true);
+    NSShow(libNCUI_gv_nU_MissionNewsButton,false);
+    NSShow(libNCUI_gv_nU_MissionRewardsModule,false);
+    NSShow(libNCUI_gv_NU_MissionAchievementPanel,false);
+    NSShow(libNCUI_gv_nU_MissionDifficultyDropdown,false);
+    NSShow(libNCUI_gv_nU_MissionCloseButton,false);
+    NSShow(libNCUI_gv_nU_MissionQuitButton,true);
+    NSText(libNCUI_gv_nU_MissionTitleLabel,"死灰复燃");
+    NSText(libNCUI_gv_nU_MissionObjectiveLabel,"01    /    潜入前联邦设施，取得目标文件并撤离");
+    NSText(libNCUI_gv_nU_MissionPortraitTitle,"蓝队指挥部");
+    NSText(libNCUI_gv_nU_MissionQuitButton,"返回主菜单");
+    NSText(libNCUI_gv_nU_MissionLaunchButton,"开始行动");
+    NSText(libNCUI_gv_nU_MissionArchivesButton,"档案室");
+    DialogControlSetEnabled(libNCUI_gv_nU_MissionLaunchButton,btView,true);
+    DialogControlSetEnabled(libNCUI_gv_nU_MissionManagementUpgradesButton,btView,true);
+    DialogControlSendAnimationEvent(p,btView,"StartPreview");
+    Wait(0.42,c_timeReal);
+    DialogControlSendAnimationEvent(libNCUI_gv_nU_MissionBriefingModuleCenterAnimationContainer,btView,"StartAnimations");
+    DialogControlSendAnimationEvent(p,btView,"EndPreview");
+    NSOptions();
+    NSVoice(nsAuto && !nsStarted);
+    nsStarted=true;
+}
+void NSPage(int page){
+    if(nsBusy || tgLeaving){return;}
+    nsBusy=true;
+    if(nsPage==0){
+        NSVoice(false);
+        DialogControlSendAnimationEvent(libNCUI_gv_nU_MissionPanel,btView,"StartPreview");
+        Wait(0.26,c_timeReal);
+        DialogSetVisible(libNCUI_gv_nU_MissionDialog,btView,false);
+    }
+    if(nsPage==1 || nsPage==2){NSSave();}
+    if(nsPage==1){DialogSetVisible(gearDialog,btView,false);}
+    if(nsPage==2){DialogSetVisible(libNCUI_gv_nU_UpgradesDialog,btView,false);}
+    if(nsPage==3){DialogSetVisible(nsReport,btView,false);}
+    nsPage=page;
+    if(page==0){NSBrief();}
+    if(page==1){NSEquipment();}
+    if(page==2){NSArmy();}
+    if(page==3){NSArchive();}
+    nsBusy=false;
+}
+void GearBack(){
+    if(gearWeapon){gearWeapon=false;gearRow=0;GearDraw(true);}
+    else{NSPage(0);}
+}
+void GearClick(int c){
+    int i=0;
+    int slot=GearSlot(gearRow);
+    if(c==gear[31]){GearBack();return;}
+    if(c==gear[30]){
+        if(!gearWeapon){NSPage(0);return;}
+        if(gearPreview==BTPick(slot)){return;}
+        btPicks[btBase+slot]=gearPreview;
+        NSSave();
+        GearDraw(true);
+        if(tcLoaded){NSText(gear[32],"已安装    /    "+BTName(slot));}
+        return;
+    }
+    if(c==gear[4]){
+        if(!gearResetPending){gearResetPending=true;NSText(gear[4],"确认重置");NSText(gear[32],"再次点击重置当前方案，其他方案不变。");return;}
+        BTReset();GearDraw(true);return;
+    }
+    while(i<3){
+        if(c==gear[1+i]){btBase=i*24;GearDraw(true);return;}
+        if(c==gear[5+i]){btPicks[btBase]=i;GearDraw(true);return;}
+        i+=1;
+    }
+    i=0;
+    while(i<7){
+        if(c==gear[14+i] || (c==gear[28] && i==gearRow)){
+            if(!gearWeapon && i==0){gearWeapon=true;}
+            gearRow=i;
+            GearDraw(true);
+            return;
+        }
+        if(c==gear[21+i] && i<btCount[slot]){
+            gearPreview=i;
+            if(!gearWeapon){btPicks[btBase+slot]=i;}
+            GearDraw(false);
+            return;
+        }
+        i+=1;
+    }
+}
+bool NSClick(bool test,bool run){
+    int c=EventDialogControl();
+    int i=1;
+    int j;
+    int k;
+    if(!run || nsBusy || tgLeaving){return true;}
+    if(nsPage==0){
+        if(c==libNCUI_gv_nU_MissionLaunchButton || c==libNCUI_gv_nU_MissionQuitButton){
+            NSVoice(false);
+            if(c==libNCUI_gv_nU_MissionQuitButton){TGGo(tgMenu,c_gameOverTie);}
+            else{TGGo(tgMission,c_gameOverTie);}
+        }
+        if(c==libNCUI_gv_nU_MissionPortraitPlayButton){NSVoice(true);}
+        if(c==libNCUI_gv_nU_MissionPortraitStopButton){NSVoice(false);}
+        if(c==nsAutoButton){nsAuto=!nsAuto;NSOptions();NSSave();}
+        if(c==nsSubButton){nsSubs=!nsSubs;NSOptions();NSSave();}
+        if(c==libNCUI_gv_nU_MissionManagementEquipmentButton){NSPage(1);}
+        if(c==libNCUI_gv_nU_MissionManagementUpgradesButton){NSPage(2);}
+        if(c==libNCUI_gv_nU_MissionArchivesButton){NSPage(3);}
+        return true;
+    }
+    if(nsPage==1){GearClick(c);return true;}
+    if(nsPage==2){
+        if(c==libNCUI_gv_nU_UpgradesCloseButton){NSPage(0);return true;}
+        k=libNCUI_gv_nU_UpgradesSelectedUnitSlot;
+        while(i<=12){
+            if(c==libNCUI_gv_nU_UpgradesSelectionButtons[i]){NSArmySelect(i);return true;}
+            if(i<=5 && c==libNCUI_gv_nU_UpgradesSubselectionItemButtons[i] && libNCUI_gf_NU_UpgradesTechItemInSlot(k,i)!=null){
+                libNCUI_gv_nU_UpgradesSubselectionSelectedItem[k]=i;
+                NSArmySelect(k);
+                return true;
+            }
+            i+=1;
+        }
+        if(c==libNCUI_gv_nU_UpgradesSubselectionEquipButton){
+            j=libNCUI_gv_nU_UpgradesSubselectionSelectedItem[k];
+            if(libNCUI_gf_NU_UpgradesTechItemInSlot(k,j)!=null){
+                libNCUI_gf_NU_UpgradesAssignItem(k,j,libNCUI_gv_nU_UpgradesSubselectionAssignedItem[k]!=j);
+                NSSave();
+            }
+        }
+    }
+    if(nsPage==3){
+        if(c==libNCUI_gv_nU_ArchivesBackButton || c==libNCUI_gv_nU_ArchivesQuitButton){NSPage(0);}
+        if(c==libNCUI_gv_nU_ArchivesMissionPlayButton && (tgPlayed || tgWon)){TGGo(tgMission,c_gameOverTie);}
+    }
+    return true;
+}
+bool NSBack(bool test,bool run){
+    if(nsPage==1){return true;}
+    if(run && nsPage!=0){NSPage(0);}
+    return true;
+}
+void NSStart(){
+    trigger click;
+    int p;
+    libNCUI_InitLibraries();
+    libNCUI_InitVariables();
+    NSDisableNativeInput();
+    libNCUI_gt_NU_UpgradesTutorial_Init();
+    libNCUI_gt_NU_UpgradesReigelResponse_Init();
+    btView=PlayerGroupSingle(1);
+    TGLoad();
+    tcHubMode=true; BTCatalog(); btBase=48;BTReset();btBase=24;BTReset();btBase=0;BTReset();TCRead();
+    if(tgBank!=null){
+        if(BankKeyExists(tgBank,"Brief","Auto")){nsAuto=BankValueGetAsFlag(tgBank,"Brief","Auto");}
+        if(BankKeyExists(tgBank,"Brief","Subtitles")){nsSubs=BankValueGetAsFlag(tgBank,"Brief","Subtitles");}
+    }
+    UISetMode(btView,c_uiModeFullscreen,0.0);
+    UISetWorldVisible(btView,false);
+    Wait(0.1,c_timeReal);
+    NSDisableNativeInput();
+    UISetFrameVisible(btView,c_syncFrameTypeResourcePanel,false);
+    UISetFrameVisible(btView,c_syncFrameTypeMenuBar,false);
+    NSUnlock();
+    NSMissionCreate();
+    p=libNCUI_gv_nU_MissionPanel;
+    nsMap=DialogControlCreateInPanelFromTemplate(libNCUI_gv_nU_MissionBriefingModuleCenterAnimationContainer,c_triggerControlTypePanel,"ToshOperations/Briefing");
+    NSShow(nsMap,true);
+    nsCaption=DialogControlHookup(nsMap,c_triggerControlTypeLabel,"Caption");
+    NSText(nsCaption,"避开巡逻队和感应地雷，解除设施内的安保封锁。");
+    libNtve_gf_SetDialogItemModel(libNCUI_gv_nU_MissionPortrait,"GhostPortrait",btView);
+    libNtve_gf_SetDialogItemActor(libNCUI_gv_nU_MissionPortrait,"PortraitActor",btView);
+    nsAutoButton=DialogControlCreateInPanelFromTemplate(p,c_triggerControlTypeButton,"NovaMissionStandardTemplates/NovaStoryModeAlternateButtonTemplate");
+    DialogControlSetSize(nsAutoButton,btView,205,52);
+    DialogControlSetPosition(nsAutoButton,btView,c_anchorBottomLeft,55,27);
+    NSShow(nsAutoButton,true);
+    nsSubButton=DialogControlCreateInPanelFromTemplate(p,c_triggerControlTypeButton,"NovaMissionStandardTemplates/NovaStoryModeAlternateButtonTemplate");
+    DialogControlSetSize(nsSubButton,btView,165,52);
+    DialogControlSetPosition(nsSubButton,btView,c_anchorBottomLeft,275,27);
+    NSShow(nsSubButton,true);
+    nsVoiceEnd=TriggerCreate("NSFinished");
+    click=TriggerCreate("NSClick");
+    TriggerAddEventDialogControl(click,1,c_invalidDialogControlId,c_triggerControlEventTypeClick);
+    click=TriggerCreate("NSBack");
+    TriggerAddEventKeyPressed(click,1,c_keyEscape,true,0,0,0);
+    nsBusy=true;
+    NSBrief();
+    nsBusy=false;
+}
+

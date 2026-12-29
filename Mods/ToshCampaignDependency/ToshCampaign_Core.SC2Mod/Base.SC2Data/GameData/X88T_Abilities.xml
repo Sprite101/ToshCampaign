@@ -1,0 +1,642 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Catalog>
+    <CValidatorUnitCompareBehaviorCount id="X88T@HasModeA">
+        <WhichUnit Value="Caster" />
+        <Compare value="GE" />
+        <Value value="1" />
+        <Behavior value="X88T@ModeA" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="X88T@HasModeB">
+        <WhichUnit Value="Caster" />
+        <Compare value="GE" />
+        <Value value="1" />
+        <Behavior value="X88T@ModeB" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="X88T@HasModeC">
+        <WhichUnit Value="Caster" />
+        <Compare value="GE" />
+        <Value value="1" />
+        <Behavior value="X88T@ModeC" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CButton id="X88T@ButtonOverdrive">
+        <Icon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel0.dds" />
+        <AlertIcon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel0.dds" />
+    </CButton>
+    <CButton id="X88T@ButtonBombard">
+        <Icon value="Assets\Textures\btn-ability-terran-bombardmentstrike.dds" />
+        <AlertIcon value="Assets\Textures\btn-ability-terran-bombardmentstrike.dds" />
+    </CButton>
+    <CAbilEffectTarget id="X88T@Overdrive">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units" />
+        <Effect index="0" value="X88T@OverdriveStart" />
+        <TargetFilters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <Range value="8" />
+        <RangeSlop value="1.5" />
+        <Arc value="30" />
+        <UninterruptibleArray index="Cast" value="1" />
+        <Flags index="AllowMovement" value="0" />
+        <UninterruptibleArray index="Channel" value="1" />
+        <CancelableArray index="Channel" value="0" />
+        <Cost>
+            <Cooldown TimeUse="18" />
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="X88T@ButtonOverdrive" />
+    </CAbilEffectTarget>
+    <CAbilEffectTarget id="X88T@Bombardment">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units" />
+        <Effect index="0" value="X88T@BombardmentStart" />
+        <Range value="14" />
+        <CastOutroTime value="0" />
+        <Flags index="AllowMovement" value="0" />
+        <UninterruptibleArray index="Cast" value="1" />
+        <UninterruptibleArray index="Channel" value="1" />
+        <UninterruptibleArray index="Finish" value="1" />
+        <CancelableArray index="Channel" value="0" />
+        <CancelableArray index="Finish" value="0" />
+        <Cost>
+            <Cooldown TimeUse="22" />
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="X88T@ButtonBombard" />
+    </CAbilEffectTarget>
+    <CBehaviorBuff id="X88T@OverdriveCharge">
+        <InfoIcon value="Assets\Textures\btn-upgrade-terran-vehicleweaponslevel0.dds" />
+        <InfoTooltipPriority value="1" />
+        <Alignment value="Positive" />
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units" />
+        <Duration value="2" />
+    </CBehaviorBuff>
+    <CEffectApplyBehavior id="X88T@OverdriveChargeAB">
+        <Behavior value="X88T@OverdriveCharge" />
+        <WhichUnit Value="Caster" />
+    </CEffectApplyBehavior>
+    <CEffectSet id="X88T@OverdriveStart">
+        <ValidatorArray value="X88T@HasModeA" />
+        <EffectArray value="X88T@OverdrivePersistent" />
+    </CEffectSet>
+    <CEffectCreatePersistent id="X88T@OverdrivePersistent">
+        <Flags index="Channeled" value="0" />
+        <WhichLocation Value="TargetUnit" />
+        <InitialEffect value="X88T@StartSpin" />
+        <PeriodCount value="128" />
+        <PeriodicEffectArray value="X88T@Aim" />
+        <PeriodicPeriodArray value="0.0625" />
+        <PeriodicValidator value="X88T@CanFire" />
+        <FinalEffect value="X88T@Release" />
+    </CEffectCreatePersistent>
+    <CEffectSet id="X88T@StartSpin">
+        <EffectArray value="X88T@Engage" />
+        <EffectArray value="X88T@Aim" />
+        <EffectArray value="X88T@OverdriveChargeAB" />
+        <EffectArray value="X88T@SpinTimer" />
+    </CEffectSet>
+    <CValidatorUnitCompareBehaviorCount id="X88T@ChannelActive">
+        <WhichUnit Value="Caster" />
+        <Behavior value="X88T@Channel" />
+        <Compare value="GE" />
+        <Value value="1" />
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorCombine id="X88T@CanFire">
+        <Type value="And" />
+        <CombineArray value="X88T@ChannelActive" />
+        <CombineArray value="X88T@ValidLock" />
+    </CValidatorCombine>
+    <CEffectCreatePersistent id="X88T@SpinTimer">
+        <WhichLocation Value="TargetUnit" />
+        <PeriodCount value="32" />
+        <PeriodicPeriodArray value="0.0625" />
+        <PeriodicValidator value="X88T@ChannelActive" />
+        <ExpireEffect value="X88T@RapidFire" />
+    </CEffectCreatePersistent>
+    <CEffectCreatePersistent id="X88T@RapidFire">
+        <WhichLocation Value="TargetUnit" />
+        <ValidatorArray value="X88T@CanFire" />
+        <InitialEffect value="X88T@ShotRight" />
+        <PeriodCount value="29" />
+        <PeriodicPeriodArray value="0.2" />
+        <PeriodicEffectArray value="X88T@ShotLeft" />
+        <PeriodicEffectArray value="X88T@ShotRight" />
+        <PeriodicValidator value="X88T@ChannelActive" />
+    </CEffectCreatePersistent>
+    <CAttachMethodPattern id="X88T@MissilePortPattern">
+        <Keyword value="Weapon" />
+        <Driver value="X88T@LM" />
+    </CAttachMethodPattern>
+    <CAttachMethodPattern id="X88T@BombPortPattern">
+        <Keyword value="Weapon" />
+        <Driver value="X88T@BombShotLM" />
+    </CAttachMethodPattern>
+    <CAttachMethodPattern id="X88T@BombPortPattern2">
+        <Keyword value="Weapon" />
+        <Driver value="X88T@BombShotLM2" />
+    </CAttachMethodPattern>
+    <CAttachMethodPattern id="X88T@BombPortPattern3">
+        <Keyword value="Weapon" />
+        <Driver value="X88T@BombShotLM3" />
+    </CAttachMethodPattern>
+    <CAttachMethodFilter id="X88T@MissilePortA">
+        <Keys Keyword="Weapon" Index="2" />
+    </CAttachMethodFilter>
+    <CAttachMethodFilter id="X88T@MissilePortB">
+        <Keys Keyword="Weapon" Index="3" />
+    </CAttachMethodFilter>
+    <CActorModel id="X88T@OverdriveTargetingUI" parent="ModelAnimationStyleOneShot">
+        <Model value="LaserDrillTargetingUI" />
+        <On Terms="Effect.X88T@OverdrivePersistent.Start; At Target" Send="Create" />
+        <On Terms="Effect.X88T@OverdrivePersistent.Stop; At Target" Send="Destroy" />
+    </CActorModel>
+    <CEffectDamage id="X88T@BombShotDamage" parent="DU_WEAP">
+        <Kind value="Splash" />
+        <KindSplash value="Splash" />
+        <Amount value="18" />
+        <AttributeBonus index="Armored" value="18" />
+        <Death value="Blast" />
+        <SearchFilters value="Ground;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <AreaArray Radius="1" Fraction="1" />
+    </CEffectDamage>
+    <CEffectDamage id="X88T@BombShotDamage2" parent="DU_WEAP">
+        <Kind value="Splash" />
+        <KindSplash value="Splash" />
+        <Amount value="22" />
+        <AttributeBonus index="Armored" value="18" />
+        <Death value="Blast" />
+        <SearchFilters value="Ground;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <AreaArray Radius="1.2" Fraction="1" />
+    </CEffectDamage>
+    <CEffectDamage id="X88T@BombShotDamage3" parent="DU_WEAP">
+        <Kind value="Splash" />
+        <KindSplash value="Splash" />
+        <Amount value="26" />
+        <AttributeBonus index="Armored" value="26" />
+        <Death value="Blast" />
+        <SearchFilters value="Ground;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <AreaArray Radius="1.45" Fraction="1" />
+    </CEffectDamage>
+    <CEffectLaunchMissile id="X88T@BombShotLM">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="WarbotBMissile" />
+        <ImpactEffect value="X88T@BombShotDamage" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="X88T@BombShotLMB">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="WarbotBMissile" />
+        <ImpactEffect value="X88T@BombShotDamage" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="X88T@BombShotLM2">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="WarbotBMissile" />
+        <ImpactEffect value="X88T@BombShotDamage2" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="X88T@BombShotLM2B">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="WarbotBMissile" />
+        <ImpactEffect value="X88T@BombShotDamage2" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="X88T@BombShotLM3">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="WarbotBMissile" />
+        <ImpactEffect value="X88T@BombShotDamage3" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="X88T@BombShotLM3B">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="WarbotBMissile" />
+        <ImpactEffect value="X88T@BombShotDamage3" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectCreatePersistent id="X88T@WarningVolley">
+        <ValidatorArray value="X88T@HasModeB" />
+        <WhichLocation Value="CasterPoint" />
+        <OffsetVectorStartLocation Value="CasterPoint" />
+        <PeriodCount value="24" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot2" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicEffectArray value="X88T@BombShot3" />
+        <PeriodicOffsetArray value="-2.162,-2.359,0" />
+        <PeriodicOffsetArray value="-1.617,-2.761,0" />
+        <PeriodicOffsetArray value="-1.000,-3.040,0" />
+        <PeriodicOffsetArray value="-0.338,-3.182,0" />
+        <PeriodicOffsetArray value="0.338,-3.182,0" />
+        <PeriodicOffsetArray value="1.000,-3.040,0" />
+        <PeriodicOffsetArray value="1.617,-2.761,0" />
+        <PeriodicOffsetArray value="2.162,-2.359,0" />
+        <PeriodicOffsetArray value="-4.673,-3.921,0" />
+        <PeriodicOffsetArray value="-3.561,-4.953,0" />
+        <PeriodicOffsetArray value="-2.229,-5.678,0" />
+        <PeriodicOffsetArray value="-0.758,-6.053,0" />
+        <PeriodicOffsetArray value="0.758,-6.053,0" />
+        <PeriodicOffsetArray value="2.229,-5.678,0" />
+        <PeriodicOffsetArray value="3.561,-4.953,0" />
+        <PeriodicOffsetArray value="4.673,-3.921,0" />
+        <PeriodicOffsetArray value="-7.591,-4.836,0" />
+        <PeriodicOffsetArray value="-5.913,-6.785,0" />
+        <PeriodicOffsetArray value="-3.753,-8.180,0" />
+        <PeriodicOffsetArray value="-1.286,-8.908,0" />
+        <PeriodicOffsetArray value="1.286,-8.908,0" />
+        <PeriodicOffsetArray value="3.753,-8.180,0" />
+        <PeriodicOffsetArray value="5.913,-6.785,0" />
+        <PeriodicOffsetArray value="7.591,-4.836,0" />
+        <PeriodicPeriodArray value="0.18" />
+    </CEffectCreatePersistent>
+    <CEffectCreatePersistent id="X88T@BombShot">
+        <WhichLocation Value="TargetPoint" />
+        <PeriodCount value="1" />
+        <PeriodicPeriodArray value="1.5" />
+    </CEffectCreatePersistent>
+    <CEffectCreatePersistent id="X88T@BombShot2">
+        <WhichLocation Value="TargetPoint" />
+        <PeriodCount value="1" />
+        <PeriodicPeriodArray value="1.5" />
+    </CEffectCreatePersistent>
+    <CEffectCreatePersistent id="X88T@BombShot3">
+        <WhichLocation Value="TargetPoint" />
+        <PeriodCount value="1" />
+        <PeriodicPeriodArray value="1.5" />
+    </CEffectCreatePersistent>
+    <CBehaviorBuff id="X88T@BombardLock">
+        <InfoFlags index="Hidden" value="1" />
+        <Duration value="6.5" />
+        <Modification>
+            <StateFlags index="Uncommandable" value="1" />
+            <StateFlags index="SuppressAttack" value="1" />
+            <ModifyFlags index="SuppressMoving" value="1" />
+            <AbilLinkDisableArray value="move" />
+            <AbilLinkDisableArray value="attack" />
+            <AbilLinkDisableArray value="stop" />
+            <AbilLinkDisableArray value="X88T@SetModeA" />
+            <AbilLinkDisableArray value="X88T@SetModeB" />
+            <AbilLinkDisableArray value="X88T@SetModeC" />
+            <AbilLinkDisableArray value="X88T@Overdrive" />
+            <AbilLinkDisableArray value="X88T@Sweep" />
+        </Modification>
+    </CBehaviorBuff>
+    <CEffectApplyBehavior id="X88T@BombardBegin">
+        <WhichUnit Value="Caster" />
+        <Behavior value="X88T@BombardLock" />
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="X88T@BombardEnd">
+        <WhichUnit Value="Caster" />
+        <BehaviorLink value="X88T@BombardLock" />
+        <Count value="1" />
+    </CEffectRemoveBehavior>
+    <CEffectSet id="X88T@BombardmentStart">
+        <TargetLocationType value="Point" />
+        <EffectArray value="X88T@BombardBegin" />
+        <ValidatorArray value="X88T@HasModeB" />
+        <EffectArray value="X88T@WarningVolley" />
+        <EffectArray value="X88T@BombardmentVolley" />
+    </CEffectSet>
+    <CEffectCreatePersistent id="X88T@BombardmentVolley">
+        <ValidatorArray value="X88T@HasModeB" />
+        <Flags index="Channeled" value="1" />
+        <WhichLocation Value="CasterPoint" />
+        <OffsetVectorStartLocation Value="CasterPoint" />
+        <FinalEffect value="X88T@BombardEnd" />
+        <InitialDelay value="1.5" />
+        <PeriodCount value="24" />
+        <PeriodicEffectArray value="X88T@BombShotLM" />
+        <PeriodicEffectArray value="X88T@BombShotLMB" />
+        <PeriodicEffectArray value="X88T@BombShotLM" />
+        <PeriodicEffectArray value="X88T@BombShotLMB" />
+        <PeriodicEffectArray value="X88T@BombShotLM" />
+        <PeriodicEffectArray value="X88T@BombShotLMB" />
+        <PeriodicEffectArray value="X88T@BombShotLM" />
+        <PeriodicEffectArray value="X88T@BombShotLMB" />
+        <PeriodicEffectArray value="X88T@BombShotLM2" />
+        <PeriodicEffectArray value="X88T@BombShotLM2B" />
+        <PeriodicEffectArray value="X88T@BombShotLM2" />
+        <PeriodicEffectArray value="X88T@BombShotLM2B" />
+        <PeriodicEffectArray value="X88T@BombShotLM2" />
+        <PeriodicEffectArray value="X88T@BombShotLM2B" />
+        <PeriodicEffectArray value="X88T@BombShotLM2" />
+        <PeriodicEffectArray value="X88T@BombShotLM2B" />
+        <PeriodicEffectArray value="X88T@BombShotLM3" />
+        <PeriodicEffectArray value="X88T@BombShotLM3B" />
+        <PeriodicEffectArray value="X88T@BombShotLM3" />
+        <PeriodicEffectArray value="X88T@BombShotLM3B" />
+        <PeriodicEffectArray value="X88T@BombShotLM3" />
+        <PeriodicEffectArray value="X88T@BombShotLM3B" />
+        <PeriodicEffectArray value="X88T@BombShotLM3" />
+        <PeriodicEffectArray value="X88T@BombShotLM3B" />
+        <PeriodicOffsetArray value="-2.162,-2.359,0" />
+        <PeriodicOffsetArray value="-1.617,-2.761,0" />
+        <PeriodicOffsetArray value="-1.000,-3.040,0" />
+        <PeriodicOffsetArray value="-0.338,-3.182,0" />
+        <PeriodicOffsetArray value="0.338,-3.182,0" />
+        <PeriodicOffsetArray value="1.000,-3.040,0" />
+        <PeriodicOffsetArray value="1.617,-2.761,0" />
+        <PeriodicOffsetArray value="2.162,-2.359,0" />
+        <PeriodicOffsetArray value="-4.673,-3.921,0" />
+        <PeriodicOffsetArray value="-3.561,-4.953,0" />
+        <PeriodicOffsetArray value="-2.229,-5.678,0" />
+        <PeriodicOffsetArray value="-0.758,-6.053,0" />
+        <PeriodicOffsetArray value="0.758,-6.053,0" />
+        <PeriodicOffsetArray value="2.229,-5.678,0" />
+        <PeriodicOffsetArray value="3.561,-4.953,0" />
+        <PeriodicOffsetArray value="4.673,-3.921,0" />
+        <PeriodicOffsetArray value="-7.591,-4.836,0" />
+        <PeriodicOffsetArray value="-5.913,-6.785,0" />
+        <PeriodicOffsetArray value="-3.753,-8.180,0" />
+        <PeriodicOffsetArray value="-1.286,-8.908,0" />
+        <PeriodicOffsetArray value="1.286,-8.908,0" />
+        <PeriodicOffsetArray value="3.753,-8.180,0" />
+        <PeriodicOffsetArray value="5.913,-6.785,0" />
+        <PeriodicOffsetArray value="7.591,-4.836,0" />
+        <PeriodicPeriodArray value="0.18" />
+    </CEffectCreatePersistent>
+    <CActorMissile id="X88T@BombardmentMissile" parent="WarbotBMissile">
+        <On Terms="ActorCreation" Send="SetScale 1.65,1.65,1.65" />
+    </CActorMissile>
+    <CActorAction id="X88T@BombardmentAttack" parent="GenericAttack" effectLaunch="X88T@BombShotLM" effectImpact="X88T@BombShotDamage">
+        <Missile value="WarbotBMissile" />
+        <LaunchAttachQuery Methods="X88T@MissilePortA" />
+        <LaunchAssets Sound="Warbot_MissileAttackLaunch" />
+        <ImpactMap index="None" Model="WarbotBImpact" Sound="Warbot_MissileAttackImpact" />
+    </CActorAction>
+    <CActorAction id="X88T@BombardmentAttackB" parent="GenericAttack" effectLaunch="X88T@BombShotLMB" effectImpact="X88T@BombShotDamage">
+        <Missile value="WarbotBMissile" />
+        <LaunchAttachQuery Methods="X88T@MissilePortB" />
+        <LaunchAssets Sound="Warbot_MissileAttackLaunch" />
+        <ImpactMap index="None" Model="WarbotBImpact" Sound="Warbot_MissileAttackImpact" />
+    </CActorAction>
+    <CActorAction id="X88T@BombardmentAttack2" parent="GenericAttack" effectLaunch="X88T@BombShotLM2" effectImpact="X88T@BombShotDamage2">
+        <Missile value="WarbotBMissile" />
+        <LaunchAttachQuery Methods="X88T@MissilePortA" />
+        <LaunchAssets Sound="Warbot_MissileAttackLaunch" />
+        <ImpactMap index="None" Model="WarbotBImpact" Sound="Warbot_MissileAttackImpact" />
+    </CActorAction>
+    <CActorAction id="X88T@BombardmentAttack2B" parent="GenericAttack" effectLaunch="X88T@BombShotLM2B" effectImpact="X88T@BombShotDamage2">
+        <Missile value="WarbotBMissile" />
+        <LaunchAttachQuery Methods="X88T@MissilePortB" />
+        <LaunchAssets Sound="Warbot_MissileAttackLaunch" />
+        <ImpactMap index="None" Model="WarbotBImpact" Sound="Warbot_MissileAttackImpact" />
+    </CActorAction>
+    <CActorAction id="X88T@BombardmentAttack3" parent="GenericAttack" effectLaunch="X88T@BombShotLM3" effectImpact="X88T@BombShotDamage3">
+        <Missile value="WarbotBMissile" />
+        <LaunchAttachQuery Methods="X88T@MissilePortA" />
+        <LaunchAssets Sound="Warbot_MissileAttackLaunch" />
+        <ImpactMap index="None" Model="WarbotBImpact" Sound="Warbot_MissileAttackImpact" />
+    </CActorAction>
+    <CActorAction id="X88T@BombardmentAttack3B" parent="GenericAttack" effectLaunch="X88T@BombShotLM3B" effectImpact="X88T@BombShotDamage3">
+        <Missile value="WarbotBMissile" />
+        <LaunchAttachQuery Methods="X88T@MissilePortB" />
+        <LaunchAssets Sound="Warbot_MissileAttackLaunch" />
+        <ImpactMap index="None" Model="WarbotBImpact" Sound="Warbot_MissileAttackImpact" />
+    </CActorAction>
+    <CActorModel id="X88T@BombardmentWarning" parent="ModelAnimationStyleOneShot">
+        <Model value="NovaEradicatorMissileAttackTargetingUI" />
+        <HostSiteOps Ops="SOpTargetPoint" />
+        <On Terms="ActorCreation" Send="SetTintColor 255,50,50" />
+                <On Terms="Effect.X88T@BombShot.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShot2.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShot3.Start" Send="Create" />
+    </CActorModel>
+    <CActorSound id="X88T@BombardmentWarningSound" parent="SoundOneShot">
+        <Sound value="ArchAngel_Target" />
+                <On Terms="Effect.X88T@BombShot.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShot2.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShot3.Start" Send="Create" />
+    </CActorSound>
+    <CActorModel id="X88T@BombardmentImpact" parent="ModelAnimationStyleOneShot">
+        <Model value="BarrageModel" />
+        <HostSiteOps Ops="SOpTargetPoint" />
+                <On Terms="Effect.X88T@BombShotDamage.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShotDamage2.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShotDamage3.Start" Send="Create" />
+    </CActorModel>
+    <CActorSound id="X88T@BombardmentImpactSound" parent="SoundOneShot">
+        <Sound value="BarrageSound" />
+                <On Terms="Effect.X88T@BombShotDamage.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShotDamage2.Start" Send="Create" />
+        <On Terms="Effect.X88T@BombShotDamage3.Start" Send="Create" />
+    </CActorSound>
+    <CActorSplat id="X88T@BombardmentCursor" parent="TerranCursorSplat" abil="X88T@Bombardment" />
+    <CButton id="X88T@ButtonSweep">
+        <Icon value="Assets\Textures\btn-unit-terran-hellion.dds" />
+        <AlertIcon value="Assets\Textures\btn-unit-terran-hellion.dds" />
+    </CButton>
+    <CAbilEffectTarget id="X88T@Sweep">
+        <Range value="8" />
+        <Effect index="0" value="X88T@SweepStart" />
+        <Flags index="AllowMovement" value="0" />
+        <UninterruptibleArray index="Channel" value="1" />
+        <CancelableArray index="Channel" value="0" />
+        <Cost>
+            <Cooldown TimeUse="20" />
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="X88T@ButtonSweep" />
+    </CAbilEffectTarget>
+    <CEffectDamage id="X88T@SweepDamage" parent="DU_WEAP">
+        <Kind value="Splash" />
+        <Amount value="9" />
+        <Death value="Fire" />
+    </CEffectDamage>
+
+
+    <CEffectEnumArea id="X88T@SweepArea" parent="EA_WEAP">
+        <ImpactLocation Value="TargetPoint" />
+        <SearchFilters value="Ground;Self,Missile,Stasis,Dead,Hidden,Invulnerable" />
+        <AreaArray RectangleWidth="2" RectangleHeight="7" Effect="X88T@SweepDamage" />
+        <SearchFlags index="OffsetByUnitRadius" value="1" />
+        <SearchFlags index="SameCliff" value="1" />
+    </CEffectEnumArea>
+    <CActorAction id="X88T@SweepHitFX" parent="GenericAttack" effectAttack="X88T@SweepDamage">
+        <ImpactMap index="None" Model="FlameTurretImpactModel2" Sound="Firebat_AttackImpact" ModelReaction="FirebatAttackImpactReaction" />
+        <ImpactMap index="Shield" Sound="FirebatAttackImpactShield" ModelReaction="FirebatAttackImpactReactionShield" />
+    </CActorAction>
+    <CActorModel id="X88T@SweepPort4" parent="ModelAnimationStyleOneShot">
+        <On Terms="Effect.X88T@SweepPulse.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="Create SoundEmitter FlameBeastFireballAttackBurnSound" />
+        <On Terms="ActorCreation" Send="SetTintColor 55,150,255" />
+        <Model value="MercFirebatAttackLaunch" />
+        <HostSiteOps Ops="SOpAttachWeapon04" />
+        <Host Subject="_Unit" />
+        <Scale value="3" />
+    </CActorModel>
+    <CActorModel id="X88T@ChargePort4" parent="ModelAddition">
+        <Model value="TitanMechGunShotChargeModelBase" />
+        <Scale value="0.5" />
+        <HostSiteOps Ops="SOpAttachWeapon04" />
+        <On Terms="Effect.X88T@Sweep.Start; At Caster" Send="Create" />
+        <On Terms="Effect.X88T@SweepPulse.Start; At Caster" Send="Destroy" />
+        <On Terms="Effect.X88T@Sweep.Stop; At Caster" Send="Destroy" />
+    </CActorModel>
+    <CActorModel id="X88T@SweepPort5" parent="ModelAnimationStyleOneShot">
+        <On Terms="Effect.X88T@SweepPulse.Start; At Caster" Send="Create" />
+        <On Terms="ActorCreation" Send="SetTintColor 55,150,255" />
+        <Model value="MercFirebatAttackLaunch" />
+        <HostSiteOps Ops="SOpAttachWeapon05" />
+        <Host Subject="_Unit" />
+        <Scale value="3" />
+    </CActorModel>
+    <CActorModel id="X88T@ChargePort5" parent="ModelAddition">
+        <Model value="TitanMechGunShotChargeModelBase" />
+        <Scale value="0.5" />
+        <HostSiteOps Ops="SOpAttachWeapon05" />
+        <On Terms="Effect.X88T@Sweep.Start; At Caster" Send="Create" />
+        <On Terms="Effect.X88T@SweepPulse.Start; At Caster" Send="Destroy" />
+        <On Terms="Effect.X88T@Sweep.Stop; At Caster" Send="Destroy" />
+    </CActorModel>
+    <CEffectModifyUnit id="X88T@Aim">
+        <ImpactUnit Value="Caster" />
+        <ModifyTurret Turret="Warbot">
+            <Target Value="TargetUnitOrPoint" />
+            <Flags index="Tracking" value="1" />
+        </ModifyTurret>
+    </CEffectModifyUnit>
+    <CEffectModifyUnit id="X88T@Reset">
+        <ImpactUnit Value="Caster" />
+        <ModifyTurret Action="ClearTarget" Turret="Warbot">
+            <Flags index="Tracking" value="1" />
+        </ModifyTurret>
+    </CEffectModifyUnit>
+    <CEffectCreatePersistent id="X88T@FirstAim">
+        <WhichLocation Value="CasterPoint" />
+        <OffsetVectorStartLocation Value="CasterPoint" />
+        <PeriodCount value="1" />
+        <PeriodicEffectArray value="X88T@Aim" />
+        <PeriodicOffsetArray value="-2.97258,-2.67652,0" />
+    </CEffectCreatePersistent>
+    <CEffectCreatePersistent id="X88T@SweepPulse">
+        <WhichLocation Value="TargetPoint" />
+        <InitialDelay value="0.0625" />
+        <PeriodCount value="1" />
+        <PeriodicEffectArray value="X88T@SweepArea" />
+    </CEffectCreatePersistent>
+    <CEffectSet id="X88T@SweepStep"><TargetLocationType value="Point" />
+        <EffectArray value="X88T@Aim" />
+        <EffectArray value="X88T@SweepPulse" />
+    </CEffectSet>
+    <CEffectCreatePersistent id="X88T@Sweep">
+        <ValidatorArray value="X88T@HasModeC" />
+        <Flags index="Channeled" value="1" />
+        <WhichLocation Value="CasterPoint" />
+        <OffsetVectorStartLocation Value="CasterPoint" />
+        <InitialDelay value="1.9" />
+        <PeriodCount value="13" />
+        <PeriodicEffectArray value="X88T@SweepStep" />
+        <PeriodicPeriodArray value="0.5" />
+        <FinalEffect value="X88T@Reset" />
+        <PeriodicOffsetArray value="-2.97258,-2.67652,0" />
+        <PeriodicOffsetArray value="-2.35114,-3.23607,0" />
+        <PeriodicOffsetArray value="-1.62695,-3.65418,0" />
+        <PeriodicOffsetArray value="-0.83165,-3.91259,0" />
+        <PeriodicOffsetArray value="0.00000,-4.00000,0" />
+        <PeriodicOffsetArray value="0.83165,-3.91259,0" />
+        <PeriodicOffsetArray value="1.62695,-3.65418,0" />
+        <PeriodicOffsetArray value="2.35114,-3.23607,0" />
+        <PeriodicOffsetArray value="2.97258,-2.67652,0" />
+        <PeriodicOffsetArray value="1.62695,-3.65418,0" />
+        <PeriodicOffsetArray value="0.00000,-4.00000,0" />
+        <PeriodicOffsetArray value="-1.62695,-3.65418,0" />
+        <PeriodicOffsetArray value="-2.97258,-2.67652,0" />
+    </CEffectCreatePersistent>
+
+    <CEffectSet id="X88T@SweepStart"><TargetLocationType value="Point" />
+        <ValidatorArray value="X88T@HasModeC" />
+        <EffectArray value="X88T@FirstAim" />
+        <EffectArray value="X88T@Sweep" />
+    </CEffectSet>
+
+    <CActorSiteOpLocalOffset id="X88T@CentralSight">
+        <LocalOffset value="0,0,0.48" />
+    </CActorSiteOpLocalOffset>
+    <CActorBeamSimple id="X88T@TrackingBeam" parent="BeamSimpleAnimationStyleContinuous">
+        <Model value="ChannelSnipeTrackingBeam" />
+        <HostLaunch Subject="_Unit" Actor="Find" />
+        <HostLaunchSiteOps Ops="SOpAttachCenter X88T@CentralSight" />
+        <On Terms="ActorCreation" Send="SetTintColor {255,0,0 12.000000}" />
+        <On Terms="ActorCreation" Send="SetScale 1.65" />
+        <HostImpactSiteOps Ops="SOpTargetUnit SOpAttachHarness" />
+        <On Terms="Effect.X88T@OverdrivePersistent.Stop; At Caster" Send="Destroy" />
+        <On Terms="Behavior.X88T@Channel.Off; At Caster" Send="Destroy" />
+        <On Terms="ActorOrphan" Send="Destroy" />
+    </CActorBeamSimple>
+    <CValidatorUnitFilters id="X88T@VisibleEnemy">
+        <WhichUnit Value="Target" />
+        <Filters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
+    </CValidatorUnitFilters>
+    <CValidatorLocationCompareRange id="X88T@InRange">
+        <WhichLocation Value="CasterUnit" />
+        <Value Value="TargetUnit" />
+        <Compare value="LE" />
+        <Range value="9.5" />
+    </CValidatorLocationCompareRange>
+    <CValidatorUnitFilters id="X88T@CasterReady">
+        <WhichUnit Value="Caster" />
+        <Filters value="-;Stasis,Dead,Hidden,Stunned" />
+    </CValidatorUnitFilters>
+    <CValidatorCombine id="X88T@ValidLock">
+        <Type value="And" />
+        <CombineArray value="X88T@VisibleEnemy" />
+        <CombineArray value="X88T@InRange" />
+        <CombineArray value="X88T@HasModeA" />
+        <CombineArray value="X88T@CasterReady" />
+    </CValidatorCombine>
+    <CEffectSet id="X88T@ShotLeft">
+        <ValidatorArray value="X88T@CanFire" />
+        <EffectArray value="WarbotALeft" />
+    </CEffectSet>
+    <CEffectSet id="X88T@ShotRight">
+        <ValidatorArray value="X88T@CanFire" />
+        <EffectArray value="WarbotARight" />
+    </CEffectSet>
+    <CBehaviorBuff id="X88T@Channel">
+        <InfoFlags index="Hidden" value="1" />
+        <Duration value="9" />
+        <Modification>
+            <StateFlags index="Uncommandable" value="1" />
+            <StateFlags index="SuppressAttack" value="1" />
+            <ModifyFlags index="SuppressMoving" value="1" />
+            <AbilClassDisableArray index="CAbilAttack" value="1" />
+            <AbilLinkDisableArray value="X88T@Bombardment" />
+            <AbilLinkDisableArray value="X88T@Sweep" />
+            <AbilLinkDisableArray value="X88T@SetModeA" />
+            <AbilLinkDisableArray value="X88T@SetModeB" />
+            <AbilLinkDisableArray value="X88T@SetModeC" />
+        </Modification>
+    </CBehaviorBuff>
+    <CEffectApplyBehavior id="X88T@Engage">
+        <WhichUnit Value="Caster" />
+        <Behavior value="X88T@Channel" />
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="X88T@Unlock">
+        <WhichUnit Value="Caster" />
+        <BehaviorLink value="X88T@Channel" />
+        <Count value="1" />
+    </CEffectRemoveBehavior>
+    <CEffectRemoveBehavior id="X88T@ClearSpin">
+        <WhichUnit Value="Caster" />
+        <BehaviorLink value="X88T@OverdriveCharge" />
+        <Count value="1" />
+    </CEffectRemoveBehavior>
+    <CEffectSet id="X88T@Release">
+        <EffectArray value="X88T@Reset" />
+        <EffectArray value="X88T@Unlock" />
+        <EffectArray value="X88T@ClearSpin" />
+    </CEffectSet>
+</Catalog>

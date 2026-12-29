@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutsceneState cutsceneVersion="1.300000">
+    <CCutsceneNodeDirector guid="12521365678811199252" name="Director" interactive="1" waitForResources="1">
+        <CCutsceneNodeActiveCamera guid="10517806552403883796" name="Active Camera">
+            <CCutsceneElementActiveCamera guid="5461663199259961810" cameraIndex="0" objectGuid="10057714585360162867"/>
+        </CCutsceneNodeActiveCamera>
+        <CCutsceneNodeBookmark guid="9943120476292200212" name="Bookmarks">
+            <CCutsceneElementBookmark guid="8696323399050278676" bookmarkName="StandStart"/>
+            <CCutsceneElementBookmark guid="5041757669871793940" start="64469" bookmarkName="StandEnd" jumpToBookmarkWhenHit="StandStart"/>
+        </CCutsceneNodeBookmark>
+        <CCutsceneNodeActiveLight guid="13322522863590127380" name="Active Light">
+            <CCutsceneElementActiveLight guid="4794749440639317780" lightGUID="0" lightID="PlanetViewAvernus" lightIndex="0" blendTime="0"/>
+        </CCutsceneNodeActiveLight>
+    </CCutsceneNodeDirector>
+    <CCutsceneNodeActor guid="10057714585360162867" name="Planet View Avernus" position="-0.000008,0.009415,0.000002" modelLink="PlanetViewAvernus" shadowBox="0" teamColorDiffuse="0.705882,0.078431,0.117647,1.000000" teamColorEmissive="0.545098,0.145098,0.145098,1.000000">
+        <CCutsceneElementObject guid="8885758584561360947" duration="64688" lockedToEnd="1"/>
+        <CCutsceneNodeAnimLayer guid="10372770682521135933" name="Слой анимации">
+            <CCutsceneElementAnim guid="5679629698792041277" duration="64688" lockedToEnd="1" anim="Stand" priority="3" originalDuration="96667" looping="1"/>
+        </CCutsceneNodeAnimLayer>
+    </CCutsceneNodeActor>
+</CutsceneState>

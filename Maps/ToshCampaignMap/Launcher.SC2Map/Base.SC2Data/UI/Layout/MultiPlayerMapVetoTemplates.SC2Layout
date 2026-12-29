@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Frame" name="VetoStatusFrame">
+        <Height val="50"/>
+
+        <Frame type="Image" name="BG">
+            <Anchor relative="$parent"/>
+            <Texture val="Assets/Textures/WoLGlues/MapVeto/VetoStatusBG.dds"/>
+            <TextureType val="NineSlice"/>
+            <Alpha val="100"/>
+        </Frame>
+
+        <Frame type="Label" name="VotedDown">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+            <Style val="Tournament_MapVetoesRemaining"/>  
+            <Text val="Voted Down: 0"/>
+        </Frame>
+
+        <Frame type="Label" name="VotesAvailable">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/VotedDown" pos="Max" offset="60"/>
+            <Style val="Tournament_MapVetoesRemaining"/>  
+            <Text val="Votes Available: 2"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Image" name="CheckBoxNormalImage">
+        <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+        <Texture val="Assets\Textures\ui_battlenet_glue_checkbox_normalpressed.dds"/>
+        <StateCount val="2"/>
+        <DesaturateOnDisable val="false"/>
+        <DisabledAlpha val="64"/>
+    </Frame>
+
+    <Frame type="Image" name="CheckBoxHoverImage">
+        <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+        <Texture val="Assets\Textures\ui_battlenet_glue_checkbox_normaloverpressedover.dds"/>
+        <StateCount val="2"/>
+        <DesaturateOnDisable val="false"/>
+        <DisabledAlpha val="64"/>
+    </Frame>
+
+    <Frame type="Button" name="CheckBoxButtonTemplate">
+        <NormalImage val="$root/MultiPlayerMapVetoTemplates/CheckBoxNormalImage"/>
+        <HoverImage val="$root/MultiPlayerMapVetoTemplates/CheckBoxHoverImage"/>
+        <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+        <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+        <Width val="34"/>
+        <Height val="34"/>
+        <DisplayType val="ImageLayer"/>
+        <Enabled val="{$parent/@Enabled}"/>
+    </Frame>
+
+    <Frame type="Button" name="VetoItemTemplate">
+        <Anchor side="Left" relative="$this/NormalImage" pos="Min" offset="0"/>
+        <Anchor side="Right" relative="$this/NormalImage" pos="Max" offset="0"/>
+        <Height val="52"/>
+
+        <Animation name="HoverSound">
+            <Event event="OnMouseEnter" action="Reset, Play"/>
+            <Event event="OnMouseExit" action="Reset, Stop"/>
+            <Controller type="Sound" end="Stop">
+                <Key type="Sound" time="0" sound="@UI_HoverTick"/>
+            </Controller>
+        </Animation>
+
+        <Animation name="SecondaryClickSound">
+            <Event event="OnClick" action="Reset, Play"/>
+            <Controller type="Sound" end="Stop">
+                <Key type="Sound" time="0" sound="@UI_SecondaryClick"/>
+            </Controller>
+        </Animation>
+
+        <StateGroup name="SelectedToggle">
+            <DefaultState val="Unselected"/>
+            
+            <State name="Selected">
+                <When type="AnimationState" SelectedToggle="Selected"/>
+                <Action type="SetProperty" frame="$this/NormalImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="False"/>
+                <Action type="SetProperty" frame="$this/SelectedImage" Visible="True"/>
+            </State>
+        
+            <State name="Unselected">
+                <When type="AnimationState" SelectedToggle="Unselected"/>
+                <Action type="SetProperty" frame="$this/NormalImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/HoverImage" Visible="True"/>
+                <Action type="SetProperty" frame="$this/SelectedImage" Visible="False"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Image" name="NormalImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ListItem_Normal"/>
+            <Alpha val="100"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="HoverImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ListItem_Hover"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Image" name="SelectedImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ListItem_Selected"/>
+            <TextureType val="NineSlice"/>
+            <Visible val="false"/>
+        </Frame>
+
+        <Frame type="CheckBox" name="VetoCheckBox" template="StandardTemplates/StandardCheckBoxTemplate">
+            <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+
+            <Frame type="Button" name="Button" template="MultiPlayerMapVetoTemplates/CheckBoxButtonTemplate"/>
+
+            <Frame type="Image" name="CheckMarkImage">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+                <Texture val="@UI/SC2_UI_Tournament_MapVeto_RedX"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Label" name="MapPlayerNumLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent/Header/PlayerNumImage" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent/Header/PlayerNumImage" pos="Max" offset="0"/>
+            <Text val="MapPlayerNumLabel"/>
+            <Style val="MapVetoPlayerNum"/>
+            <Width val="20"/>
+        </Frame>
+
+        <Frame type="Label" name="MapNameLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent/Header/MapName" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent/Header/MapName" pos="Max" offset="0"/>
+            <Text val="MapNameLabel"/>
+            <Style val="Tournament_MapVetoMapName"/>
+            <Width val="200"/>
+        </Frame>
+
+        <Frame type="Label" name="MapWinrateLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/$parent/Header/Winrate" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/$parent/Header/Winrate" pos="Max" offset="0"/>
+            <Text val="MapWinrate"/>
+            <Style val="MapVetoPlayerNum"/>
+            <Width val="150"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="TabControl" name="TileList">
+        <Anchor side="Top" relative="$parent" pos="Max" offset="3"/>
+        <Anchor side="Left" relative="$parent" pos="Min" offset="5"/>
+        <Anchor side="Bottom" relative="$parent" pos="Max" offset="-5"/>
+        <Anchor side="Right" relative="$parent" pos="Max" offset="-5"/>
+
+        <TabListItem val="Item0"/>
+        <TabListItem val="Item1"/>
+        <TabListItem val="Item2"/>
+        <TabListItem val="Item3"/>
+        <TabListItem val="Item4"/>
+        <TabListItem val="Item5"/>
+        <TabListItem val="Item6"/>
+
+        <Frame type="Frame" name="Header">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Height val="28"/>
+
+            <Frame type="Image" name="MapTileListHeaderBg">
+                <Anchor relative="$parent"/>
+                <Texture val="@UI/Glues_Battlenet_PageAssets_ContainerHeader"/>
+                <TextureType val="NineSlice"/>
+            </Frame>
+
+            <Frame type="Image" name="PlayerNumImage">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="60"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets\Textures\ui_glues_icons_numplayers.dds"/>
+                <Width val="20"/>
+                <Height val="24"/>
+            </Frame>
+
+            <Frame type="Label" name="MapName">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/PlayerNumImage" pos="Max" offset="30"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Width val="200"/>
+                <Text val="@UI/MapVeto/Map"/>
+                <Style val="MapVetoListItem"/>
+            </Frame>
+
+            <Frame type="Label" name="Winrate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent/MapName" pos="Max" offset="50"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Width val="150"/>
+                <Text val="@UI/MapVeto/MapWinRate"/>
+                <Style val="MapVetoListItem"/>
+            </Frame>
+        </Frame>
+
+        <Frame type="Button" name="Item0" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Header" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/Header" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item1" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Item0" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent/Item0" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item2" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Item1" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent/Item1" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item3" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Item2" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent/Item2" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item4" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Item3" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent/Item3" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item5" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Item4" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent/Item4" pos="Min" offset="0"/>
+        </Frame>
+
+        <Frame type="Button" name="Item6" template="MultiPlayerMapVetoTemplates/VetoItemTemplate">
+            <Anchor side="Top" relative="$parent/Item5" pos="Max" offset="-5"/>
+            <Anchor side="Left" relative="$parent/Item5" pos="Min" offset="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MapVetoContainerTemplate">
+        <Frame type="Image" name="BorderImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="10"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="-10"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="8"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-8"/>
+            <Texture val="Assets/Textures/WoLGlues/MapVetoFrame/ui_camapaignmenu_dialogbox_base.dds" layer="0"/>
+            <TextureType val="HorizontalBorder"/>
+        </Frame>
+
+        <Frame type="Image" name="HeaderLeftImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>            
+            <Texture val="Assets/Textures/WoLGlues/MapVetoFrame/ui_battlenet_glue_frame_dialogbox_header1.dds"/>            
+        </Frame>
+       
+        <Frame type="Image" name="HeaderLeftCenterImage">
+            <Anchor side="Top" relative="$parent/HeaderLeftImage" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/HeaderLeftImage" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MapVetoFrame/ui_battlenet_glue_frame_dialogbox_header2.dds"/>
+            <Width val="450"/>
+        </Frame>
+
+        <Frame type="Image" name="HeaderCenterImage">
+            <Anchor side="Top" relative="$parent/HeaderLeftImage" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/HeaderLeftCenterImage" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MapVetoFrame/ui_battlenet_glue_frame_dialogbox_header3.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HeaderRightCenterImage">
+            <Anchor side="Top" relative="$parent/HeaderLeftImage" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/HeaderCenterImage" pos="Max" offset="0"/>
+            <Texture val="Assets/Textures/WoLGlues/MapVetoFrame/ui_battlenet_glue_frame_dialogbox_header4.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="HeaderRightImage">
+            <Anchor side="Top" relative="$parent/HeaderLeftImage" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/HeaderRightCenterImage" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="-5"/>            
+            <Texture val="Assets/Textures/WoLGlues/MapVetoFrame/ui_battlenet_glue_frame_dialogbox_header5.dds"/>
+        </Frame>
+
+        <Frame type="Label" name="TitleLabel">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="30"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="60"/>
+            <Style val="GlueTitle"/>  
+            <Text val="@UI/MapVeto/Head"/>
+        </Frame>
+        
+        <Frame type="Image" name="TopLeftCornerImage">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Texture val="Old_UI/ui_camapaignmenu_dialogbox_corner.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="BottomRightCornerImage">
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <TextureCoords top="1.0" left="1.0" bottom="0.0" right="0.0"/>
+            <Texture val="Old_UI/ui_camapaignmenu_dialogbox_corner.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MapInfoFrameTemplate">
+        <Width val="338"/>
+
+        <Frame type="Image" name="MapInfoBackground">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ContainerBorder"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Frame" name="MapImage">
+            <Anchor side="Top" relative="$parent/MapInfoBackground" pos="Min" offset="11"/>
+            <Anchor side="Left" relative="$parent/MapInfoBackground" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/MapInfoBackground" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$this/Image" pos="Max" offset="0"/>
+            <Width val="316"/>
+
+            <Frame type="Image" name="Image">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <ScaleHeightToTexture val="true"/>
+                <TextureType val="Normal"/>
+                <AutoSizeClamps maxHeight="256"/>
+                <Texture val="EditorData\Images\UI_Arcade_IconMicro.tga"/>
+                <Alpha val="0"/>
+            </Frame>
+            </Frame>
+
+
+        <Frame type="Image" name="MapImageFrame">
+            <Anchor side="Top" relative="$parent/MapImage" pos="Min" offset="-1"/>
+            <Anchor side="Left" relative="$parent/MapImage" pos="Min" offset="-1"/>
+            <Anchor side="Right" relative="$parent/MapImage" pos="Max" offset="1"/>
+            <Anchor side="Bottom" relative="$parent/MapImage" pos="Max" offset="1"/>
+            <Texture val="@UI/SC2_UI_Battlenet_Glue_Arcade_ImageBorder"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="Label" name="MapNameLabel">
+            <Anchor side="Top" relative="$parent/MapImageFrame" pos="Max" offset="20"/>
+            <Anchor side="Left" relative="$parent/MapInfoBackground" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent/MapInfoBackground" pos="Max" offset="-15"/>
+            <Style val="Tournament_MapVetoDetails"/>
+            <Text val="MapNameLabel"/>
+            <AcceptsMouseTooltip val="true"/>
+            <Options val="Ellipsis | TooltipIfTruncated"/>
+        </Frame>
+
+        <Frame type="Label" name="MapAuthorLabel">
+            <Anchor side="Top" relative="$parent/MapNameLabel" pos="Max" offset="3"/>
+            <Anchor side="Left" relative="$parent/MapInfoBackground" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent/MapInfoBackground" pos="Max" offset="-15"/>
+            <Style val="Tournament_MapVetoDetails"/>
+            <Text val="MapAuthorLabel"/>
+            <AcceptsMouseTooltip val="true"/>
+            <Options val="Ellipsis | TooltipIfTruncated"/>
+        </Frame>
+
+        <Frame type="Label" name="MapSizeLabel">
+            <Anchor side="Top" relative="$parent/MapAuthorLabel" pos="Max" offset="3"/>
+            <Anchor side="Left" relative="$parent/MapInfoBackground" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent/MapInfoBackground" pos="Max" offset="-15"/>
+            <Style val="Tournament_MapVetoDetails"/>
+            <Text val="MapSizeLabel"/>
+            <AcceptsMouseTooltip val="true"/>
+            <Options val="Ellipsis | TooltipIfTruncated"/>
+        </Frame>
+
+        <Frame type="Label" name="MapDescriptionLabel">
+            <Anchor side="Top" relative="$parent/MapSizeLabel" pos="Max" offset="3"/>
+            <Anchor side="Left" relative="$parent/MapInfoBackground" pos="Min" offset="15"/>
+            <Anchor side="Right" relative="$parent/MapInfoBackground" pos="Max" offset="-15"/>
+            <Style val="Tournament_MapVetoDetails"/>
+            <Text val="MapDescriptionLabel"/>
+            <AcceptsMouseTooltip val="true"/>
+            <Options val="Ellipsis | TooltipIfTruncated"/>
+        </Frame>
+
+        <Frame type="Image" name="ImageVertical">
+            <Anchor side="Top" relative="$parent/MapImage" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/MapImage" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/MapImage" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/MapImage" pos="Max" offset="0"/>
+            <ScaleWidthToTexture val="true"/>
+            <TextureType val="Normal"/>
+            <Texture val="{$parent/MapImage/Image/@Texture}"/>
+        </Frame>
+
+        <Frame type="Image" name="MapImageVerticalFrame">
+            <Anchor side="Top" relative="$parent/ImageVertical" pos="Min" offset="-1"/>
+            <Anchor side="Left" relative="$parent/ImageVertical" pos="Min" offset="-1"/>
+            <Anchor side="Right" relative="$parent/ImageVertical" pos="Max" offset="1"/>
+            <Anchor side="Bottom" relative="$parent/ImageVertical" pos="Max" offset="1"/>
+            <Texture val="@UI/SC2_UI_Battlenet_Glue_Arcade_ImageBorder"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="RangeFrame" name="RangeFrame">
+            <Anchor side="Top" relative="$parent/MapImage" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/MapImage" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/ImageVertical" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent/MapImage" pos="Min" offset="0"/>
+            <LowerWidth val="0"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="MapVetoFrame">
+        <Frame type="Image" name="BackgroundTint">
+            <Anchor relative="$parent"/>
+            <Color val="0,0,0"/>
+            <Alpha val="200"/>
+            <AcceptsMouse val="true"/>
+        </Frame>
+
+        <Frame type="Frame" name="BackgroundImage" template="MultiPlayerMapVetoTemplates/MapVetoContainerTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Width val="950"/>
+            <Height val="846"/>
+        </Frame>
+
+        <Frame type="Label" name="VetoTutorial">
+            <Anchor side="Top" relative="$parent/BackgroundImage/TitleLabel" pos="Max" offset="35"/>
+            <Anchor side="Left" relative="$parent/BackgroundImage" pos="Min" offset="60"/>
+            <Anchor side="Right" relative="$parent/BackgroundImage" pos="Max" offset="-60"/>
+            <Style val="@StandardDialogMessage"/>
+            <Text val="@UI/MapVeto/Description"/>
+        </Frame>
+
+        <Frame type="Frame" name="VetoStatus" template="MultiPlayerMapVetoTemplates/VetoStatusFrame">
+            <Anchor side="Top" relative="$parent/VetoTutorial" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/BackgroundImage" pos="Min" offset="40"/>
+            <Anchor side="Right" relative="$parent/BackgroundImage" pos="Max" offset="-40"/>
+        </Frame>
+
+        <Frame type="Image" name="ListFrame">
+            <Anchor side="Top" relative="$parent/VetoStatus" pos="Max" offset="10"/>
+            <Anchor side="Left" relative="$parent/BackgroundImage" pos="Min" offset="30"/>
+            <Anchor side="Bottom" relative="$parent/AcceptButton" pos="Min" offset="-10"/>
+            <Anchor side="Right" relative="$parent/MapInfoFrame" pos="Min" offset="-10"/>
+            <Texture val="@UI/Glues_Battlenet_PageAssets_ContainerBorder"/>
+            <TextureType val="NineSlice"/>
+        </Frame>
+
+        <Frame type="TabControl" name="VetoList" template="MultiPlayerMapVetoTemplates/TileList">
+            <Anchor side="Top" relative="$parent/ListFrame" pos="Min" offset="5"/>
+            <Anchor side="Left" relative="$parent/ListFrame" pos="Min" offset="5"/>
+            <Anchor side="Bottom" relative="$parent/ListFrame" pos="Max" offset="-5"/>
+            <Anchor side="Right" relative="$parent/ListFrame" pos="Max" offset="-5"/>
+        </Frame>
+
+        <Frame type="Frame" name="MapInfoFrame" template="MultiPlayerMapVetoTemplates/MapInfoFrameTemplate">
+            <Anchor side="Top" relative="$parent/ListFrame" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/AcceptButton" pos="Min" offset="-10"/>
+            <Anchor side="Right" relative="$parent/BackgroundImage" pos="Max" offset="-30"/>
+        </Frame>
+
+        <Frame type="Button" name="AcceptButton" template="WoLButtonTemplates/StandardButtonAlternateTemplate">
+            <Anchor side="Bottom" relative="$parent/BackgroundImage" pos="Max" offset="-40"/>
+            <Anchor side="Right" relative="$parent/BackgroundImage" pos="Mid" offset="-3"/>
+            <Text val="@UI/MatchmakingMapVetoFrame/Accept"/>
+        </Frame>
+
+        <Frame type="Button" name="CancelButton" template="WoLButtonTemplates/StandardButtonTemplate">
+            <Anchor side="Bottom" relative="$parent/AcceptButton" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent/BackgroundImage" pos="Mid" offset="3"/>
+            <Text val="@UI/MatchmakingMapVetoFrame/Cancel"/>
+        </Frame>
+    </Frame>
+
+</Desc>

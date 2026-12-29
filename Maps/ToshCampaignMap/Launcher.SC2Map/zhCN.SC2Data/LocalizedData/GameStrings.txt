@@ -1,0 +1,465 @@
+DocInfo/DescLong=Just for test.
+DocInfo/DescShort=2-4
+DocInfo/Name=SC2怀旧服
+LoadingScreen/Title=SC2怀旧服
+MapInfo/Player00/Name=Neutral
+MapInfo/Player01/Name=Player 1
+MapInfo/Player02/Name=Player 2
+MapInfo/Player03/Name=Hostile
+Param/Expression/646FAB14=Player ~A~ chose ~B~
+Param/Expression/AA66DFB3=Player ~A~ Mode: ~B~
+Param/Expression/B443BD15=Current Page num: ~A~
+Param/Expression/B5702226=(~A~%)
+Param/Expression/CF16AEFD=Wins ~A~
+Param/Expression/E2E8DA9C=Map is ~A~
+Param/Expression/F644837B=Player ~A~ Race: ~B~
+Param/Value/00B43776=50
+Param/Value/026263E6=saved
+Param/Value/05295F26=Platinum
+Param/Value/06478352=Silver
+Param/Value/0961E3AF=Subtitle
+Param/Value/12E2DFF0=Gold
+Param/Value/151AB411=1V1
+Param/Value/15ACFD40=1v1
+Param/Value/172C3FAE=Metapolis LE
+Param/Value/2320A717=Test Result
+Param/Value/233FEBFB=Bronze
+Param/Value/24C2E5F9=Unranked
+Param/Value/270C80C1=@UI/MatchmakingLeaguePanel/Placement
+Param/Value/2B55630A=  
+Param/Value/2DD35FB4=1
+Param/Value/2E0D6941=111
+Param/Value/325A42B3=-
+Param/Value/35E6836E=Custom
+Param/Value/3E62D39A=Title
+Param/Value/3EAF918D=1
+Param/Value/420F9BE8=1v1
+Param/Value/44DBC163=2
+Param/Value/4A236AF1=
+Param/Value/4D921233=123123
+Param/Value/4E83D303=test test
+Param/Value/50A751B6=Subtitle
+Param/Value/57DA5ECF=Diamond
+Param/Value/5D23AC3D=test
+Param/Value/5DAE6257=成就暂不可用
+Param/Value/5F9BBB8F=cancelled
+Param/Value/60B92F39=Bronze
+Param/Value/60F14482=06/22/2025
+Param/Value/64260D71=Gold
+Param/Value/644F18FA=20
+Param/Value/657B1AA2=20
+Param/Value/6923A7C2=1
+Param/Value/693020D8=Description test Description test Description test Description test Description test Description test Description test Description test Description test Description test Description test.
+Param/Value/6D78007F=0
+Param/Value/75FA08A5=Achievement 1 Description Achievement 1 Description Achievement 1 Description Achievement 1 Description Achievement 1 Description
+Param/Value/7A328A86=Diamond
+Param/Value/7B182D7B=SpriteSC2
+Param/Value/7F26F695=1
+Param/Value/8C96CEAF= League
+Param/Value/93414647=剩余可用反对数量： 
+Param/Value/976BA0A2=Platinum
+Param/Value/9785E898=2
+Param/Value/9BCBAFA8=Title
+Param/Value/A284081D=88
+Param/Value/A7AD3867=test1
+Param/Value/A83B92EB=Unranked
+Param/Value/A940591F=hide
+Param/Value/ADD7D26E=UnSelected
+Param/Value/B1330AC1=Silver
+Param/Value/B2F23CFE=
+Param/Value/B53EC56B=场定级赛剩余
+Param/Value/B93B9C8B=Introduction
+Param/Value/BB892F1C=--
+Param/Value/BBDACF65=test1
+Param/Value/BE534FB8=test2
+Param/Value/BF6972EB=2
+Param/Value/C2584975=已反对数量： 
+Param/Value/C45DBC21=1
+Param/Value/C84290CF=Achievement 1 Title
+Param/Value/CD9F159B=Failed!
+Param/Value/CF90BBA4=Selected
+Param/Value/D3A71C4C=2
+Param/Value/D71038BB=No Record
+Param/Value/DCC49C87=0101
+Param/Value/DEAEC33F=test1
+Param/Value/DF61C577=Platinum
+Param/Value/E1B98EAB=NvN
+Param/Value/E23355F2=test1
+Param/Value/E2772F5F=test1
+Param/Value/E39540ED=2
+Param/Value/E60FE5AF=Multiplayer
+Param/Value/E993DABD=19:24
+Param/Value/EAF14982=23/06/2025
+Param/Value/EC43F3CA=11
+Param/Value/F05B7198=Campaign
+Param/Value/F1EDA967=test1
+Param/Value/F35B27CA=2
+Param/Value/F60B7585=%
+Param/Value/FA408F13=
+Param/Value/FD7A9CB6=2
+Param/Value/FDAFC5D7=@UI/MatchmakingLeaguePanel/Placement
+Param/Value/FDE36370=No bank detected
+Param/Value/FF05E954=Content
+Param/Value/FF544894=Platinum
+Param/Value/FF5C4745=test1
+UI/Achievement=成就
+UI/Back=返回
+UI/Community=社区与新闻
+UI/Community/Community=社区
+UI/Community/JoinDiscord=加入我们！
+UI/Community/Latestnews=最新新闻
+UI/Community/Patchnotes=补丁说明
+UI/Database/Armaments=军械库
+UI/Database/ArmamentsDescription=一览科普卢星区最致命的武器。
+UI/Database/Back=返回
+UI/Database/Characters=角色
+UI/Database/Characters/Description=您将在《星际争霸II》中接触众多新老角色：好人、恶人、亦敌亦友。点击此处阅读角色自传，并查看每个角色的动画肖像。
+UI/Database/Characters/Title=角色介绍
+UI/Database/CharactersDescription=结识星际争霸历史中的不同角色。
+UI/Database/Events=事件
+UI/Database/EventsDescription=见证这个宇宙中的非凡时刻。
+UI/Database/Planets/ViewPlanet=查看行星
+UI/Database/ReadMore=了解更多信息
+UI/Database/Select=选择一项以继续
+UI/Database/Title=数据库
+UI/Database/Worlds=世界
+UI/Database/Worlds/Detail/Item0=人口
+UI/Database/Worlds/Detail/Item1=所属阵营
+UI/Database/Worlds/Detail/Item10=出口
+UI/Database/Worlds/Detail/Item2=直径/重力
+UI/Database/Worlds/Detail/Item3=转轴倾角/气候
+UI/Database/Worlds/Detail/Item4=地理/主要定居点
+UI/Database/Worlds/Detail/Item5=卫星
+UI/Database/Worlds/Detail/Item6=主要地形
+UI/Database/Worlds/Detail/Item7=主要生命形式
+UI/Database/Worlds/Detail/Item8=本土生命形式
+UI/Database/Worlds/Detail/Item9=进口
+UI/Database/Worlds/Intro=《星际争霸II》将带您走入科普卢星区的每个角落，身临炽焰中的新福尔松、充满生机的阿格瑞亚以及更多神秘地带。
+UI/Database/WorldsDescription=游览科普卢星区的各个世界。
+UI/HomePage/WelcomeNew=开启你的旅程！
+UI/HomePageHeadlineContent=欢迎来到《星际争霸II：自由之翼》Beta测试！请随时在线游玩《星际争霸II》Beta版，并务必尝试所有可用的游戏模式。</n></n>我们非常希望听到你的反馈，请点击右侧的“提交反馈”按钮前往Beta论坛，在那里你可以发布关于《星际争霸II：自由之翼》或新版战网的问题、评论、反馈或建议。</n></n>如果你在游戏中遇到任何技术问题，请访问技术支持论坛或点击右侧的“支持网站”按钮。</n></n>感谢你参与本次测试！
+UI/Homepage/Feedback=反馈
+UI/Homepage/FeedbackButton=提交反馈
+UI/Homepage/FeedbackContent=感谢您游玩我们的Beta测试版。我们诚邀您花一点时间告诉我们您的想法。
+UI/Homepage/Headlines=头条新闻
+UI/Homepage/HomePageHeader=欢迎来到《星际争霸2》Beta测试版！
+UI/Homepage/HomePageHeaderSecondary=SC2怀旧服作者：SpriteSC2
+UI/Homepage/PatchButton=补丁说明
+UI/Homepage/PlayButton=开始游戏
+UI/Homepage/Support=支持
+UI/Homepage/SupportButton=支持网站
+UI/Homepage/SupportContent=遇到技术问题？请访问支持网站。
+UI/Ladder/AboutLadder=关于天梯
+UI/Ladder/Content=战网的竞技联赛分为多个不同的组别，每组包含100名玩家。您可以将您的组别视为一群水平相当的对手。赢得比赛将提高您在组内的排名；您可以在“我的联赛”屏幕中跟踪您的进度。如果您证明自己比组内其他玩家强得多，您甚至可以晋升到另一个联赛。
+UI/Ladder/GMBoard=1v1宗师排行榜
+UI/Ladder/GMBoardDescription=暂不可用
+UI/Ladder/GMBoardDisabled=宗师联赛尚未开放。请稍后再查看。
+UI/Ladder/GMBoardLosses=失败
+UI/Ladder/GMBoardMMR=MMR
+UI/Ladder/GMBoardPlayer=玩家
+UI/Ladder/GMBoardSub=前16名
+UI/Ladder/GMBoardWins=胜利
+UI/Ladder/MyLeague=我的联赛
+UI/Ladder/Rank=排名
+UI/Ladder/Title=联赛与天梯
+UI/MainPage/LastOnlineTime=上次在线： %DateTimeYear%年%DateTimeMonth%%DateTimeDay%日%DateTimeWeekday% %DateTimeHour%:%DateTimeMinute%
+UI/MapVeto/Description=在搜索对战时，如果找不到其他对局，匹配系统将只包含被投票否决的地图。
+UI/MapVeto/Head=设置地图偏好
+UI/MapVeto/Map=地图
+UI/MapVeto/MapWinRate=地图胜率
+UI/MatchmakingLeaguePanel/Bronze=青铜联赛
+UI/MatchmakingLeaguePanel/Diamond=钻石联赛
+UI/MatchmakingLeaguePanel/Gold=黄金联赛
+UI/MatchmakingLeaguePanel/GrandMaster=宗师联赛
+UI/MatchmakingLeaguePanel/Master=大师联赛
+UI/MatchmakingLeaguePanel/Placement=定级赛
+UI/MatchmakingLeaguePanel/Platinum=白金联赛
+UI/MatchmakingLeaguePanel/Silver=白银联赛
+UI/Month/April=4月
+UI/Month/August=8月
+UI/Month/December=12月
+UI/Month/February=2月
+UI/Month/January=1月
+UI/Month/July=7月
+UI/Month/June=6月
+UI/Month/March=3月
+UI/Month/May=5月
+UI/Month/November=11月
+UI/Month/October=10月
+UI/Month/September=9月
+UI/Multiplayer/DivisionRank=小组排名
+UI/NavBar/MultiPlayer=多人游戏
+UI/PlayGame/FindMatch=寻找对局
+UI/PlayGame/MapPreferences=地图偏好
+UI/PlayGame/Protoss=星灵
+UI/PlayGame/Random=随机
+UI/PlayGame/SelectMode=选择模式
+UI/PlayGame/SelectRace=选择您的种族
+UI/PlayGame/Terran=人类
+UI/PlayGame/Title=快速对战
+UI/PlayGame/Zerg=异虫
+UI/Profile/AchievementDisabled=成就暂不可用。
+UI/Profile/Achivements=成就
+UI/Profile/Achivements/Arcade=游戏大厅
+UI/Profile/Achivements/Campaign=战役
+UI/Profile/Achivements/FeatsofStrength=实力的证明
+UI/Profile/Achivements/Multiplayer=多人游戏
+UI/Profile/Achivements/Overall=总体
+UI/Profile/Achivements/RecentAchivements=近期成就
+UI/Profile/Achivements/Skirmish=遭遇战
+UI/Profile/CareerWins=生涯胜场
+UI/Profile/Category0TabLabel=概要
+UI/Profile/Category1TabLabel=成就
+UI/Profile/Category2TabLabel=数据统计
+UI/Profile/Category3TabLabel=比赛历史
+UI/Profile/Category4TabLabel=头像
+UI/Profile/Category5TabLabel=天梯
+UI/Profile/MatchDetail/APM=APM
+UI/Profile/MatchDetail/AverageResources=平均资源
+UI/Profile/MatchDetail/BuildOrder=建造顺序
+UI/Profile/MatchDetail/EnemyStructuresRazed=摧毁敌方建筑
+UI/Profile/MatchDetail/EnemyUnitsKilled=击杀敌方单位
+UI/Profile/MatchDetail/Graph=图表
+UI/Profile/MatchDetail/Overview=概览
+UI/Profile/MatchDetail/Performance=综合表现
+UI/Profile/MatchDetail/PlayerName=玩家
+UI/Profile/MatchDetail/Resources=资源
+UI/Profile/MatchDetail/ScoreSummary=得分摘要
+UI/Profile/MatchDetail/Structures=建筑
+UI/Profile/MatchDetail/StructuresBuilt=建造建筑
+UI/Profile/MatchDetail/Team=队伍
+UI/Profile/MatchDetail/TimeSupplyCapped=人口达到上限时间
+UI/Profile/MatchDetail/Units=单位
+UI/Profile/MatchDetail/UnitsBuilt=训练单位
+UI/Profile/MatchDetail/WorkersTrained=训练工作单位数量
+UI/Profile/MatchHistory=比赛历史
+UI/Profile/MatchHistory/GameLength=游戏时长
+UI/Profile/MatchHistory/Map=地图
+UI/Profile/MatchHistory/Mode=模式
+UI/Profile/MatchHistory/Result=结果
+UI/Profile/MatchHistoryNotFound=尚无比赛历史记录
+UI/Profile/Statistics=数据统计
+UI/Profile/Statistics/BestAgainst=最佳对阵
+UI/Profile/Statistics/HighestRank=最佳排名
+UI/Profile/Statistics/MostSuccessfulMap=最佳地图
+UI/Profile/Statistics/SeasonalWR=赛季胜率
+UI/Profile/Statistics/SeasonalWins=赛季胜场
+UI/SearchPanel/1v1Ranked=1v1排名赛
+UI/SearchPanel/Cancel=取消
+UI/SearchPanel/Countdown0=游戏将在0秒后开始
+UI/SearchPanel/Countdown1=游戏将在1秒后开始
+UI/SearchPanel/Countdown2=游戏将在2秒后开始
+UI/SearchPanel/Countdown3=游戏将在3秒后开始
+UI/SearchPanel/CreatingLobby=正在创建大厅
+UI/SearchPanel/Estimating=正在预估剩余时间
+UI/SearchPanel/GameStarting=游戏即将开始……
+UI/SearchPanel/PlayerFound=已找到玩家！
+UI/SearchPanel/SearchingForOpponent=正在搜索对手
+UI/SearchPanel/Streaming=正在传输游戏数据
+UI/SearchPanel/Waitingforplayer=正在等待玩家
+UI/Weekday/Friday=星期五
+UI/Weekday/Monday=星期一
+UI/Weekday/Saturday=星期六
+UI/Weekday/Sunday=星期日
+UI/Weekday/Thursday=星期四
+UI/Weekday/Tuesday=星期二
+UI/Weekday/Wednesday=星期三
+UserData/LibertyArmaments/Marauder_UnitIntro=Heavy assault infantry.
+UserData/LibertyArmaments/Marauder_UnitName=<d stringref="Unit,Marauder,Name"/>
+UserData/LibertyArmaments/Marine_UnitIntro=<d stringref="Unit,Marine,Name"/>
+UserData/LibertyArmaments/Marine_UnitName=General purposed Infantry.
+UserData/LibertyArmaments/Medic_UnitIntro=Medic PH
+UserData/LibertyArmaments/Medic_UnitName=<d stringref="Unit,Medic,Name"/>
+UserData/LibertyArmaments/Reaper_UnitIntro=Reaper PH
+UserData/LibertyArmaments/Reaper_UnitName=<d stringref="Unit,Reaper,Name"/>
+UserData/LibertyArmaments/SCV_UnitIntro=Basic Worker Unit.
+UserData/LibertyArmaments/SCV_UnitName=<d stringref="Unit,SCV,Name"/>
+UserData/LibertyArmaments/[Default]_UnitName=<d stringref="Unit,UNITNAME,Name"/>
+UserData/LibertyArmamentsProtoss/Adept_UnitIntro=Adept PH
+UserData/LibertyArmamentsProtoss/Adept_UnitName=<d stringref="Unit,Adept,Name"/>
+UserData/LibertyArmamentsProtoss/Dark Templar_UnitIntro=Dark Templar
+UserData/LibertyArmamentsProtoss/Dark Templar_UnitName=<d stringref="Unit,DarkTemplar,Name"/>
+UserData/LibertyArmamentsProtoss/Dragoon_UnitIntro=Dragoon
+UserData/LibertyArmamentsProtoss/Dragoon_UnitName=<d stringref="Unit,Dragoon,Name"/>
+UserData/LibertyArmamentsProtoss/High Templar_UnitIntro=High Templar
+UserData/LibertyArmamentsProtoss/High Templar_UnitName=<d stringref="Unit,HighTemplar,Name"/>
+UserData/LibertyArmamentsProtoss/Probe_UnitIntro=Probe
+UserData/LibertyArmamentsProtoss/Probe_UnitName=<d stringref="Unit,Probe,Name"/>
+UserData/LibertyArmamentsProtoss/Sentry_UnitIntro=Sentry
+UserData/LibertyArmamentsProtoss/Sentry_UnitName=<d stringref="Unit,Sentry,Name"/>
+UserData/LibertyArmamentsProtoss/Stalker_UnitIntro=Stalker PH
+UserData/LibertyArmamentsProtoss/Stalker_UnitName=<d stringref="Unit,Stalker,Name"/>
+UserData/LibertyArmamentsProtoss/Zealot_UnitIntro=Zealot PH
+UserData/LibertyArmamentsProtoss/Zealot_UnitName=<d stringref="Unit,Zealot,Name"/>
+UserData/LibertyArmamentsProtoss/[Default]_UnitName=<d stringref="Unit,UNITNAME,Name"/>
+UserData/LibertyArmamentsTerran/Cyclone_UnitIntro=Cyclone PH
+UserData/LibertyArmamentsTerran/Cyclone_UnitName=<d stringref="Unit,Cyclone,Name"/>
+UserData/LibertyArmamentsTerran/Firebat_UnitIntro=Firebat PH
+UserData/LibertyArmamentsTerran/Firebat_UnitName=<d stringref="Unit,Firebat,Name"/>
+UserData/LibertyArmamentsTerran/Ghost_UnitIntro=Ghost PH
+UserData/LibertyArmamentsTerran/Ghost_UnitName=<d stringref="Unit,Ghost,Name"/>
+UserData/LibertyArmamentsTerran/HERC_UnitIntro=HERC PH
+UserData/LibertyArmamentsTerran/HERC_UnitName=<d stringref="Unit,HERC,Name"/>
+UserData/LibertyArmamentsTerran/Hellbat_UnitIntro=Hellbat PH
+UserData/LibertyArmamentsTerran/Hellbat_UnitName=<d stringref="Unit,HellionTank,Name"/>
+UserData/LibertyArmamentsTerran/Hellion_UnitIntro=Hellion PH
+UserData/LibertyArmamentsTerran/Hellion_UnitName=<d stringref="Unit,Hellion,Name"/>
+UserData/LibertyArmamentsTerran/Marauder_UnitIntro=Heavy assault infantry.
+UserData/LibertyArmamentsTerran/Marauder_UnitName=<d stringref="Unit,Marauder,Name"/>
+UserData/LibertyArmamentsTerran/Marine_UnitIntro=General purposed Infantry.
+UserData/LibertyArmamentsTerran/Marine_UnitName=<d stringref="Unit,Marine,Name"/>
+UserData/LibertyArmamentsTerran/Medic_UnitIntro=Medic PH
+UserData/LibertyArmamentsTerran/Medic_UnitName=<d stringref="Unit,Medic,Name"/>
+UserData/LibertyArmamentsTerran/Reaper_UnitIntro=Reaper PH
+UserData/LibertyArmamentsTerran/Reaper_UnitName=<d stringref="Unit,Reaper,Name"/>
+UserData/LibertyArmamentsTerran/SCV_UnitIntro=Basic Worker Unit.
+UserData/LibertyArmamentsTerran/SCV_UnitName=<d stringref="Unit,SCV,Name"/>
+UserData/LibertyArmamentsTerran/Spider Mine_UnitIntro=Spider Mine PH
+UserData/LibertyArmamentsTerran/Spider Mine_UnitName=<d stringref="Unit,SpiderMine,Name"/>
+UserData/LibertyArmamentsTerran/Vulture_UnitIntro=Vulture PH
+UserData/LibertyArmamentsTerran/Vulture_UnitName=<d stringref="Unit,Vulture,Name"/>
+UserData/LibertyArmamentsTerran/[Default]_UnitName=<d stringref="Unit,UNITNAME,Name"/>
+UserData/LibertyCharacters/Jim Raynor_Content=吉姆·雷诺在异虫大军第一次入侵玛·萨拉星球时，还是一名联邦治安官。尽管他与外星入侵者浴血奋战并挽救了许多生命，还是被当局以损毁死水基地的联邦设施为名逮捕。当他被阿克图尔斯·蒙斯克率领的反联邦组织：克哈之子解救后，雷诺决定加入反抗军的行列。
+UserData/LibertyCharacters/Jim Raynor_Content_001=蒙斯克对权力的渴求和他日渐增长的狂妄使雷诺忧心不已。最终蒙斯克对自己副官莎拉·凯瑞甘的背叛和他操控异虫袭击联邦管辖星球的残忍行径让雷诺明白了眼前的蒙斯克与他立志推翻的暴君别无两样。于是雷诺在克哈之子内部发动了一次起义，夺取了蒙斯克的专用旗舰——休伯利安号以及一小组战舰。在他试图前往异虫的宿星查尔解救凯瑞甘时，雷诺遇到了星灵的部队，并赢得了骁勇的塔萨达尔的尊重。雷诺的坦诚与正直还使塔萨达尔与黑暗圣堂武士泽拉图化敌为友。<n/><n/><n/>“也许不是现在，亲爱的。甚至我将孤军奋战。但是你放心，总有一天，我会宰了你。后会有期。”<n/><n/><n/>在之后的几次战役中，雷诺和他的部队一直与星灵并肩作战，并且在对抗地球联合理事会入侵的战斗中起到了关键的作用。命运弄人，他与阿克图尔斯·蒙斯克和莎拉·凯瑞甘再度结成了同盟，而昔日的凯瑞甘早已被主宰改造成了刀锋女王。虽然两位战争狂人眼下有共同的敌人，但如此脆弱的盟约迟早会分崩离析。最终，凯瑞甘率先将利刃对准了曾经的战友，许多雷诺的同胞也因她的背信弃义而惨遭屠戮。<n/><n/><n/>雷诺在这场屠杀中幸存了下来，他发誓有朝一日一定要报仇雪恨。但面对异虫种群强大的兵力和刀锋女王深不可测的灵能之力，即便是最乐观的情况下，复仇也几乎没有可能。最终，万念俱灰的雷诺返回了泰伦星域，在那里他领导了一支抵抗势力，反抗阿克图尔斯·蒙斯克的帝国扩张。然而几年过去了，他的斗争收效甚微。阿克图尔斯·蒙斯克利用最强大的武器：煽动、媒体和宣传将雷诺的努力悉数瓦解。<n/><n/><n/>雷诺的游骑兵部队依然是泰伦帝国的头号敌人。蒙斯克也认为雷诺的继续存在是对帝国的一种威胁。不过蒙斯克也不想通过暗杀来除掉对方，他生怕雷诺会因此变为民众心中的烈士，于是蒙斯克选择不断对雷诺和他的追随者进行打压迫害，不给他们任何喘息和休整的机会。<n/><n/><n/>面对帝国无穷无尽的兵力资源，连年的小冲突让昔日的游骑兵部队几乎名存实亡。雷诺不得不靠接受偶尔的雇佣兵任务来赚一点小钱，以支撑眼前的维修和军备开销。这意味着接受雇佣很可能使雷诺日后必须依靠这种方式来维持部队运作。天下没有免费的午餐，自由需要付出代价。<n/><n/><n/>现在，雷诺似乎逐渐丧失信心：他酗酒成性，整日在为凯瑞甘的改变而深深自责。对阿克图尔斯·蒙斯克的憎恨变成了他心中的一个溃烂的创口。尽管队伍中开始有人对雷诺产生了质疑，但他的副官马特·霍纳始终对雷诺、对革命充满信心。这些年来，霍纳为保持部队的稳定而默默付出，他坚信心目中的英雄不会就此沉沦，雷诺的雄心没有消失，他会带领部队走向胜利。<n/><n/><n/>虽然雷诺没有接受过正规训练，也没有任何军事背景，这并不妨碍他成为一名出色的领袖和战术大师。他全部的作战技巧均来自实战，因此他不受任何“书本”中教条的束缚。雷诺很少为战斗方案而深思熟虑，但出色的战场应变能力总能让他利用手中的任何资源扭转战局。<n/><n/><n/>雷诺还是一个有前科的人。联凯之战时期，他是臭名昭著的罪犯泰凯斯·芬利的搭档，两个人共同效力于殖民游击队第321军“天堂之魔”。他们第一次相遇，是在图拉西斯II的霍威要塞。当时他们都因为顶撞上级而被判了三个月的监禁。<n/><n/><n/>“如果你不是个彻头彻尾的混蛋，我想你也不可能成为联邦官员。”<n/><n/><n/>在凯联之战的后期，雷诺和芬利在图拉西斯II受命执行一次灾难般的任务，由此被起诉犯下了屠杀罪。对雷诺和芬利而言，他们明白是因为上级的错误而导致任务失败，并造成无辜伤亡。两个人很快逃离军队，他们意识到，为了维护联邦指挥官的声誉，他们永远不会在法庭上得到公正的审判。于是，两人只得共同亡命天涯，直到芬利被联邦官员抓获，判处终身监禁，投入到冰冷的地牢中去。至于雷诺究竟如何逃过追捕，得到与芬利迥异的境遇并混到了玛·萨拉的治安官，则就不得而知了。
+UserData/LibertyCharacters/Jim Raynor_Intro=吉姆·雷诺是雷诺的游骑兵——一个与泰伦帝国对立的反抗组织领袖。多年与权贵的抗争以及萦绕在他心头的往事使雷诺不堪重负，到了后来，雷诺似乎失去了追求理想的信心。
+UserData/LibertyCharacters/Jim Raynor_Portrait Content=吉姆·雷诺在异虫大军第一次入侵玛·萨拉星球时，还是一名联邦治安官。尽管他与外星入侵者浴血奋战并挽救了许多生命，还是被当局以损毁死水基地的联邦设施为名逮捕。当他被阿克图尔斯·蒙斯克率领的反联邦革命组织：克哈之子解救后，雷诺决定加入反抗军的行列。
+UserData/LibertyCharacters/Jim Raynor_PortraitContent=吉姆·雷诺在异虫大军第一次入侵玛·萨拉星球时，还是一名联邦治安官。尽管他与外星入侵者浴血奋战并挽救了许多生命，还是被当局以损毁死水基地的联邦设施为名逮捕。当他被阿克图尔斯·蒙斯克率领的反联邦革命组织：克哈之子解救后，雷诺决定加入反抗军的行列。
+UserData/LibertyCharacters/Jim Raynor_Select Intro=吉姆·雷诺是雷诺的游骑兵——一个与泰伦帝国对立的反抗组织领袖。多年与权贵的抗争以及萦绕在他心头的往事使雷诺不堪重负，到了后来，雷诺似乎失去了追求理想的信心。
+UserData/LibertyCharacters/Jim Raynor_Title=吉姆·雷诺
+UserData/LibertyCharacters/Kerrigan_Content=没有任何人的命运会像凯瑞甘这样，与人类、星灵和异虫紧紧交织在一起。强大的灵能、无与伦比的勇气、锐利的战术直觉，以及无论对近战还是弹道武器的致命训练，足以使凯瑞甘迅速地从联邦幽灵计划中脱颖而出，迅速晋升。
+UserData/LibertyCharacters/Kerrigan_Content_001=黑暗的力量使她屈从于异虫主宰，但是作为幽灵特有的勇气和韧劲以及对抗联邦的行为，使她最终成为异族的统领。现在，她手握着虫群的无数大军，这些怪物准备将科普卢星区上的所有人类消灭干净。<n/><n/><n/>莎拉·露伊斯·凯瑞甘还是个年轻小女孩的时候就发现了自己的灵能天赋。有一次她对父母耍小孩脾气，结果却导致母亲脑血管爆裂而死亡的惨剧。之后数年，她的父亲只会反复念叨一句话：“我看到她的头裂开了。”这件怂人听闻的事件令泰伦联邦意识到她的能量，很快她便成为幽灵计划中的焦点。因为她在灵能评估中获得了闻所未闻的分数。甚至这一套评分系统必须重新调整才能准确测量出她的能力。凯瑞甘仅有的人性也被这样夺走了，她的幽灵编号是24601。<n/><n/><n/>她在幽灵计划中表现非常出色，成为了对抗腐败联邦政府的刺客，所向披靡。在刺杀无党派议员安格斯·蒙斯克时，凯瑞甘注意到了安格斯那雄心勃勃的儿子阿克图尔斯。起初阿克图尔斯曾打算干掉凯瑞甘替父亲报仇，不过之后他发现，用她来对付联邦显然更合适。于是，将她从秘密实验设施中拯救出来后，他移除了凯瑞甘身上的神经控制器，恢复她的记忆，令她对曾经折磨自己的联邦政府燃起了满腔怒火。凯瑞甘与蒙斯克成了盟友。<n/><n/><n/>在安提加主星执行任务时，凯瑞甘第一次见到了曾是联邦治安官的吉姆·雷诺，他刚加入克哈之子不久。他并不赞赏她对联邦采取的致命方式，不过两人不打不相识，很快这种感情就变成了互相尊敬、爱慕甚至……更多。在蒙斯克还未将革命脚步移至塔桑尼斯之前，凯瑞甘和雷诺一起合作过几次秘密任务。阿克图尔斯计划用灵能发射器诱使异虫进攻星区内人口最为密集的星球来摧毁联邦，这令冷血如凯瑞甘一般的人也感到震惊。塔桑尼斯将因此而生灵涂炭。虽然她表示反对，不过依然忠诚地执行了任务，保护主巢不受神秘新种族星灵的攻击。蒙斯克利用她的忠诚，在任务完成之时，不顾凯瑞甘死活，将其弃于塔桑尼斯。他认为凯瑞甘这样的人对新政府来说是个威胁，同时，也一解长久以来心头上或多或少的复仇之恨。<n/><n/><n/>令蒙斯克不曾料想的是，这一招却使异虫成为了他的敌人。<n/><n/><n/>异虫主宰认识到了凯瑞甘杰出的灵能，想要使她成为异虫新的武器。主宰将所有的优秀而强大的基因植入这位曾经的幽灵战士身上，把莎拉·凯瑞甘变成了一个不可阻挡的灵能怪物：刀锋女王从此诞生了。<n/><n/><n/>为了保留凯瑞甘本身的智力和战略天赋，主宰并没有将她与其它异虫同化。这种自由孕育了她的野心，没过多久，她就征服了脑虫，随后消灭了主宰，成为虫群新的领袖。<n/><n/><n/>现在，没有人知道凯瑞甘的虫族要前往何处。古老的预言早已昭示了她的未来。这些预言如此晦涩，但是准确无误：数以亿万的生物，都将与莎拉·凯瑞甘的命运联系在一起。
+UserData/LibertyCharacters/Kerrigan_Intro=前联邦幽灵特工莎拉·凯瑞甘被阿克图尔斯·蒙斯克背叛后，落入了异虫手里，经历了彻底的变形。无情而狡诈的她最终无可争议地成为了虫族的统治者。
+UserData/LibertyCharacters/Kerrigan_Select Intro=前联邦幽灵特工莎拉·凯瑞甘被阿克图尔斯·蒙斯克背叛后，落入了异虫手里，经历了彻底的变形。无情而狡诈的她最终无可争议地成为了虫族的统治者。
+UserData/LibertyCharacters/Kerrigan_Title=莎拉·凯瑞甘
+UserData/LibertyCharacters/Matt Horner_Content=马特·霍纳降生于泰拉多尔九号行星上一个小本生意人的家庭，作为次子的他从小就渴望冲破单调而平静的生活。有一次，他从一个外地的商人那里听到一个邪恶帝国的故事，那里的居民不分男女老幼，勇敢起义，试图推翻统治。那个商人其实来自克哈之子，他正四处积极网罗新的成员。马特正巧是个完美的人选：年轻、聪明、有理想，最重要的是，他不安于当下无聊的生活。
+UserData/LibertyCharacters/Matt Horner_Content_001=克哈之子接纳了马特，并鼓励他接受联邦舰队的军事训练，不久，他便成为了一名优秀的飞行员。带着优等成绩毕业后，他离开联邦，正式加入克哈之子。玛·萨拉沦陷时，马特已成为科莫朗的大副，这是一艘由商船改装的突击舰。<n/><n/><n/>科莫朗经常突破联邦巡逻舰艇，为克哈之子在星际间运送资源和部队。马特因此被公认为是一名聪明而可靠的副指挥官。在玛·萨拉，联邦放弃了移居地，科莫朗则加入了后续的难民疏散工作。马特受命与蒙斯克最新雇佣的下属——吉姆·雷诺一起工作。很快，马特就开始钦佩这位勇敢而忠诚的前治安官。<n/><n/><n/>马特从来不会伤害无辜，也正是这条原则才使他当初加入了克哈之子。在他得知蒙斯克于塔桑尼斯故意释放虫群，攻击无辜居民时，他不由感到恶心。在他看来，由克哈之子引导的这场革命，不过是让残暴的蒙斯克代替之前的独裁联邦，会带来更大的麻烦。当雷诺出于良知反叛蒙斯克时，马特是第一个跟随他的人。<n/><n/><n/>雷诺的游骑兵在达拉瑞安船坞之战中缴获蒙斯克的旗舰——休伯利安，于是，马特顺理成章成了巡航舰指挥官的最佳人选。之后的数年，他作为巡航舰指挥官，掌控游骑兵小型舰队，参与了雷诺的多次军事行动。他依然坚信宇宙可以更加美好，他也无比忠诚于游骑兵，尤其是雷诺。虽然马特并不擅长搏斗厮杀，但这并不妨碍他成为一个卓绝的飞行员和星船战术大师。<n/><n/><n/>与泰伦帝国的抗争之路非常艰难：蒙斯克诡计多端，又掌握了大多数筹码。这几年的经历让马特变得更加坚定，理想与决心仍然没有任何动摇。马特依旧坚信雷诺和他的事业，虽然有些成员似乎逐渐开始怀疑。马特在这些年中苦苦支撑，他从不认为雷诺内心的英雄本色有些许退却，终有一天，他们会取得反抗的胜利<n/><n/>	
+UserData/LibertyCharacters/Matt Horner_Intro=降生于泰拉多尔九号行星上一个小本生意人的家庭，作为次子的马特·霍纳从小就渴望冲破单调而平静的生活。
+UserData/LibertyCharacters/Matt Horner_Portrait Content=马特·霍纳降生于泰拉多尔九号行星上一个小本生意人的家庭，作为次子的他从小就渴望冲破单调而平静的生活。有一次，他从一个外地的商人那里听到一个邪恶帝国的故事，那里的居民不分男女老幼，勇敢起义，试图推翻统治。那个商人其实来自克哈之子，他正四处积极网罗新的成员。马特正巧是个完美的人选：年轻、聪明、有理想，最重要的是，他不安于当下无聊的生活。
+UserData/LibertyCharacters/Matt Horner_Select Intro=降生于泰拉多尔九号行星上一个小本生意人的家庭，作为次子的马特·霍纳从小就渴望冲破单调而平静的生活。
+UserData/LibertyCharacters/Matt Horner_Title=马特·霍纳
+UserData/LibertyCharacters/[Default]_Content=Content Intro next to Portrait
+UserData/LibertyCharacters/[Default]_Content_001=Content below portrait
+UserData/LibertyCharacters/[Default]_Subtitle=人物小传
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Author=作者：暴雪娱乐
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Description=三条地面通道通往敌方基地。控制两侧的通道可以占据额外的资源点。控制中央地带可缩短进攻的路程。
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Name=热砂荒野 经典版
+UserData/LibertyLadderMaps/Blistering Sands LE_Map Size=尺寸：138x110
+UserData/LibertyLadderMaps/Blistering Sands_Map Author=暴雪娱乐
+UserData/LibertyLadderMaps/Blistering Sands_Map Description=三条地面通道通往敌方基地。控制两侧的通道可以占据额外的资源点。控制中央地带可缩短进攻的路程。
+UserData/LibertyLadderMaps/Blistering Sands_Map Name=热砂荒野 经典版
+UserData/LibertyLadderMaps/Blistering Sands_Map Size=138x110
+UserData/LibertyLadderMaps/Desert Oasis LE_Map Description=在面积相对较大的地图中难以实施有效的早期突袭。瞭望塔的视野覆盖了路程较长地面进攻路线和航程较短的空中打击路线。登陆小岛采集额外的资源更为隐蔽。
+UserData/LibertyLadderMaps/Desert Oasis LE_Map Name=荒野绿洲 经典版
+UserData/LibertyLadderMaps/Desert Oasis LE_Map Size=尺寸：140x140
+UserData/LibertyLadderMaps/Kulas Ravine LE_Map Description=摧毁岩石占领易守难攻的资源点。瞭望塔的视野可俯瞰中央作战区。摧毁岩石可打通地图两侧的通路。
+UserData/LibertyLadderMaps/Kulas Ravine LE_Map Name=库拉斯溪谷 经典版
+UserData/LibertyLadderMaps/Kulas Ravine LE_Map Size=尺寸：140x136
+UserData/LibertyLadderMaps/Lost Temple LE_Map Description=基地的位置易于防守，附近额外的资源点同样易守难攻。瞭望塔的视野可覆盖中央作战区。在岛上可找到额外的资源点。.
+UserData/LibertyLadderMaps/Lost Temple LE_Map Name=失落的神庙 经典版
+UserData/LibertyLadderMaps/Lost Temple LE_Map Size=尺寸：132x134
+UserData/LibertyLadderMaps/Metalopolis LE_Map Description=基地的位置易于防守，但附近额外的资源点却易受攻击。瞭望塔的视野覆盖了贯穿地图的主要通道。防守中间地带的资源点将是个不小的挑战。
+UserData/LibertyLadderMaps/Metalopolis LE_Map Name=钢铁都城 经典版
+UserData/LibertyLadderMaps/Metalopolis LE_Map Size=尺寸：140x140
+UserData/LibertyLadderMaps/Scrap Station LE_Map Description=抵御敌人对本方领地的攻击。通向敌方基地的捷径有岩石阻挡，行程较远的路线则畅通无阻。空中打击航程很短。
+UserData/LibertyLadderMaps/Scrap Station LE_Map Name=废品站 经典版
+UserData/LibertyLadderMaps/Scrap Station LE_Map Size=尺寸：160x154
+UserData/LibertyLadderMaps/Steppes of War LE_Map Description=通过中间的大路可直接向敌人发起攻击。两侧的小路连接着额外的资源点。摧毁岩石可打通奇袭对手的路线。
+UserData/LibertyLadderMaps/Steppes of War LE_Map Name=征战平原 经典版
+UserData/LibertyLadderMaps/Steppes of War LE_Map Size=尺寸：124x124
+UserData/LibertyLadderMaps/[Default]_Map Author=作者：暴雪娱乐
+UserData/LibertyLadderMaps/[Default]_Map Size=尺寸： 
+UserData/LibertyNews/News1_Content=星际争霸2怀旧服现已上线进行测试。请注意，游戏过程中可能会出现许多意外错误。如果您遇到任何错误或问题，请联系我。
+UserData/LibertyNews/News1_Time=2026年7月25日
+UserData/LibertyNews/News1_Topic=星际争霸2怀旧服现已上线！
+UserData/LibertyNews/News2_Content=News2
+UserData/LibertyNews/News2_Time=News2
+UserData/LibertyNews/News2_Topic=News2
+UserData/LibertyNews/News3_Content=News3
+UserData/LibertyNews/News3_Time=News3
+UserData/LibertyNews/News3_Topic=News3
+UserData/LibertyPatchNotes/Pacth1_Content=游戏中的所有单位数据已恢复至《自由之翼》1.0.0版本！尽情享受怀旧感吧。<n/>注意：F2快捷键仍然可用。是否恢复此类生活质量改进仍在考虑中。
+UserData/LibertyPatchNotes/Pacth1_Time=2026年7月25日
+UserData/LibertyPatchNotes/Pacth1_Topic=平衡性更新 #1
+UserData/LibertyPatchNotes/Patch2_Content=Patch2
+UserData/LibertyPatchNotes/Patch2_Time=25/02/2025
+UserData/LibertyPatchNotes/Patch2_Topic=Patch2
+UserData/LibertyPatchNotes/Patch3_Content=Patch 3
+UserData/LibertyPatchNotes/Patch3_Time=Patch 3
+UserData/LibertyPlanets/Aiur_Allegiance=<s val="Coop_DownloadPanelTitle">从属阵营：</s> <s val="PlanetInfoDescription">虫群</s>
+UserData/LibertyPlanets/Aiur_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">轴倾角/气候：</s> <s val="PlanetInfoDescription">18.50度/平均30摄氏度，高湿度</s>
+UserData/LibertyPlanets/Aiur_Content=艾尔见证了星灵历史的兴衰沉浮，神秘的萨尔纳迦人促进了这个原始灵能种族的进化。但星灵个体之间的敌意最终让他们失去了原本拥有的心灵链接，萨尔纳迦人也离开了艾尔。这场被后世称为大分裂的事件使得星灵社会陷入了银河史上最激烈的内战：万世之战。世代的纷争摧毁了艾尔的陆地，生灵涂炭，万物凋零，许多低级物种濒临灭绝。
+UserData/LibertyPlanets/Aiur_Content_001=虽然萨尔纳迦人离开了艾尔，但他们在这颗星球上出现过的证据却保存了下来：巨大的地下空洞和其中耸立的心能水晶巨石，某些水晶一直保存到了现代。这些奇异的萨尔纳迦遗迹最终被星灵所发现，并且在很大意义上终结了这个种族的野蛮内战。根据星灵传说的记载，一位名为卡司的神秘学家发掘了这些心能神器，并且重新寻回了星灵早在万世之战以前就失去的心灵链接。
+UserData/LibertyPlanets/Aiur_Content_002=凭借这些知识，卡司开始教授卡拉之道，号召星灵抛弃世仇团结一致，重建星灵社会。随着星灵逐渐重归他们古老的灵能链接之中，整个种族中所有成员的思想，感情和经验都如潮水一般涌入灵能链接之海中，浇灭了原本助燃万世之战的仇恨之火。
+UserData/LibertyPlanets/Aiur_Content_003=在随后的几个世纪里，艾尔迎来了黄金年代。饱受战争蹂躏的大陆获得了治愈；劫后重生的原生物种生息旺盛；无数城市和神庙林立在行星的表面。星灵人口增加到了数十亿，而艾尔成为了他们庞大星际帝国的中心。
+UserData/LibertyPlanets/Aiur_Content_004=然而随着虫群的来临，这段蓬勃发展的时期也嘎然而止。为了同化星灵种族，疾速变异的异虫发动了对艾尔的全面入侵。在主宰在指引下，不计其数的异虫涌入了这颗行星，吞没了那些勇敢的保卫者，在艾尔的大陆上留下了毁灭的伤痕。
+UserData/LibertyPlanets/Aiur_Content_005=为了拯救星灵人民，英勇的前执政官塔萨达尔做出了孤注一掷的行动，他驾驶着旗舰星梭号撞向了异虫主宰，以自我牺牲的壮举与主宰同归于尽。但塔萨达尔的英雄之举并没能够将暴怒的异虫虫群赶出这颗行星。艾尔陷落了，被重重围困的星灵幸存者只能被迫放弃他们挚爱的家园。残存的星灵前往遥远的行星萨古拉斯寻求庇护。生存在萨古拉斯的黑暗圣堂武士是一支在很久以前因为拒绝接受卡拉之道而遭到放逐的星灵部族。
+UserData/LibertyPlanets/Aiur_Content_006=在那之后，艾尔就一直被虫群的新领袖刀锋女王所控制。除了小部分未曾遭到入侵破坏的地区，艾尔的绝大部分土地都成了异虫的孵化场，散落的燃灰，破损的战争机器和死者的遗骸昭示着这颗行星的命运。据闻仍有小股的星灵幸存者散落在星球各处，但具体的数量却不为人知。艾尔的其他物种遭受了何种命运是一个谜，根据部分星灵的推测，它们已经被异虫吸收，变异成了为虫群而战的杀戮机器。
+UserData/LibertyPlanets/Aiur_Content_007=艾尔曾有着悠久而辉煌的历史，而如今却成了虫群毁灭力量的恐怖象征。星灵曾经认为自己是全银河最先进的文明，但艾尔的命运却给他们留下了惨痛却宝贵的教训：如果星灵想要在这场席卷科普卢星区的混乱浩劫中生存下去，那么他们就必须有意愿接纳新的战术和盟友。
+UserData/LibertyPlanets/Aiur_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">直径/重力：</s> <s val="PlanetInfoDescription">13,273公里；标准值0.98</s>
+UserData/LibertyPlanets/Aiur_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">主要生命形式：</s> <s val="PlanetInfoDescription">异虫</s>
+UserData/LibertyPlanets/Aiur_Dominant Terrain=<s val="Coop_DownloadPanelTitle">主要地形类别：</s> <s val="PlanetInfoDescription">丛林/废土</s>
+UserData/LibertyPlanets/Aiur_Exports=<s val="Coop_DownloadPanelTitle">出口：</s> <s val="PlanetInfoDescription">无</s>
+UserData/LibertyPlanets/Aiur_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">地理特征/主要定居点：</s> <s val="PlanetInfoDescription">5块主要大陆，4片海洋，2,000片湖泊，12条山脉（5座火山）；约38座星灵神庙（已被摧毁），5座主要城市（已被摧毁），2,000个定居点（已被摧毁），约65个主要异虫主巢群落，约289个二级异虫主巢群落，约600个三级异虫主巢群落</s>
+UserData/LibertyPlanets/Aiur_Imports=<s val="Coop_DownloadPanelTitle">进口：</s> <s val="PlanetInfoDescription">无</s>
+UserData/LibertyPlanets/Aiur_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">当地生命形式：</s> <s val="PlanetInfoDescription">（异虫入侵前的物种数量不明） 邦加拉斯猎豹、凯尔塔鼠、瓦凯猿、袋马、麦鲁毒蜥、欧姆哈拉、星灵</s>
+UserData/LibertyPlanets/Aiur_Introduction=在异虫虫群入侵之前，艾尔是一颗有着纯净海洋、茂密丛林和繁荣城市的绿色行星。艾尔的大气中含有中等水平的温室气体，星球的轨道离心率较低，如此产生的湿热气候孕育了众多的生命。数以亿万年来，在艾尔湿热的雨林中诞生了无数的物种，星灵则是其中的佼佼者。
+UserData/LibertyPlanets/Aiur_Moon=<s val="Coop_DownloadPanelTitle">卫星：</s> <s val="PlanetInfoDescription">1 – 沙洛克（白色，中等大小，直径>3,500公里）</s>
+UserData/LibertyPlanets/Aiur_Planet=艾尔
+UserData/LibertyPlanets/Aiur_Population=<s val="Coop_DownloadPanelTitle">人口：</s> <s val="PlanetInfoDescription">估计5,000,000,000以上数量的异虫，未知数量星灵幸存者</s>
+UserData/LibertyPlanets/Aiur_System=星灵母星
+UserData/LibertyPlanets/Korhal IV_Allegiance=<s val="Coop_DownloadPanelTitle">从属阵营：</s> <s val="PlanetInfoDescription">泰伦帝国</s>
+UserData/LibertyPlanets/Korhal IV_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">轴倾角/气候：</s> <s val="PlanetInfoDescription">6.2度/ +/-25摄氏度，低湿度</s>
+UserData/LibertyPlanets/Korhal IV_Content=作为泰伦帝国的帝都行星，克哈IV是科普卢星区战祸连绵的人类历史中一个饱受辐射伤害的世界。作为克哈星系中的第四颗行星，克哈IV（经常会直接被简称为“克哈”）本来是一个植被茂盛，气候温和的世界。在早期探索年代中，塔桑尼斯殖民者就已经在这里定居下来。克哈很快就成为了十三颗联邦主星中至关重要的一颗，以拥有高度的科学水平和先进的研究机构而著称，为人类在军事和科技发展上的许多关键性突破做出了贡献。但就像所有那些主星一样，克哈IV成为了泰伦联邦和腐败的塔桑尼斯旧家族的附庸。随着时间的推移，克哈IV上的政治局面逐渐趋于紧张。许多革命者都在呼吁克哈IV脱离联邦的控制。
+UserData/LibertyPlanets/Korhal IV_Content_001=精力充沛，受人尊敬的克哈参议员安格斯·蒙斯克成为了这一运动的代言人。他取得的最高成就是推动参议院投票通过决议，如果联邦不给予克哈更多的自治权利，克哈就将向联邦宣战。作为回应，联盟派出了幽灵——一种能操纵灵能的刺客。联盟相信，除掉煽动叛逆的人，叛逆行动自然会结束。幽灵的行动具有可怕的效率。蒙斯克家族在克哈IV上的全部成员都死于非命。
+UserData/LibertyPlanets/Korhal IV_Content_002=参议员唯一的儿子阿克图尔斯此时并不在这颗行星上。家人的惨死让他的心中充满了愤怒与悲伤，也让他成为了抵抗联邦的核心人物。他领导了一次非常成功的大规模起义，让塔桑尼斯旧家族损失了数以十亿记的金钱。联邦选择了最为直接的反应：对克哈IV进行核轰炸，毁灭了千百万生命，并将这颗生机勃勃的行星变成一片被黑色玻璃覆盖的核尘废土。
+UserData/LibertyPlanets/Korhal IV_Content_003=核轰炸发生时，阿克图尔斯·蒙斯克正在行星尤摩扬，同他能够联系上的分离主义者制定行动计划。他通过尤摩扬护国军的侦察舰见证了家乡的毁灭。这一幕惨剧进一步激发了他的怒火和决心。从此，他将自己的抵抗组织命名为克哈之子。克哈IV的惨剧也让更多的人成为阿克图尔斯的支持者。大量物资和志愿战士源源不断地在他的旗帜下汇集。而异虫入侵更为他提供了绝好的机会。蒙斯克一举推翻泰伦联邦，成为新泰伦帝国的皇帝。他颁布的第一款帝国法令就是重建克哈IV，并选择这颗行星作为他的新生帝国政府的所在地。
+UserData/LibertyPlanets/Korhal IV_Content_004=大笔资金被投入到克哈IV的净化和重建工作上。为了向殉难者致敬，一部分辐射荒漠被原封不动地保留了下来。帝国都城被命名为奥克斯格勒，用以纪念阿克图尔斯的祖父奥克斯图斯。蒙斯克的帝国皇宫占据了这里的大部分空间。
+UserData/LibertyPlanets/Korhal IV_Content_005=当地球联合理事会来袭时，克哈IV曾被他们短暂占领过。但泰伦和星灵联军很快就在异虫刀锋女王的帮助下夺回了这颗行星。UED（地球联合理事会）的莽撞行动招致了所有这些势力的憎恨。阿克图尔斯夺回他的王座以后，对克哈IV的防御能力进行了大幅度提升，让它成为科普卢星区最强大的军事行星。
+UserData/LibertyPlanets/Korhal IV_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">直径/重力：</s> <s val="PlanetInfoDescription">12,248千米/0.98标准重力</s>
+UserData/LibertyPlanets/Korhal IV_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">主要生命形式：</s> <s val="PlanetInfoDescription">人类——泰伦帝国</s>
+UserData/LibertyPlanets/Korhal IV_Dominant Terrain=<s val="Coop_DownloadPanelTitle">主要地形类别：</s> <s val="PlanetInfoDescription">经过大规模人工改造的巨型都市/辐射荒漠/荒原</s>
+UserData/LibertyPlanets/Korhal IV_Exports=<s val="Coop_DownloadPanelTitle">出口：</s> <s val="PlanetInfoDescription">高科技产品，军事产品，工程部件，媒体节目，娱乐节目</s>
+UserData/LibertyPlanets/Korhal IV_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">地理特征/主要定居点：</s> <s val="PlanetInfoDescription">6块大陆，2片主海，72处光照区；8座主要都市，5,592个居住区，1,012个工业区</s>
+UserData/LibertyPlanets/Korhal IV_Imports=<s val="Coop_DownloadPanelTitle">进口：</s> <s val="PlanetInfoDescription">晶体矿，高能瓦斯，食物，活动物，奢侈品</s>
+UserData/LibertyPlanets/Korhal IV_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">当地生命形式：</s> <s val="PlanetInfoDescription">螯蝎，滑翔鹰（引入品种），鞭尾豹（引入品种），巨犀（引入品种）, 鬣蜥（引入品种），米洛特（引入品种），页岩犬（引入品种）</s>
+UserData/LibertyPlanets/Korhal IV_Introduction=克哈IV作为泰伦帝国的帝都行星，是科普卢星区战祸连绵的人类历史中一个饱受辐射伤害的世界。 
+UserData/LibertyPlanets/Korhal IV_Moon=<s val="Coop_DownloadPanelTitle">卫星：</s> <s val="PlanetInfoDescription">2个，分别为乌萨（褐色，小型，直径>1,100千米），坎尼斯（褐色，小型，直径>900千米），位于一个狭窄的小行星环带中</s>
+UserData/LibertyPlanets/Korhal IV_Planet=克哈IV
+UserData/LibertyPlanets/Korhal IV_Population=<s val="Coop_DownloadPanelTitle">人口：</s> <s val="PlanetInfoDescription">六十三亿人类</s>
+UserData/LibertyPlanets/Korhal IV_System=核心世界，克哈星系
+UserData/LibertyPlanets/Mar Sara_Allegiance=<s val="Coop_DownloadPanelTitle">从属阵营：</s> <s val="PlanetInfoDescription">泰伦帝国</s>
+UserData/LibertyPlanets/Mar Sara_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">轴倾角/气候：</s> <s val="PlanetInfoDescription">13.5度/ +/-34摄氏度、湿度极低</s>
+UserData/LibertyPlanets/Mar Sara_Content=萨拉星系最初由自由勘探者们进行探索并记录，若干年后成为塔桑尼斯远征队的殖民区域。玛·萨拉构成了人类联邦十三个核心移民地当中的第八个。玛·萨拉星系因具有两颗适宜居住的行星而与众不同，但是同不断繁荣的乔·萨拉相比，玛·萨拉作为一个殖民地的发展却总是停滞不前。
+UserData/LibertyPlanets/Mar Sara_Content_001=玛·萨拉是异虫闯入人类空间后第一批被侵袭的星球之一。联邦与异虫大军之间第一场具有决定性意义的大规模战役也是在这里打响的，尽管那场战斗的主力其实是当地的武装力量。
+UserData/LibertyPlanets/Mar Sara_Content_002=该星系的联邦舰队指挥官埃德蒙·杜克将军随后逮捕了这股为家园而战的武装力量。这些囚徒后来被反叛组织克哈之子解救。阿克图尔斯·蒙斯克是这支叛军的首领。
+UserData/LibertyPlanets/Mar Sara_Content_003=克哈之子在联邦彻底放弃了玛·萨拉之后，帮助疏散了那里的的人群。他们还在玛·萨拉上一处名为雅各布科研站的联邦研究设施中获取了机密信息。这一信息揭示出联盟早已知道异虫即将到来，并对捕获的样本进行过试验研究。可以肯定的是，联邦有意牺牲了这颗星球，目的是对能够招引异虫入侵的秘密武器进行试验。
+UserData/LibertyPlanets/Mar Sara_Content_004=为了阻止虫群的感染进一步扩大，一只由执政官塔萨达尔率领的星灵舰队从轨道发起攻击，焚毁了玛·萨拉星球，就如同他们焚毁其姐妹星乔·萨拉一样。
+UserData/LibertyPlanets/Mar Sara_Content_005=玛·萨拉被星灵焚毁后，整个萨拉星系对人类的价值已经所剩无几。随后联邦的瓦解更使得这一星系被完全抛弃。尽管如此，凯莫瑞安联合体的勘探者发现，由于受到神族轰炸的影响，玛·萨拉星球上的矿物具备了特殊的属性。不久以后，凯莫瑞安联合体便宣称其具有在萨拉星系的矿物采集和废弃物资回收权。独立方与合约方很快在两个星球上开始了露天采矿。
+UserData/LibertyPlanets/Mar Sara_Content_006=近来，泰伦帝国再次对萨拉星系表示出了兴趣，并且在那里建立了几处前哨。凯莫瑞安联合体声称这些前哨的建立是受到了联合体的邀请，目的是为了遏制海盗行为以及矿点暴动。另据报道，异虫也在该星球上出现。人们相信，这些生物体在星灵轰炸后的某个时间里重新开始在这个荒凉世界中进行繁衍。
+UserData/LibertyPlanets/Mar Sara_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">直径/重力：</s> <s val="PlanetInfoDescription">9,265千米/1.09标准重力</s>
+UserData/LibertyPlanets/Mar Sara_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">主要生命形式：</s> <s val="PlanetInfoDescription">人类——凯莫瑞安联合体/泰伦帝国</s>
+UserData/LibertyPlanets/Mar Sara_Dominant Terrain=<s val="Coop_DownloadPanelTitle">主要地形类别：</s> <s val="PlanetInfoDescription">荒地/山脉/沙漠</s>
+UserData/LibertyPlanets/Mar Sara_Exports=<s val="Coop_DownloadPanelTitle">出口：</s> <s val="PlanetInfoDescription">精炼矿、未精炼矿石、高能瓦斯气、地嗪、废弃物资</s>
+UserData/LibertyPlanets/Mar Sara_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">地理特征/主要定居点：</s> <s val="PlanetInfoDescription">18个小型尘埃海洋、28处高地（17处为火山区）/12个主要移民地（已毁）、86个采矿前哨、12个精炼厂</s>
+UserData/LibertyPlanets/Mar Sara_Imports=<s val="Coop_DownloadPanelTitle">进口：</s> <s val="PlanetInfoDescription">采矿设备、人力、食物、水</s>
+UserData/LibertyPlanets/Mar Sara_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">当地生命形式：</s> <s val="PlanetInfoDescription">无/异虫寄生体（次要地位）</s>
+UserData/LibertyPlanets/Mar Sara_Introduction=玛·萨拉曾被异虫入侵，随后又遭到了星灵的全面焚毁，但无畏的人类却没有放弃这颗死寂的星球。经过环境再造的玛·萨拉在2502年重新成为了人类的殖民地。
+UserData/LibertyPlanets/Mar Sara_Moon=<s val="Coop_DownloadPanelTitle">卫星：</s> <s val="PlanetInfoDescription">2个，分别为皮亚摩斯 、提斯比 （灰色、中等体积、直径大于2000千米）</s>
+UserData/LibertyPlanets/Mar Sara_Planet=玛·萨拉
+UserData/LibertyPlanets/Mar Sara_Population=<s val="Coop_DownloadPanelTitle">人口：</s> <s val="PlanetInfoDescription">八万多人类、未知异虫</s>
+UserData/LibertyPlanets/Mar Sara_System=边缘世界，萨拉星系
+UserData/LibertyPlanets/[Default]_Allegiance=<s val="Coop_DownloadPanelTitle">Allegiance:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Axial Tilt/Climate=<s val="Coop_DownloadPanelTitle">Axial Tilt/Climate:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Diameter/Gravity= <s val="Coop_DownloadPanelTitle">Diameter/Gravity:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Dominant Life Forms=<s val="Coop_DownloadPanelTitle">Dominant Life Forms:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Dominant Terrain=<s val="Coop_DownloadPanelTitle">Dominant Terrain:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Exports=<s val="Coop_DownloadPanelTitle">Exports:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Geography/Major Settlements=<s val="Coop_DownloadPanelTitle">Geography/Major Settlements:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Imports=<s val="Coop_DownloadPanelTitle">Imports:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Indigenous Life Forms=<s val="Coop_DownloadPanelTitle">Indigenous Life Forms:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Moon=<s val="Coop_DownloadPanelTitle">Moon:</s> <s val="PlanetInfoDescription">Content</s>
+UserData/LibertyPlanets/[Default]_Population=<s val="Coop_DownloadPanelTitle">Population:</s> <s val="PlanetInfoDescription">Content</s>
+
+UI/NavBar/SinglePlayer=单人战役
+Tosh/Continue=继续游戏
+Tosh/Title=幽魂之殇

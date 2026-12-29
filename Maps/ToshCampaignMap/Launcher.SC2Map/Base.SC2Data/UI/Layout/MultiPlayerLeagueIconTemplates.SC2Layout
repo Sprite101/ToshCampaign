@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Frame" name="MasterLeague">
+        <Width val="213"/>
+        <Height val="230"/>
+
+        <StateGroup name="LadderState">
+            <DefaultState val="Diamond"/>
+
+            <State name="Unranked">
+                <When type="AnimationState" frame="$this" LadderState="Unranked"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_placement.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_bronze_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_bronze_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_bronze_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+            <State name="Bronze">
+                <When type="AnimationState" frame="$this" LadderState="Bronze"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_bronze_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_bronze_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_bronze_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_bronze_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+
+            <State name="Silver">
+                <When type="AnimationState" frame="$this" LadderState="Silver"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_silver_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_silver_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_silver_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_silver_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+            <State name="Gold">
+                <When type="AnimationState" frame="$this" LadderState="Gold"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_gold_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_gold_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_gold_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_gold_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+            <State name="Platinum">
+                <When type="AnimationState" frame="$this" LadderState="Platinum"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_platinum_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_platinum_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_platinum_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_platinum_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+            <State name="Diamond">
+                <When type="AnimationState" frame="$this" LadderState="Diamond"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_diamond_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="False"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_diamond_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_diamond_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_diamond_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+            <State name="Master">
+                <When type="AnimationState" frame="$this" LadderState="Master"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_master_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" texture="@UI/Glues_Icons_Ladder_Master_StarBlur"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" texture="@UI/Glues_Icons_Ladder_Master_StarBlurBright"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBack" texture="@UI/Glues_Icons_Ladder_Master_StarBack"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Star" texture="@UI/Glues_Icons_Ladder_Master_Star"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBright" texture="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_master_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_master_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_master_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+            </State>
+
+            <State name="GrandMaster">
+                <When type="AnimationState" frame="$this" LadderState="GrandMaster"/>
+                <Action type="SetProperty" frame="$this/IconBase" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_3.dds"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlur" texture="@UI/Glues_Icons_Ladder_Grandmaster_StarBlur"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" Visible="True"/>
+                <Action type="SetProperty" frame="$this/MasterStarBlurBright" texture="@UI/Glues_Icons_Ladder_Master_StarBlurBright"/>
+                <Action type="SetProperty" frame="$this/StarBack" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBack" texture="@UI/Glues_Icons_Ladder_Master_StarBack"/>
+                <Action type="SetProperty" frame="$this/Star" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Star" texture="@UI/Glues_Icons_Ladder_Grandmaster_Star"/>
+                <Action type="SetProperty" frame="$this/StarWings" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBright" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarBright" texture="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+                <Action type="SetProperty" frame="$this/StarInnerBurstFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarHexBurstFrame" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Master0" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_0.dds"/>
+                <Action type="SetProperty" frame="$this/Master2" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_2.dds"/>
+                <Action type="SetProperty" frame="$this/Master1" texture="Assets\Textures\ui_glues_icons_ladder_grandmaster_1.dds"/>
+                <Action type="SetProperty" frame="$this/StarTier0" texture="Assets\Textures\ui_glues_icons_ladder_tier0_stargm.dds"/>
+            </State>           
+        </StateGroup>
+
+        <StateGroup name="RankState">
+            <DefaultState val="1"/>
+            
+            <State name="3">
+                <When type="AnimationState" frame="$this" RankState="3"/>
+                <Action type="SetProperty" frame="$this/Master0" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master2" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master1" Visible="False"/>
+                <Action type="SetProperty" frame="$this/StarTier0" Visible="False"/>
+            </State>
+
+            <State name="2">
+                <When type="AnimationState" frame="$this" RankState="2"/>
+                <Action type="SetProperty" frame="$this/Master0" Visible="False"/>
+                <Action type="SetProperty" frame="$this/Master2" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Master1" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarTier0" Visible="False"/>
+            </State> 
+
+            <State name="1">
+                <When type="AnimationState" frame="$this" RankState="1"/>
+                <Action type="SetProperty" frame="$this/Master0" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Master2" Visible="True"/>
+                <Action type="SetProperty" frame="$this/Master1" Visible="True"/>
+                <Action type="SetProperty" frame="$this/StarTier0" Visible="True"/>
+            </State> 
+        </StateGroup>
+
+
+        <Frame type="Image" name="IconBase">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="212"/>
+            <Height val="216"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_master_3.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Shimmer" template="LadderTemplates/ShimmerMasterTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+        </Frame>
+
+        <Frame type="Image" name="MasterStarBlur">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="212"/>
+            <Height val="216"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBlur"/>
+            <BlendMode val="Add"/>
+
+            <Animation name="StarBlur">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                    <Key type="CurveReal" time="0" inout="Linear" value="77"/>
+                    <Key type="CurveReal" time="0.1" inout="Linear" value="77"/>
+                    <Key type="CurveReal" time="0.3" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="0.6" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="1.9" inout="Linear" value="77"/>
+                    <Key type="CurveReal" time="3.3" inout="Linear" value="77"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Image" name="MasterStarBlurBright">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="212"/>
+            <Height val="216"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBlurBright"/>
+            <BlendMode val="Add"/>
+
+            <Animation name="StarBlur">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                    <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.1" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.3" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="0.6" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="1.9" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Image" name="StarBack">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="3"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="3"/>
+            <Width val="149"/>
+            <Height val="142"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBack"/>
+        </Frame>
+
+        <Frame type="Image" name="StarWings">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="212"/>
+            <Height val="216"/>
+            <Visible val="False"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Grandmaster_StarWings"/>
+        </Frame>
+
+        <Frame type="Image" name="Star">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="28"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="2"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="2"/>
+            <Width val="129"/>
+            <Height val="129"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_Star"/>
+        </Frame>
+
+        <Frame type="Image" name="StarBright">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="28"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="2"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="2"/>
+            <Width val="129"/>
+            <Height val="129"/>
+            <Texture val="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+            <BlendMode val="Add"/>
+
+            <Animation name="StarBlur">
+                <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                    <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.1" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="0.3" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="0.6" inout="Linear" value="255"/>
+                    <Key type="CurveReal" time="1.9" inout="Linear" value="0"/>
+                    <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                </Controller>
+            </Animation>
+        </Frame>
+
+        <Frame type="Frame" name="StarInnerBurstFrame">
+            <Anchor side="Top" relative="$parent/Star" pos="Min" offset="2"/>
+            <Anchor side="Bottom" relative="$parent/Star" pos="Max" offset="-2"/>
+            <Anchor side="Left" relative="$parent/Star" pos="Min" offset="2"/>
+            <Anchor side="Right" relative="$parent/Star" pos="Max" offset="-2"/>
+            <AlphaMaskTexture val="@UI/Glues_Icons_Ladder_Master_StarBright"/>
+
+            <Frame type="Image" name="StarInnerBurst">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+                <Width val="138"/>
+                <Height val="133"/>
+                <Texture val="@UI/Glues_Icons_Ladder_MasterStarInnerBlur"/>
+                <BlendMode val="Add"/>
+
+                <Animation name="StarBurst">
+                    <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                    <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="255"/>
+                        <Key type="CurveReal" time="0.5" inout="Linear" value="255"/>
+                        <Key type="CurveReal" time="1.3" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                    </Controller>
+                    <Controller name="Dimension_0" type="Dimension" end="Loop" dimension="Width" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="-90"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.9" inout="Linear" value="32"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="32"/>
+                    </Controller>
+                    <Controller name="Dimension_1" type="Dimension" end="Loop" dimension="Height" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="-90"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.9" inout="Linear" value="32"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="32"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+        </Frame>
+
+        <Frame type="Frame" name="StarHexBurstFrame">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="3"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <AlphaMaskTexture val="@UI/Glues_Icons_Ladder_MasterStarHexMask"/>
+            <Width val="186"/>
+            <Height val="204"/>
+
+            <Frame type="Image" name="HexInnerBurst">
+                <Anchor side="Top" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+                <Width val="89"/>
+                <Height val="89"/>
+                <Texture val="@UI/Glues_Icons_Ladder_MasterStarCircleBlur"/>
+                <BlendMode val="Add"/>
+
+                <Animation name="StarBurst">
+                    <Event event="OnShown" action="DirectionForward,Play" frame="$parent"/>
+
+                    <Controller name="Fade_0" type="Fade" end="Loop" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.299" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.3" inout="Linear" value="128"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="25"/>
+                        <Key type="CurveReal" time="1.1" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="0"/>
+                    </Controller>
+                    <Controller name="Dimension_0" type="Dimension" end="Loop" dimension="Width" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.3" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="82"/>
+                        <Key type="CurveReal" time="1.1" inout="Linear" value="200"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="200"/>
+                    </Controller>
+                    <Controller name="Dimension_1" type="Dimension" end="Loop" dimension="Height" relative="true" unclip="false" percentage="true" frame="$this">
+                        <Key type="CurveReal" time="0" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.3" inout="Linear" value="0"/>
+                        <Key type="CurveReal" time="0.4" inout="Linear" value="82"/>
+                        <Key type="CurveReal" time="1.1" inout="Linear" value="200"/>
+                        <Key type="CurveReal" time="3.3" inout="Linear" value="200"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+        </Frame>
+
+        <Frame type="Image" name="Master0">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="50"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_master_0.dds"/>
+            <Width val="228"/>
+            <Height val="188"/>
+        </Frame>
+
+        <Frame type="Image" name="Master2">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="135"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <Width val="124"/>
+            <Height val="76"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_master_2.dds"/>
+        </Frame>
+
+        <Frame type="Image" name="Master1">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="115"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="1"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="1"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_master_1.dds"/>
+            <Width val="212"/>
+            <Height val="104"/>
+        </Frame>
+
+        <Frame type="Image" name="StarTier0">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="150"/>
+            <Anchor side="Left" relative="$parent" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Mid" offset="0"/>
+            <Width val="75"/>
+            <Height val="73"/>
+            <Visible val="false"/>
+            <Texture val="Assets\Textures\ui_glues_icons_ladder_tier0_star.dds"/>
+        </Frame>
+    </Frame>
+
+    <Frame type="Frame" name="LeagueStats">
+        <Width val="600"/>
+        <Height val="120"/>
+
+        <StateGroup name="LeagueStatus">
+            <DefaultState val="Unranked"/>
+
+            <State name="Unranked">
+                <When type="AnimationState" frame="$this" LeagueStatus="Unranked"/>
+                <Action type="SetProperty" frame="$this/DivisionRank" text="@UI/MatchmakingLeaguePanel/Placement"/>
+                <Action type="SetProperty" frame="$this/DivisionRankStats" Visible="false"/>
+                <Action type="SetProperty" frame="$this/LeagueName" text="@UI/MatchmakingLeaguePanel/RemainingMatches"/>
+                <Action type="SetProperty" frame="$this/BonusPool" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BonusPoolStats" Visible="True"/>
+            </State>
+
+            <State name="Ranked">
+                <When type="AnimationState" frame="$this" LeagueStatus="Ranked"/>
+                <Action type="SetProperty" frame="$this/DivisionRank" text="@UI/Multiplayer/DivisionRank"/>
+                <Action type="SetProperty" frame="$this/DivisionRankStats" Visible="True"/>
+                <Action type="SetProperty" frame="$this/LeagueName" text="MASTER LEAGUE"/>
+                <Action type="SetProperty" frame="$this/BonusPool" Visible="True"/>
+                <Action type="SetProperty" frame="$this/BonusPoolStats" Visible="True"/>
+            </State>
+        </StateGroup>
+
+        <Frame type="Label" name="DivisionRank">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Text val="@UI/Multiplayer/DivisionRank"/>
+            <Style val="DivisionRank"/>
+        </Frame>
+
+        <Frame type="Label" name="DivisionRankStats">
+            <Anchor side="Top" relative="$parent/DivisionRank" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/DivisionRank" pos="Max" offset="10"/>
+            <Text val="8"/>
+            <Style val="DivisionRankStats"/>
+        </Frame>
+
+        <Frame type="Label" name="LeagueName">
+            <Anchor side="Top" relative="$parent/DivisionRank" pos="Max" offset="10"/>
+            <Anchor side="Left" relative="$parent/DivisionRank" pos="Min" offset="0"/>
+            <Text val="MASTER LEAGUE"/>
+            <Style val="LeagueName"/>
+        </Frame>
+
+        <Frame type="Label" name="BonusPool">
+            <Anchor side="Top" relative="$parent/LeagueName" pos="Max" offset="10"/>
+            <Anchor side="Left" relative="$parent/LeagueName" pos="Min" offset="0"/>
+            <Text val="@UI/Profile/Statistics/SeasonalWins"/>
+            <Style val="BonusPoolStats"/>
+        </Frame>
+
+        <Frame type="Label" name="BonusPoolStats">
+            <Anchor side="Top" relative="$parent/BonusPool" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent/BonusPool" pos="Max" offset="5"/>
+            <Text val="20"/>
+            <Style val="BonusPoolStats"/>
+        </Frame>
+    </Frame>
+
+</Desc>
