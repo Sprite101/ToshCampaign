@@ -56,9 +56,6 @@
         <Period value="1.5" />
         <PeriodicEffect value="CRG@Arm" />
         <InfoFlags index="Hidden" value="1" />
-        <Modification>
-            <MoveSpeedMultiplier value="0" />
-        </Modification>
     </CBehaviorBuff>
     <CEffectEnumArea id="CRG@Line">
         <ValidatorArray value="CRG@Powered" />
@@ -87,7 +84,7 @@
     <CActorBeamSimple id="CRG@Guide" parent="BeamSimpleAnimationStyleContinuous">
         <Model value="ChannelSnipeTrackingBeam" />
         <HostLaunch Subject="_Unit" Actor="Find" />
-        <HostLaunchSiteOps Ops="SOpAttachCenter" />
+        <HostLaunchSiteOps Ops="SOpAttachWeapon" />
         <HostImpactSiteOps Ops="SOpTargetPointStationary" />
         <On Terms="Effect.CRG@Aim.Start; At Caster" Send="Create" />
         <On Terms="ActorCreation" Send="SetTintColor {60,190,255 8}" />
@@ -138,7 +135,8 @@
     </CEffectDamage>
     <CActorModel id="CRG@Capacitor" parent="ModelAddition">
         <Model value="BattlecruiserYamatoAttackChargeModel" />
-        <HostSiteOps Ops="SOpAttachOverhead" />
+        <Host Subject="_Unit" />
+        <HostSiteOps Ops="SOpAttachWeapon" />
         <Scale value="0.45,0.45,0.45" />
         <On Terms="Behavior.CRG@Windup.On" Send="Create" />
         <On Terms="Behavior.CRG@Hot.On" Send="SetTintColor {255,60,0 4}" />
@@ -148,7 +146,7 @@
     <CActorBeamSimple id="CRG@Trace" parent="BeamSimpleAnimationStyleContinuous">
         <Model value="ChannelSnipeTrackingBeam" />
         <HostLaunch Subject="_Unit" Actor="Find" />
-        <HostLaunchSiteOps Ops="SOpAttachCenter" />
+        <HostLaunchSiteOps Ops="SOpAttachWeapon" />
         <HostImpactSiteOps Ops="SOpTargetPointStationary" />
         <On Terms="Effect.CRG@TraceEnd.Start; At Caster" Send="Create" />
         <On Terms="ActorCreation" Send="SetTintColor {180,220,255 12}" />
@@ -165,11 +163,12 @@
         <On Terms="TurretEnable.CRG@Turret" Send="Create" />
     </CActorTurret>
     <CActorSiteOpLocalOffset id="CRG@CellOffset0">
-        <LocalOffset value="0,-0.25,0.15" />
+        <LocalOffset value="0,0.48,0.12" />
     </CActorSiteOpLocalOffset>
     <CActorModel id="CRG@Cell0" parent="ModelAddition">
         <Model value="MothershipCoreBeaconLightLow" />
-        <HostSiteOps Ops="SOpAttachWeaponSoft CRG@CellOffset0" />
+        <Host Subject="_Unit" />
+        <HostSiteOps Ops="SOpAttachWeapon CRG@CellOffset0" />
         <Scale value="0.115,0.115,0.115" />
         <On Terms="Behavior.CRG@Windup.On" Send="Create" />
         <On Terms="ActorCreation" Send="SetOpacity 0.0" />
@@ -179,11 +178,12 @@
         <On Terms="ActorOrphan" Send="Destroy" />
     </CActorModel>
     <CActorSiteOpLocalOffset id="CRG@CellOffset1">
-        <LocalOffset value="0,0.09000000000000002,0.15" />
+        <LocalOffset value="0,0.30,0.12" />
     </CActorSiteOpLocalOffset>
     <CActorModel id="CRG@Cell1" parent="ModelAddition">
         <Model value="MothershipCoreBeaconLightLow" />
-        <HostSiteOps Ops="SOpAttachWeaponSoft CRG@CellOffset1" />
+        <Host Subject="_Unit" />
+        <HostSiteOps Ops="SOpAttachWeapon CRG@CellOffset1" />
         <Scale value="0.115,0.115,0.115" />
         <On Terms="Behavior.CRG@Windup.On" Send="Create" />
         <On Terms="ActorCreation" Send="SetOpacity 0.0" />
@@ -193,11 +193,12 @@
         <On Terms="ActorOrphan" Send="Destroy" />
     </CActorModel>
     <CActorSiteOpLocalOffset id="CRG@CellOffset2">
-        <LocalOffset value="0,0.43000000000000005,0.15" />
+        <LocalOffset value="0,0.12,0.12" />
     </CActorSiteOpLocalOffset>
     <CActorModel id="CRG@Cell2" parent="ModelAddition">
         <Model value="MothershipCoreBeaconLightLow" />
-        <HostSiteOps Ops="SOpAttachWeaponSoft CRG@CellOffset2" />
+        <Host Subject="_Unit" />
+        <HostSiteOps Ops="SOpAttachWeapon CRG@CellOffset2" />
         <Scale value="0.115,0.115,0.115" />
         <On Terms="Behavior.CRG@Windup.On" Send="Create" />
         <On Terms="ActorCreation" Send="SetOpacity 0.0" />

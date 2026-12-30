@@ -3,7 +3,7 @@
     <CDataCollectionAbil id="ConfederateGrenadier">
         <EditorCategories value="DataGroup:Unit,DataFamily:Campaign,Race:Terran,ObjectType:Unit" />
     </CDataCollectionAbil>
-    <CActorUnit id="ConfederateGrenadier" parent="GenericUnitStandard" unitName="ConfederateGrenadier">
+    <CActorUnit id="ConfederateGrenadier" parent="GenericUnitBase" unitName="ConfederateGrenadier">
         <PortraitModel value="MarauderPortrait" />
         <DeathArray index="Normal" ModelLink="GrenadierDeath" SoundLink="Marauder_Explode" />
         <DeathArray index="Eviscerate" ModelLink="GrenadierDeathEviscerate" />
@@ -27,25 +27,54 @@
         <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel0.dds" />
         <Aliases value="_UnitMedium" />
         <Model value="Grenadier" />
+        <On Terms="Abil.attack.ReadyStart" Send="AnimGroupApply Ready" />
+        <On Terms="Abil.attack.ReadyStop" Send="AnimGroupRemove Ready" />
+        <On Terms="Effect.ConfederateGrenadier@LM.Start; At Caster" Send="AnimClear AttackLeft" />
+        <On Terms="Effect.ConfederateGrenadier@LM.Start; At Caster" Send="AnimPlay AttackRight Attack,Right" />
+        <On Terms="Effect.ConfederateGrenadier@LMLeft.Start; At Caster" Send="AnimClear AttackRight" />
+        <On Terms="Effect.ConfederateGrenadier@LMLeft.Start; At Caster" Send="AnimPlay AttackLeft Attack,Left" />
+        <On Terms="Effect.ConfederateGrenadier@Shell.Start; At Caster" Send="AnimClear AttackLeft" />
+        <On Terms="Effect.ConfederateGrenadier@Shell.Start; At Caster" Send="AnimPlay AttackRight Attack,Right" />
+        <On Terms="Effect.ConfederateGrenadier@ShellLeft.Start; At Caster" Send="AnimClear AttackRight" />
+        <On Terms="Effect.ConfederateGrenadier@ShellLeft.Start; At Caster" Send="AnimPlay AttackLeft Attack,Left" />
+        <On Terms="UnitMovementUpdate.*.Walk" Send="AnimClear AttackLeft" />
+        <On Terms="UnitMovementUpdate.*.Walk" Send="AnimClear AttackRight" />
+        <On Terms="ModelEvent; ModelEventName AnimClear" Send="AnimClear AttackLeft" />
+        <On Terms="ModelEvent; ModelEventName AnimClear" Send="AnimClear AttackRight" />
     </CActorUnit>
     <CButton id="ConfederateGrenadier">
         <Icon value="Assets\Textures\btn-unit-terran-marauder.dds" />
         <AlertIcon value="Assets\Textures\btn-unit-terran-marauder.dds" />
     </CButton>
     <CEffectLaunchMissile id="ConfederateGrenadier@LM">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="PunisherGrenadesLMWeapon" />
+        <ImpactEffect value="ConfederateGrenadier@Impact" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="ConfederateGrenadier@LMLeft">
+        <LaunchLocation Value="CasterUnit" />
         <AmmoUnit value="PunisherGrenadesLMWeapon" />
         <ImpactEffect value="ConfederateGrenadier@Impact" />
         <ImpactLocation Value="TargetPoint" />
     </CEffectLaunchMissile>
     <CActorAction id="ConfederateGrenadier@Attack" parent="GenericAttack" effectLaunch="ConfederateGrenadier@LM" effectImpact="ConfederateGrenadier@Impact">
+        <LaunchAttachQuery Methods="AMFilterWeaponRight" />
         <Missile value="MarauderAttackMissile" />
-        <LaunchAssets Sound="Marauder_AttackLaunch" />
+        <LaunchAssets Model="MarauderAttackLaunch" Sound="Marauder_AttackLaunch" />
+        <ImpactMap index="None" Model="MarauderBaseAttackImpact" Sound="Marauder_AttackImpact" />
+    </CActorAction>
+    <CActorAction id="ConfederateGrenadier@AttackLeft" parent="GenericAttack" effectLaunch="ConfederateGrenadier@LMLeft" effectImpact="ConfederateGrenadier@Impact">
+        <LaunchAttachQuery Methods="AMFilterWeaponLeft" />
+        <Missile value="MarauderAttackMissile" />
+        <LaunchAssets Model="MarauderAttackLaunch" Sound="Marauder_AttackLaunch" />
         <ImpactMap index="None" Model="MarauderBaseAttackImpact" Sound="Marauder_AttackImpact" />
     </CActorAction>
     <CEffectCreatePersistent id="ConfederateGrenadier@Burst">
         <WhichLocation Value="TargetUnit" />
         <PeriodCount value="2" />
         <PeriodicEffectArray value="ConfederateGrenadier@LM" />
+        <PeriodicEffectArray value="ConfederateGrenadier@LMLeft" />
         <PeriodicPeriodArray value="0.5" />
         <Flags index="Channeled" value="1" />
     </CEffectCreatePersistent>
@@ -86,7 +115,11 @@
     </CEffectSet>
     <CEffectCreatePersistent id="ConfederateGrenadier@Barrage">
         <WhichLocation Value="CasterPoint" />
+        <OffsetVectorStartLocation Value="CasterPoint" />
+        <OffsetVectorEndLocation Value="TargetPoint" />
         <PeriodCount value="3" />
+        <PeriodicEffectArray value="ConfederateGrenadier@Shell" />
+        <PeriodicEffectArray value="ConfederateGrenadier@ShellLeft" />
         <PeriodicEffectArray value="ConfederateGrenadier@Shell" />
         <PeriodicPeriodArray value="0.6" />
         <Flags index="Channeled" value="1" />
@@ -103,13 +136,27 @@
         <AreaArray Radius="1.25" Fraction="1" />
     </CEffectDamage>
     <CEffectLaunchMissile id="ConfederateGrenadier@Shell">
+        <LaunchLocation Value="CasterUnit" />
+        <AmmoUnit value="PunisherGrenadesLMWeapon" />
+        <ImpactEffect value="ConfederateGrenadier@Blast" />
+        <ImpactLocation Value="TargetPoint" />
+    </CEffectLaunchMissile>
+    <CEffectLaunchMissile id="ConfederateGrenadier@ShellLeft">
+        <LaunchLocation Value="CasterUnit" />
         <AmmoUnit value="PunisherGrenadesLMWeapon" />
         <ImpactEffect value="ConfederateGrenadier@Blast" />
         <ImpactLocation Value="TargetPoint" />
     </CEffectLaunchMissile>
     <CActorAction id="ConfederateGrenadier@ShellAttack" parent="GenericAttack" effectLaunch="ConfederateGrenadier@Shell" effectImpact="ConfederateGrenadier@Blast">
+        <LaunchAttachQuery Methods="AMFilterWeaponRight" />
         <Missile value="MarauderAttackMissile" />
-        <LaunchAssets Sound="Marauder_AttackLaunch" />
+        <LaunchAssets Model="MarauderAttackLaunch" Sound="Marauder_AttackLaunch" />
+        <ImpactMap index="None" Model="MarauderBaseAttackImpact" Sound="Marauder_AttackImpact" />
+    </CActorAction>
+    <CActorAction id="ConfederateGrenadier@ShellAttackLeft" parent="GenericAttack" effectLaunch="ConfederateGrenadier@ShellLeft" effectImpact="ConfederateGrenadier@Blast">
+        <LaunchAttachQuery Methods="AMFilterWeaponLeft" />
+        <Missile value="MarauderAttackMissile" />
+        <LaunchAssets Model="MarauderAttackLaunch" Sound="Marauder_AttackLaunch" />
         <ImpactMap index="None" Model="MarauderBaseAttackImpact" Sound="Marauder_AttackImpact" />
     </CActorAction>
     <CButton id="ConfederateGrenadier@Barrage">
@@ -120,6 +167,7 @@
         <Effect index="0" value="ConfederateGrenadier@Barrage" />
         <TargetFilters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
         <Range value="8" />
+        <AutoCastFilters value="Ground,Visible;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable" />
         <AutoCastRange value="8" />
         <CastIntroTime value="0.5" />
         <Flags index="AutoCast" value="1" />

@@ -290,7 +290,7 @@
     </CActorAction>
     <CBehaviorBuff id="SecurityBotBoss@Busy">
         <InfoFlags index="Hidden" value="1"/>
-        <Modification><StateFlags index="SuppressAttack" value="1"/><MoveSpeedMultiplier value="0"/></Modification>
+        <Modification><StateFlags index="SuppressAttack" value="1"/><ModifyFlags index="SuppressMoving" value="1"/></Modification>
     </CBehaviorBuff>
     <CBehaviorBuff id="SecurityBotBoss@Cooling">
         <Duration value="5"/>
